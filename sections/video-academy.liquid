@@ -1,0 +1,631 @@
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<section
+  id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip }}{% else %}vc-{{ section.id }}{% endif %}"
+  class="vc {{ section.settings.custom_class }}"
+  data-vc-gate="{{ section.settings.gate }}"
+  data-vc-customer="{% if customer %}true{% else %}false{% endif %}"
+  data-vc-trigger="{{ section.settings.popup_trigger }}"
+  data-vc-scroll="{{ section.settings.popup_scroll }}"
+  data-vc-delay="{{ section.settings.popup_delay }}"
+  style="
+    --vc-bg: {{ section.settings.bg_color }};
+    --vc-cols: {{ section.settings.columns }};
+    --vc-gap: {{ section.settings.gap }}px;
+    --vc-pad: {{ section.settings.padding }}px;
+    --vc-card-bg: {{ section.settings.card_color }};
+  "
+>
+  <div class="vc__inner">
+
+    {%- if section.settings.top_heading != blank -%}
+      <h2 class="vc__top-heading{% if section.settings.tilt %} vc__top-heading--tilt{% endif %}">
+        {{ section.settings.top_heading }}
+        {%- if section.settings.top_highlight != blank -%}
+          <span class="vc__highlight">{{ section.settings.top_highlight }}</span>
+        {%- endif -%}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h3 class="vc__heading">{{ section.settings.heading }}</h3>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="vc__sub">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <div class="vc__grid">
+      {%- for block in section.blocks -%}
+
+        {%- comment -%} ---- work out the video type from upload / URL ---- {%- endcomment -%}
+        {%- assign vtype = '' -%}
+        {%- assign vid = '' -%}
+        {%- assign url = block.settings.video_url | strip -%}
+
+        {%- if block.settings.video != blank -%}
+          {%- assign vtype = 'upload' -%}
+        {%- elsif url != blank -%}
+          {%- if url contains 'youtu.be/' -%}
+            {%- assign vtype = 'youtube' -%}
+            {%- assign vid = url | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first -%}
+          {%- elsif url contains 'youtube.com' -%}
+            {%- assign vtype = 'youtube' -%}
+            {%- if url contains 'v=' -%}
+              {%- assign vid = url | split: 'v=' | last | split: '&' | first -%}
+            {%- elsif url contains '/embed/' -%}
+              {%- assign vid = url | split: '/embed/' | last | split: '?' | first -%}
+            {%- elsif url contains '/shorts/' -%}
+              {%- assign vid = url | split: '/shorts/' | last | split: '?' | first -%}
+            {%- elsif url contains '/live/' -%}
+              {%- assign vid = url | split: '/live/' | last | split: '?' | first -%}
+            {%- endif -%}
+          {%- elsif url contains 'vimeo.com' -%}
+            {%- assign vtype = 'vimeo' -%}
+            {%- if url contains 'player.vimeo.com/video/' -%}
+              {%- assign vid = url | split: 'player.vimeo.com/video/' | last | split: '?' | first -%}
+            {%- else -%}
+              {%- assign vid = url | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first -%}
+            {%- endif -%}
+          {%- else -%}
+            {%- assign vtype = 'file' -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- comment -%} ---- no video, but a popup heading is filled -> text popup ("info") ---- {%- endcomment -%}
+        {%- if vtype == '' and block.settings.info_heading != blank -%}
+          {%- assign vtype = 'info' -%}
+        {%- endif -%}
+
+        <div class="vc__item" {{ block.shopify_attributes }}>
+          <div class="vc__card" data-vc-card data-vc-type="{{ vtype }}" {% if vid != blank %}data-vc-id="{{ vid }}"{% endif %} {% if vtype == 'info' %}data-vc-info="vc-info-{{ block.id }}"{% endif %}>
+
+            {%- if vtype == 'upload' -%}
+              <video
+                class="vc__media"
+                playsinline
+                preload="none"
+                controls
+                controlslist="nodownload"
+                {% if block.settings.cover != blank %}poster="{{ block.settings.cover | img_url: 'master' }}"{% endif %}
+              >
+                {%- for source in block.settings.video.sources -%}
+                  <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                {%- endfor -%}
+              </video>
+
+            {%- elsif vtype == 'file' -%}
+              <video
+                class="vc__media"
+                playsinline
+                preload="none"
+                controls
+                controlslist="nodownload"
+                src="{{ url }}"
+                {% if block.settings.cover != blank %}poster="{{ block.settings.cover | img_url: 'master' }}"{% endif %}
+              ></video>
+
+            {%- elsif vtype == 'youtube' or vtype == 'vimeo' -%}
+              {%- if block.settings.cover != blank -%}
+                <img class="vc__media vc__cover" src="{{ block.settings.cover | img_url: 'master' }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- elsif vtype == 'youtube' and vid != blank -%}
+                <img class="vc__media vc__cover vc__cover--cropped" src="https://img.youtube.com/vi/{{ vid }}/hqdefault.jpg" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- else -%}
+                <div class="vc__media vc__cover vc__cover--blank"></div>
+              {%- endif -%}
+
+            {%- elsif vtype == 'info' -%}
+              {%- if block.settings.cover != blank -%}
+                <img class="vc__media vc__cover" src="{{ block.settings.cover | img_url: 'master' }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- else -%}
+                <div class="vc__media vc__cover vc__cover--blank vc__cover--info">
+                  <span class="vc__info-label">{{ block.settings.info_heading }}</span>
+                </div>
+              {%- endif -%}
+
+            {%- elsif block.settings.cover != blank -%}
+              <img class="vc__media" src="{{ block.settings.cover | img_url: 'master' }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+            {%- else -%}
+              <div class="vc__empty">Add a video</div>
+            {%- endif -%}
+
+            {%- if vtype == 'info' -%}
+              <button class="vc__play vc__play--info" type="button" aria-haspopup="dialog" aria-label="How to play {{ block.settings.info_heading | escape }}">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M11 10h2v7h-2zm0-3h2v2h-2z" fill="#462c85"/><circle cx="12" cy="12" r="9" fill="none" stroke="#462c85" stroke-width="2"/></svg>
+              </button>
+            {%- elsif vtype != '' -%}
+              <button class="vc__play" type="button" aria-label="Play {{ block.settings.title | escape }}">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#462c85"/></svg>
+              </button>
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.title != blank -%}
+            <p class="vc__title">{{ block.settings.title }}</p>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <p class="vc__desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+          {%- comment -%}
+            How-to-play text for a card that HAS a video. It is not shown in the card:
+            the GS video pop-up section shows it beside the video in its pop-up player.
+          {%- endcomment -%}
+          {%- if vtype != 'info' and vtype != '' -%}
+            {%- if block.settings.info_intro != blank or block.settings.info_content != blank -%}
+              <template class="vc__notes" data-heading="{{ block.settings.info_heading | strip | escape }}">
+                {%- if block.settings.info_intro != blank -%}
+                  <p class="vc__info-intro">{{ block.settings.info_intro }}</p>
+                {%- endif -%}
+                {%- if block.settings.info_content != blank -%}
+                  <div class="vc__info-content">{{ block.settings.info_content }}</div>
+                {%- endif -%}
+              </template>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- comment -%} ================= SIGN-UP POPUP (HTML) ================= {%- endcomment -%}
+  {%- if section.settings.gate -%}
+    {%- assign form_id = 'vc-form-' | append: section.id -%}
+    <div class="vc__modal" hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.modal_title | escape }}">
+      <div class="vc__modal-box">
+        <button type="button" class="vc__modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+
+        <div class="vc__modal-head">
+          <h4>{{ section.settings.modal_title }}</h4>
+        </div>
+
+        <div class="vc__modal-body">
+          {%- form 'customer', id: form_id, class: 'vc__form', novalidate: 'novalidate', onsubmit: 'return false;' -%}
+            <input type="hidden" name="contact[tags]" value="gymnastics-star" data-vc-tags>
+
+            <label class="vc__label" for="{{ form_id }}-name">{{ section.settings.name_label }}</label>
+            <input class="vc__input" id="{{ form_id }}-name" type="text" name="contact[first_name]" placeholder="First Name" autocomplete="given-name" required>
+
+            <label class="vc__label" for="{{ form_id }}-email">{{ section.settings.email_label }}</label>
+            <input class="vc__input" id="{{ form_id }}-email" type="email" name="contact[email]" placeholder="Email" autocomplete="email" required>
+
+            <label class="vc__check">
+              <input type="checkbox" name="vc_age" data-vc-age required>
+              <span>{{ section.settings.age_label }}<b class="vc__req">*</b></span>
+            </label>
+            <label class="vc__check">
+              <input type="checkbox" name="vc_marketing" data-vc-marketing>
+              <span>{{ section.settings.marketing_label }}</span>
+            </label>
+
+            <p class="vc__error" data-vc-error hidden></p>
+
+            <button type="submit" class="vc__submit">{{ section.settings.button_label }}</button>
+
+            {%- assign privacy = section.settings.privacy_url | default: routes.privacy_policy_url -%}
+            {%- if privacy != blank and section.settings.privacy_label != blank -%}
+              <a class="vc__privacy" href="{{ privacy }}" target="_blank" rel="noopener">{{ section.settings.privacy_label }}</a>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ================= TEXT POPUPS for blocks with no video ================= {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- assign info_url = block.settings.video_url | strip -%}
+    {%- if block.settings.video == blank and info_url == blank and block.settings.info_heading != blank -%}
+      <div class="vc__modal vc__modal--info" id="vc-info-{{ block.id }}" hidden role="dialog" aria-modal="true" aria-label="{{ block.settings.info_heading | escape }}">
+        <div class="vc__modal-box">
+          <button type="button" class="vc__modal-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+
+          <div class="vc__modal-head">
+            <h4>{{ block.settings.info_heading }}</h4>
+          </div>
+
+          <div class="vc__modal-body vc__info-body">
+            {%- if block.settings.info_intro != blank -%}
+              <p class="vc__info-intro">{{ block.settings.info_intro }}</p>
+            {%- endif -%}
+            {%- if block.settings.info_content != blank -%}
+              <div class="vc__info-content">{{ block.settings.info_content }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+<style>
+  html { scroll-behavior: smooth; }
+  .vc { scroll-margin-top: 160px; }
+
+  /* text popup (blocks without a video) */
+  .vc__modal--info .vc__modal-body { max-height: 70vh; overflow-y: auto; }
+  .vc__info-intro { font-weight: 600; font-size: 18px; margin: 0 0 14px; }
+  .vc__info-content p { margin: 0 0 12px; }
+  .vc__info-content ol,
+  .vc__info-content ul { margin: 0 0 12px; padding-left: 22px; }
+  .vc__info-content li { margin-bottom: 6px; }
+  .vc__cover--info { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+  .vc__info-label { color: #fff; font-family: 'Anton', sans-serif; font-size: 26px; line-height: 1.15; text-transform: uppercase; }
+</style>
+
+
+
+
+<script>
+  /* Global handler: loaded once per page, works across ALL Video Cards sections */
+  (function () {
+    if (window.__vcInit) return;
+    window.__vcInit = true;
+
+    /* ================= SIGN-UP POPUP (JS) ================= */
+    var KEY = 'vc_unlocked_v1';
+    var memoryUnlocked = false;
+    var pendingCard = null;
+    var openModalEl = null;
+
+    /* unlocked = logged-in Shopify customer, OR a cookie from an earlier sign-up on this device */
+    function isUnlocked() {
+      if (document.querySelector('.vc[data-vc-customer="true"]')) return true;   /* logged-in customers skip the form */
+      if (memoryUnlocked) return true;
+      if (document.cookie.indexOf('vc_unlocked=1') > -1) return true;
+      try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+    }
+    function setUnlocked() {
+      memoryUnlocked = true;
+      /* cookie remembers this device for 1 year (localStorage kept as a backup) */
+      document.cookie = 'vc_unlocked=1; path=/; max-age=31536000; SameSite=Lax';
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+    /* returns the popup element if this card is still locked, otherwise null */
+    function lockedModal(card) {
+      var section = card.closest('.vc');
+      if (!section || section.getAttribute('data-vc-gate') !== 'true') return null;
+      var modal = section.querySelector('.vc__modal:not(.vc__modal--info)');
+      return (modal && !isUnlocked()) ? modal : null;
+    }
+    function openModal(modal, card) {
+      pendingCard = card || null;
+      openModalEl = modal;
+      modal.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      var first = modal.querySelector('input[type="text"]');
+      if (first) setTimeout(function () { first.focus(); }, 50);
+    }
+    function closeModal() {
+      if (!openModalEl) return;
+      var wasInfo = openModalEl.classList.contains('vc__modal--info');
+      openModalEl.hidden = true;
+      openModalEl = null;
+      document.documentElement.style.overflow = '';
+      if (!wasInfo) {
+        try { sessionStorage.setItem('vc_dismissed', '1'); } catch (e) {}
+      }
+    }
+    function showError(modal, msg, field) {
+      var box = modal.querySelector('[data-vc-error]');
+      modal.querySelectorAll('.vc__input').forEach(function (i) { i.classList.remove('is-invalid'); });
+      if (field) field.classList.add('is-invalid');
+      if (box) { box.textContent = msg; box.hidden = !msg; }
+    }
+
+    function send(iframe, type, payload) {
+      try { iframe.contentWindow.postMessage(JSON.stringify(payload), '*'); } catch (e) {}
+    }
+
+    function pauseIframe(card) {
+      var f = card.querySelector('iframe');
+      if (!f) return;
+      var type = card.getAttribute('data-vc-type');
+      if (type === 'youtube') send(f, type, { event: 'command', func: 'pauseVideo', args: [] });
+      if (type === 'vimeo')   send(f, type, { method: 'pause' });
+    }
+
+    /* pause every other video (uploaded, mp4, YouTube, Vimeo) */
+    function pauseOthers(exceptCard) {
+      document.querySelectorAll('[data-vc-card]').forEach(function (card) {
+        if (card === exceptCard) return;
+        if (!card.classList.contains('is-started')) return;   /* never started: nothing to reset */
+
+        /* uploaded / mp4: stop, rewind, and reload so the thumbnail (poster) shows again */
+        var v = card.querySelector('video');
+        if (v) {
+          v.pause();
+          try { v.currentTime = 0; } catch (e) {}
+          v.load();
+        }
+
+        /* YouTube / Vimeo: remove the player so the cover image shows again */
+        var f = card.querySelector('iframe');
+        if (f && f.parentNode) f.parentNode.removeChild(f);
+
+        /* bring back the play button and the thumbnail look */
+        card.classList.remove('is-playing', 'is-started');
+      });
+    }
+
+    /* ---------- uploaded / mp4 videos (play events don't bubble => capture) ---------- */
+    document.addEventListener('play', function (e) {
+      var v = e.target;
+      if (!v || v.tagName !== 'VIDEO') return;
+      var card = v.closest('[data-vc-card]');
+      if (!card) return;
+
+      /* locked (not signed up) -> stop the video (e.g. started via native controls) and show the popup */
+      var lock = lockedModal(card);
+      if (lock) { v.pause(); openModal(lock, card); return; }
+
+      pauseOthers(card);
+      card.classList.add('is-playing', 'is-started');
+    }, true);
+
+    document.addEventListener('pause', function (e) {
+      var v = e.target;
+      if (!v || v.tagName !== 'VIDEO') return;
+      var card = v.closest('[data-vc-card]');
+      if (card) card.classList.remove('is-playing');
+    }, true);
+
+    document.addEventListener('ended', function (e) {
+      var v = e.target;
+      if (!v || v.tagName !== 'VIDEO') return;
+      var card = v.closest('[data-vc-card]');
+      if (card) card.classList.remove('is-playing', 'is-started');
+    }, true);
+
+    /* ---------- play button ---------- */
+    document.addEventListener('click', function (e) {
+      /* popup: close button or click on the dark backdrop */
+      if (e.target.closest('.vc__modal-close') ||
+          (e.target.classList && e.target.classList.contains('vc__modal'))) {
+        closeModal();
+        return;
+      }
+
+      var btn = e.target.closest('.vc__play');
+      if (!btn) return;
+      var card = btn.closest('[data-vc-card]');
+      if (!card) return;
+      var type = card.getAttribute('data-vc-type');
+
+      /* no video: open the text popup (no sign-up needed) */
+      if (type === 'info') {
+        var infoModal = document.getElementById(card.getAttribute('data-vc-info'));
+        if (infoModal) openModal(infoModal, null);
+        return;
+      }
+
+      /* popup: not signed up yet -> open the popup instead of playing */
+      var lock = lockedModal(card);
+      if (lock) { openModal(lock, card); return; }
+
+      pauseOthers(card);
+      card.classList.add('is-started');
+
+      if (type === 'upload' || type === 'file') {
+        var v = card.querySelector('video');
+        if (v) v.play();
+        return;
+      }
+
+      if (type === 'youtube' || type === 'vimeo') {
+        var id = card.getAttribute('data-vc-id');
+        if (!id || card.querySelector('iframe')) return;
+        var iframe = document.createElement('iframe');
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        iframe.allowFullscreen = true;
+        iframe.title = 'Video player';
+        iframe.src = type === 'youtube'
+          ? 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1'
+          : 'https://player.vimeo.com/video/' + id + '?autoplay=1';
+
+        iframe.addEventListener('load', function () {
+          /* subscribe to player events so we know if the user plays it again later */
+          if (type === 'youtube') send(iframe, type, { event: 'listening', id: id, channel: 'widget' });
+          if (type === 'vimeo') {
+            send(iframe, type, { method: 'addEventListener', value: 'play' });
+            send(iframe, type, { method: 'addEventListener', value: 'finish' });
+          }
+        });
+        card.appendChild(iframe);
+        card.classList.add('is-playing');
+      }
+    });
+
+    /* ================= SIGN-UP POPUP: Esc, scroll trigger, form ================= */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* open automatically on scroll / page load (set in section settings) */
+    function autoOpen() {
+      if (window.Shopify && Shopify.designMode) return;   /* not inside the theme editor */
+      if (isUnlocked()) return;
+      try { if (sessionStorage.getItem('vc_dismissed') === '1') return; } catch (e) {}
+      var section = document.querySelector('.vc[data-vc-gate="true"]:not([data-vc-trigger="click"])');
+      if (!section) return;
+      var modal = section.querySelector('.vc__modal:not(.vc__modal--info)');
+      if (!modal) return;
+
+      function show() { if (!isUnlocked() && !openModalEl) openModal(modal, null); }
+
+      if (section.getAttribute('data-vc-trigger') === 'load') {
+        var delay = (parseInt(section.getAttribute('data-vc-delay'), 10) || 0) * 1000;
+        setTimeout(show, delay);
+        return;
+      }
+      var distance = parseInt(section.getAttribute('data-vc-scroll'), 10) || 200;
+      function onScroll() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (y >= distance) { window.removeEventListener('scroll', onScroll); show(); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoOpen);
+    else autoOpen();
+
+    /* sign-up form (capture phase so it runs before any theme script) */
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form.classList || !form.classList.contains('vc__form')) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      var modal = form.closest('.vc__modal');
+      var nameEl = form.querySelector('input[name="contact[first_name]"]');
+      var emailEl = form.querySelector('input[name="contact[email]"]');
+      var ageEl = form.querySelector('[data-vc-age]');
+      var mktEl = form.querySelector('[data-vc-marketing]');
+      var tagsEl = form.querySelector('[data-vc-tags]');
+      var submitBtn = form.querySelector('.vc__submit');
+
+      if (!nameEl.value.trim()) { showError(modal, 'Please enter your first name.', nameEl); nameEl.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) {
+        showError(modal, 'Please enter a valid email address.', emailEl); emailEl.focus(); return;
+      }
+      if (!ageEl.checked) { showError(modal, 'Please confirm you are a parent or guardian aged 18 or over.'); return; }
+      showError(modal, '');
+
+      var optedIn = !!(mktEl && mktEl.checked); tagsEl.value = 'gymnastics-star, marketing-opt-in';
+
+      var label = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Please wait...';
+
+      function finish() {
+        setUnlocked();
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
+        closeModal();
+        /* if the visitor clicked a video before signing up, play it now */
+        if (pendingCard) {
+          var c = pendingCard; pendingCard = null;
+          var b = c.querySelector('.vc__play');
+          if (b) b.click();
+        }
+      }
+
+      /* Shopify's sign-up form always subscribes people to email marketing, so only save those who ticked the offers box. Everyone still gets the videos. */ if (!optedIn) { finish(); return; }
+      try {
+        fetch(form.getAttribute('action') || '/contact', {
+          method: 'POST',
+          body: new FormData(form),
+          credentials: 'same-origin'
+        }).then(finish, finish);
+      } catch (err) { finish(); }
+    }, true);
+
+    /* ---------- messages from YouTube / Vimeo iframes ---------- */
+    window.addEventListener('message', function (e) {
+      var data = e.data;
+      if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
+      if (!data || typeof data !== 'object') return;
+
+      var card = null;
+      document.querySelectorAll('[data-vc-card] iframe').forEach(function (f) {
+        if (f.contentWindow === e.source) card = f.closest('[data-vc-card]');
+      });
+      if (!card) return;
+
+      var type = card.getAttribute('data-vc-type');
+      var playing = false;
+      if (type === 'youtube') {
+        playing = (data.event === 'onStateChange' && data.info === 1) ||
+                  (data.event === 'infoDelivery' && data.info && data.info.playerState === 1);
+      }
+      if (type === 'vimeo') playing = data.event === 'play';
+
+      if (playing) pauseOthers(card);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Video Cards",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "Headings (leave empty to hide)" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID (menu link ke liye)", "info": "Bina # ke likhein, e.g. balance-block" },
+    { "type": "text", "id": "top_heading", "label": "Top heading", "info": "Big tilted heading, e.g. Learn Every Challenge With World Champion" },
+    { "type": "text", "id": "top_highlight", "label": "Top heading highlight (blue)" },
+    { "type": "checkbox", "id": "tilt", "label": "Tilt top heading", "default": true },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Balance Block" },
+    { "type": "text", "id": "subheading", "label": "Sub heading", "default": "Explore challenges that build balance and body control." },
+
+    { "type": "header", "content": "Sign-up gate popup" },
+    { "type": "checkbox", "id": "gate", "label": "Require sign-up before playing videos", "info": "Once a visitor signs up, every video section on the site unlocks for them.", "default": true },
+    {
+      "type": "select",
+      "id": "popup_trigger",
+      "label": "When should the popup open?",
+      "options": [
+        { "value": "scroll", "label": "When the visitor scrolls the page" },
+        { "value": "load", "label": "When the page loads" },
+        { "value": "click", "label": "Only when a locked video is clicked" }
+      ],
+      "default": "scroll"
+    },
+    { "type": "range", "id": "popup_scroll", "label": "Scroll distance before popup (px)", "info": "Used when the popup opens on scroll.", "min": 50, "max": 1500, "step": 50, "default": 200 },
+    { "type": "range", "id": "popup_delay", "label": "Delay after page load (seconds)", "info": "Used only when the popup opens on page load.", "min": 0, "max": 10, "step": 1, "default": 1 },
+    { "type": "text", "id": "modal_title", "label": "Popup title", "default": "Sign Up To Unlock Videos" },
+    { "type": "text", "id": "name_label", "label": "Name field label", "default": "Parent Or Guardian's First Name" },
+    { "type": "text", "id": "email_label", "label": "Email field label", "default": "Email Address" },
+    { "type": "text", "id": "age_label", "label": "Age checkbox text (required)", "default": "I'm A Parent Or Guardian Aged 18 Or Over" },
+    { "type": "text", "id": "marketing_label", "label": "Marketing checkbox text (optional)", "default": "Send Me New Challenges And Offers From SKILL BLOX" },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Unlock Videos" },
+    { "type": "text", "id": "privacy_label", "label": "Privacy link text", "default": "Privacy Policy" },
+    { "type": "url", "id": "privacy_url", "label": "Privacy link", "info": "Leave empty to use your store's Privacy Policy page." },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "range", "id": "gap", "label": "Gap between cards (px)", "min": 10, "max": 50, "step": 2, "default": 20 },
+    { "type": "range", "id": "padding", "label": "Top & bottom padding (px)", "min": 0, "max": 150, "step": 10, "default": 40 },
+
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#462c85" },
+    { "type": "color", "id": "card_color", "label": "Card color", "default": "#ffffff" },
+    { "type": "checkbox", "id": "show_dots", "label": "Show dotted pattern", "default": true },
+
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class", "info": "Added to the section wrapper, e.g. my-balance-block" }
+  ],
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "Video Card",
+      "settings": [
+        { "type": "header", "content": "Video (upload OR url)" },
+        { "type": "video", "id": "video", "label": "Upload video", "info": "If a video is uploaded, the URL below is ignored." },
+        { "type": "text", "id": "video_url", "label": "Video URL (optional)", "info": "YouTube, Vimeo or a direct .mp4 link. Used only when no video is uploaded." },
+        { "type": "image_picker", "id": "cover", "label": "Cover image (thumbnail)", "info": "For YouTube links, the YouTube thumbnail is used if this is empty." },
+        { "type": "header", "content": "Text" },
+        { "type": "text", "id": "title", "label": "Title (optional)", "default": "1 Body Part" },
+        { "type": "textarea", "id": "description", "label": "Description (optional)" },
+        { "type": "header", "content": "How to play text" },
+        { "type": "paragraph", "content": "No video: tapping the card opens this text in a pop-up. With a video: the intro line and content show beside the video in the pop-up player (needs the GS video pop-up section on the page)." },
+        { "type": "text", "id": "info_heading", "label": "Popup heading", "info": "e.g. Memory Game: Add On. With no video, leave empty to hide the pop-up." },
+        { "type": "text", "id": "info_intro", "label": "Intro line", "info": "e.g. How long a sequence can you remember?" },
+        { "type": "richtext", "id": "info_content", "label": "Popup content", "info": "How to play (use a numbered list), example, tips, players, etc." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Video Cards",
+      "blocks": [
+        { "type": "video_card" },
+        { "type": "video_card" },
+        { "type": "video_card" },
+        { "type": "video_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

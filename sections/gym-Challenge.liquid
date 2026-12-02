@@ -1,0 +1,712 @@
+<section id="GymnasticsChallenges-{{ section.id }}" class="gymnastics-challenges-section">
+<div class="gym-Container">
+  <!-- Background Image -->
+  <div class="gymnastics-challenges-section__background" aria-hidden="true">
+    {% if section.settings.background_image != blank %}
+      {{
+        section.settings.background_image
+        | image_url: width: 2400
+        | image_tag: loading: 'lazy', alt: ''
+      }}
+    {% else %}
+      <div
+        class="gymnastics-challenges-section__background-placeholder"
+        data-placeholder="Background image">
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="gymnastics-challenges-section__container">
+
+    <!-- Main Heading -->
+    {% if section.settings.main_heading != blank %}
+      <div class="gymnastics-challenges-section__header">
+        <h2>
+          {{ section.settings.main_heading | escape }}
+        </h2>
+      </div>
+    {% endif %}
+
+
+    <!-- Balance Block Category -->
+    <div class="gymnastics-challenges-section__category" id="balance-block" style="scroll-margin-top:160px">
+
+      {% if section.settings.balance_heading != blank %}
+        <h3 class="gymnastics-challenges-section__category-heading">
+          {{ section.settings.balance_heading | escape }}
+        </h3>
+      {% endif %}
+
+      {% if section.settings.balance_description != blank %}
+        <div class="gymnastics-challenges-section__category-description">
+          {{ section.settings.balance_description }}
+        </div>
+      {% endif %}
+
+      <div class="gymnastics-challenges-section__cards">
+
+        {% for block in section.blocks %}
+          {% if block.settings.group == 'balance' %}
+
+            <div
+              class="gymnastics-challenges-section__card"
+              {{ block.shopify_attributes }}
+            >
+
+              {% assign has_popup = false %}
+              {% if block.settings.popup_instruction != blank %}
+                {% assign has_popup = true %}
+              {% endif %}
+
+              {% if has_popup %}
+                <button
+                  type="button"
+                  class="gymnastics-challenges-section__card-link gc-popup__trigger"
+                  aria-haspopup="dialog"
+                  aria-label="{{ block.settings.challenge_name | default: block.settings.challenge_image.alt | escape }}"
+                  data-gc-open
+                  data-name="{{ block.settings.challenge_name | escape }}"
+                  data-video="{{ block.settings.popup_video_link }}"
+                  {% if block.settings.challenge_image != blank %}
+                    data-image="{{ block.settings.challenge_image | image_url: width: 800 }}"
+                  {% endif %}
+                >
+              {% elsif block.settings.challenge_link != blank %}
+                <a
+                  href="{{ block.settings.challenge_link }}"
+                  aria-label="{{ block.settings.challenge_name | default: block.settings.challenge_image.alt | escape }}"
+                  class="gymnastics-challenges-section__card-link"
+                >
+              {% else %}
+                <div class="gymnastics-challenges-section__card-content">
+              {% endif %}
+
+                {% if block.settings.challenge_image != blank %}
+
+                  {% assign challenge_alt = block.settings.challenge_image.alt
+                    | default: block.settings.challenge_name
+                  %}
+
+                  {{
+                    block.settings.challenge_image
+                    | image_url: width: 500
+                    | image_tag:
+                      loading: 'lazy',
+                      alt: challenge_alt
+                  }}
+
+                {% else %}
+                  <div
+                    class="gymnastics-challenges-section__card-placeholder"
+                    data-placeholder="Challenge image">
+                  </div>
+                {% endif %}
+
+              {% if has_popup %}
+                </button>
+                <div class="gc-popup__data" hidden>
+                  <div data-gc-instruction>{{ block.settings.popup_instruction | escape }}</div>
+                  <div data-gc-tip>{{ block.settings.popup_tip }}</div>
+                  {% if block.settings.popup_video_file != blank %}
+                    <template data-gc-video-tpl>
+                      {{
+                        block.settings.popup_video_file
+                        | video_tag:
+                          controls: true,
+                          playsinline: true,
+                          preload: 'none',
+                          image_size: '800x'
+                      }}
+                    </template>
+                  {% endif %}
+                </div>
+              {% elsif block.settings.challenge_link != blank %}
+                </a>
+              {% else %}
+                </div>
+              {% endif %}
+
+            </div>
+
+          {% endif %}
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+
+    <!-- Skill & Strength Block Category -->
+    <div class="gymnastics-challenges-section__category" id="skill-strength-block" style="scroll-margin-top:160px">
+
+      {% if section.settings.strength_heading != blank %}
+        <h3 class="gymnastics-challenges-section__category-heading">
+          {{ section.settings.strength_heading | escape }}
+        </h3>
+      {% endif %}
+
+      {% if section.settings.strength_description != blank %}
+        <div class="gymnastics-challenges-section__category-description">
+          {{ section.settings.strength_description }}
+        </div>
+      {% endif %}
+
+      <div class="gymnastics-challenges-section__cards">
+
+        {% for block in section.blocks %}
+          {% if block.settings.group == 'strength' %}
+
+            <div
+              class="gymnastics-challenges-section__card"
+              {{ block.shopify_attributes }}
+            >
+
+              {% assign has_popup = false %}
+              {% if block.settings.popup_instruction != blank %}
+                {% assign has_popup = true %}
+              {% endif %}
+
+              {% if has_popup %}
+                <button
+                  type="button"
+                  class="gymnastics-challenges-section__card-link gc-popup__trigger"
+                  aria-haspopup="dialog"
+                  aria-label="{{ block.settings.challenge_name | default: block.settings.challenge_image.alt | escape }}"
+                  data-gc-open
+                  data-name="{{ block.settings.challenge_name | escape }}"
+                  data-video="{{ block.settings.popup_video_link }}"
+                  {% if block.settings.challenge_image != blank %}
+                    data-image="{{ block.settings.challenge_image | image_url: width: 800 }}"
+                  {% endif %}
+                >
+              {% elsif block.settings.challenge_link != blank %}
+                <a
+                  href="{{ block.settings.challenge_link }}"
+                  aria-label="{{ block.settings.challenge_name | default: block.settings.challenge_image.alt | escape }}"
+                  class="gymnastics-challenges-section__card-link"
+                >
+              {% else %}
+                <div class="gymnastics-challenges-section__card-content">
+              {% endif %}
+
+                {% if block.settings.challenge_image != blank %}
+
+                  {% assign challenge_alt = block.settings.challenge_image.alt
+                    | default: block.settings.challenge_name
+                  %}
+
+                  {{
+                    block.settings.challenge_image
+                    | image_url: width: 500
+                    | image_tag:
+                      loading: 'lazy',
+                      alt: challenge_alt
+                  }}
+
+                {% else %}
+                  <div
+                    class="gymnastics-challenges-section__card-placeholder"
+                    data-placeholder="Challenge image">
+                  </div>
+                {% endif %}
+
+              {% if has_popup %}
+                </button>
+                <div class="gc-popup__data" hidden>
+                  <div data-gc-instruction>{{ block.settings.popup_instruction | escape }}</div>
+                  <div data-gc-tip>{{ block.settings.popup_tip }}</div>
+                  {% if block.settings.popup_video_file != blank %}
+                    <template data-gc-video-tpl>
+                      {{
+                        block.settings.popup_video_file
+                        | video_tag:
+                          controls: true,
+                          playsinline: true,
+                          preload: 'none',
+                          image_size: '800x'
+                      }}
+                    </template>
+                  {% endif %}
+                </div>
+              {% elsif block.settings.challenge_link != blank %}
+                </a>
+              {% else %}
+                </div>
+              {% endif %}
+
+            </div>
+
+          {% endif %}
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Challenge popup (one shared popup, filled when a card is tapped) -->
+<div
+  class="gc-popup"
+  id="gc-popup-{{ section.id }}"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="gc-popup-title-{{ section.id }}"
+  hidden
+>
+  <div class="gc-popup__overlay" data-gc-close></div>
+  <div class="gc-popup__box">
+    <button type="button" class="gc-popup__close" aria-label="Close" data-gc-close>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+
+    <div class="gc-popup__top">
+      <div class="gc-popup__art">
+        <img src="" alt="" data-gc-image>
+      </div>
+      <div class="gc-popup__text">
+        <h3 class="gc-popup__title" id="gc-popup-title-{{ section.id }}" data-gc-title></h3>
+
+        <h4 class="gc-popup__label">Instruction:</h4>
+        <p class="gc-popup__body" data-gc-instruction-out></p>
+
+        <div class="gc-popup__tip" data-gc-tip-wrap>
+          <h4 class="gc-popup__label">Tip:</h4>
+          <div class="gc-popup__body" data-gc-tip-out></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gc-popup__player" data-gc-player hidden></div>
+
+    <a href="#" class="gc-popup__video" data-gc-video>
+      {{ section.settings.popup_button_label | default: "Watch Beth's Video" | escape }}
+    </a>
+  </div>
+</div>
+
+<style>
+  #GymnasticsChallenges-{{ section.id }} .gc-popup__trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-align: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #GymnasticsChallenges-{{ section.id }} .gc-popup__trigger:focus-visible {
+    outline: 3px solid #3b1f7a;
+    outline-offset: 3px;
+  }
+
+  /* Popup (moved to <body> by JS, so styles use the .gc-popup class only) */
+  .gc-popup {
+    --gc-purple: #3b1f7a;
+    --gc-cyan: #22c3ee;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .gc-popup[hidden] { display: none; }
+  .gc-popup__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(40, 30, 60, 0.55);
+  }
+  .gc-popup__box {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 32px 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+  .gc-popup__close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: var(--gc-purple);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .gc-popup__top {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .gc-popup__art {
+    flex: 0 0 235px;
+  }
+  .gc-popup__art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .gc-popup__text { flex: 1 1 auto; min-width: 0; }
+  .gc-popup__title {
+    margin: 0 0 18px;
+    color: var(--gc-purple);
+    font-size: 40px;
+    line-height: 1;
+  }
+  .gc-popup__label {
+    margin: 0 0 6px;
+    color: var(--gc-purple);
+    font-size: 22px;
+    line-height: 1.1;
+  }
+  .gc-popup__body {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #111;
+  }
+  .gc-popup__body p { margin: 0; }
+  .gc-popup__video {
+    display: block;
+    margin-top: 28px;
+    padding: 16px 20px;
+    border-radius: 4px;
+    background: var(--gc-cyan);
+    color: var(--gc-purple);
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .gc-popup__video[hidden] { display: none; }
+  .gc-popup__player { margin-top: 24px; }
+  .gc-popup__player[hidden] { display: none; }
+  .gc-popup__player video {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    border-radius: 8px;
+    background: #000;
+  }
+  .gc-popup__video:hover,
+  .gc-popup__video:focus-visible { filter: brightness(0.95); }
+
+  body.gc-popup-open { overflow: hidden; }
+
+  @media (max-width: 640px) {
+    .gc-popup__box { padding: 20px 18px 22px; }
+    .gc-popup__top { flex-direction: column; gap: 16px; }
+    .gc-popup__art { flex: none; width: 150px; }
+    .gc-popup__title { font-size: 32px; margin-bottom: 12px; }
+    .gc-popup__video { font-size: 20px; }
+    .gc-popup__close { top: -10px; right: -6px; }
+  }
+</style>
+
+<script>
+  (function () {
+    var section = document.getElementById('GymnasticsChallenges-{{ section.id }}');
+    var popup = document.getElementById('gc-popup-{{ section.id }}');
+    if (!section || !popup) return;
+
+    // Move popup to <body> so no parent (overflow/transform) can clip it.
+    document.body.appendChild(popup);
+
+    var imgEl = popup.querySelector('[data-gc-image]');
+    var titleEl = popup.querySelector('[data-gc-title]');
+    var instrEl = popup.querySelector('[data-gc-instruction-out]');
+    var tipWrap = popup.querySelector('[data-gc-tip-wrap]');
+    var tipEl = popup.querySelector('[data-gc-tip-out]');
+    var videoEl = popup.querySelector('[data-gc-video]');
+    var playerEl = popup.querySelector('[data-gc-player]');
+    var currentTpl = null;
+    var lastFocus = null;
+
+    function resetPlayer() {
+      var v = playerEl.querySelector('video');
+      if (v) { try { v.pause(); } catch (err) {} }
+      playerEl.innerHTML = '';
+      playerEl.hidden = true;
+    }
+
+    function openPopup(btn) {
+      var card = btn.closest('.gymnastics-challenges-section__card');
+      var data = card ? card.querySelector('.gc-popup__data') : null;
+      var name = btn.getAttribute('data-name') || '';
+      var image = btn.getAttribute('data-image') || '';
+      var video = btn.getAttribute('data-video') || '';
+      var instr = data ? data.querySelector('[data-gc-instruction]').textContent : '';
+      var tip = data ? data.querySelector('[data-gc-tip]').innerHTML.trim() : '';
+
+      titleEl.textContent = name;
+      instrEl.textContent = instr;
+
+      if (image) {
+        imgEl.src = image;
+        imgEl.alt = name;
+        imgEl.parentNode.hidden = false;
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.parentNode.hidden = true;
+      }
+
+      if (tip) {
+        tipEl.innerHTML = tip;
+        tipWrap.hidden = false;
+      } else {
+        tipWrap.hidden = true;
+      }
+
+      resetPlayer();
+      currentTpl = data ? data.querySelector('[data-gc-video-tpl]') : null;
+
+      if (currentTpl) {
+        // Uploaded video: button plays it inside the popup
+        videoEl.href = '#';
+        videoEl.setAttribute('data-mode', 'play');
+        videoEl.hidden = false;
+      } else if (video) {
+        // No upload: button goes to the Academy page link
+        videoEl.href = video;
+        videoEl.setAttribute('data-mode', 'link');
+        videoEl.hidden = false;
+      } else {
+        videoEl.hidden = true;
+      }
+
+      lastFocus = btn;
+      popup.hidden = false;
+      document.body.classList.add('gc-popup-open');
+      var closeBtn = popup.querySelector('.gc-popup__close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePopup() {
+      if (popup.hidden) return;
+      resetPlayer();
+      popup.hidden = true;
+      document.body.classList.remove('gc-popup-open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    videoEl.addEventListener('click', function (e) {
+      if (videoEl.getAttribute('data-mode') !== 'play' || !currentTpl) return;
+      e.preventDefault();
+      resetPlayer();
+      playerEl.appendChild(currentTpl.content.cloneNode(true));
+      playerEl.hidden = false;
+      var v = playerEl.querySelector('video');
+      if (v) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      playerEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+
+    section.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-gc-open]');
+      if (btn) openPopup(btn);
+    });
+
+    // Close on the X button, or on a click anywhere outside the white popup box.
+    document.addEventListener('click', function (e) {
+      if (popup.hidden) return;
+      if (e.target.closest('[data-gc-open]')) return; // the click that just opened it
+      if (e.target.closest('[data-gc-close]') || !e.target.closest('.gc-popup__box')) {
+        closePopup();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (popup.hidden) return;
+      if (e.key === 'Escape') closePopup();
+      if (e.key === 'Tab') {
+        var focusable = popup.querySelectorAll('a[href]:not([hidden]), button');
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    });
+
+    // Theme editor: clean up the moved popup if the section is removed.
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+        popup.remove();
+        document.body.classList.remove('gc-popup-open');
+      }
+    });
+  })();
+</script>
+</section>
+
+
+{% schema %}
+{
+  "name": "Gymnastics Challenges",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "header",
+      "content": "Main Heading"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main heading",
+      "default": "Rolled A Challenge? Tap It To Learn It"
+    },
+    {
+      "type": "header",
+      "content": "Balance Block"
+    },
+    {
+      "type": "text",
+      "id": "balance_heading",
+      "label": "Balance heading",
+      "default": "Balance Block"
+    },
+    {
+      "type": "richtext",
+      "id": "balance_description",
+      "label": "Balance description",
+      "default": "<p>Explore challenges that build balance and body control.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Skill & Strength Block"
+    },
+    {
+      "type": "text",
+      "id": "strength_heading",
+      "label": "Strength heading",
+      "default": "Skill & Strength Block"
+    },
+    {
+      "type": "richtext",
+      "id": "strength_description",
+      "label": "Strength description",
+      "default": "<p>Try challenges that develop strength and gymnastics skills.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Challenge popup"
+    },
+    {
+      "type": "text",
+      "id": "popup_button_label",
+      "label": "Video button text",
+      "default": "Watch Beth's Video"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "challenge",
+      "name": "Challenge Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Challenge category",
+          "options": [
+            {
+              "value": "balance",
+              "label": "Balance Block"
+            },
+            {
+              "value": "strength",
+              "label": "Skill & Strength Block"
+            }
+          ],
+          "default": "balance"
+        },
+        {
+          "type": "text",
+          "id": "challenge_name",
+          "label": "Challenge name",
+          "info": "Used as an accessible label for the challenge image. Also the popup heading."
+        },
+        {
+          "type": "image_picker",
+          "id": "challenge_image",
+          "label": "Challenge image",
+          "info": "Also shown as the artwork in the popup."
+        },
+        {
+          "type": "url",
+          "id": "challenge_link",
+          "label": "Challenge link",
+          "info": "Only used when the popup instruction below is empty."
+        },
+        {
+          "type": "header",
+          "content": "Popup content"
+        },
+        {
+          "type": "textarea",
+          "id": "popup_instruction",
+          "label": "Instruction",
+          "info": "If filled, tapping this card opens the popup instead of the link."
+        },
+        {
+          "type": "richtext",
+          "id": "popup_tip",
+          "label": "Tip",
+          "info": "Use bold for the word Try:"
+        },
+        {
+          "type": "video",
+          "id": "popup_video_file",
+          "label": "Upload Beth's video (optional)",
+          "info": "If added, the button plays this video inside the popup. Takes priority over the link below."
+        },
+        {
+          "type": "url",
+          "id": "popup_video_link",
+          "label": "Watch Beth's Video link",
+          "info": "Link to this face on the Academy page. Used when no video is uploaded."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Gymnastics Challenges"
+    }
+  ]
+}
+{% endschema %}

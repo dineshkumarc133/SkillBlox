@@ -1,0 +1,125 @@
+{%- comment -%}
+  Video pop-up for the Academy "Video Cards" sections.
+  Videos whose title is listed in this section's settings open in a pop-up player instead of playing in the card.
+  A card that has a video AND how-to-play text (the card's "Intro line" / "Popup content") always opens here,
+  with the text shown beside the video (under it on phones).
+  Works with the existing sign-up gate: if the visitor has not signed up yet, the sign-up form shows first,
+  then the pop-up opens. Remove this section to go back to playing in place. Added Nov 2026.
+{%- endcomment -%}
+<style>
+#gsv-dlg{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;overflow:visible}
+#gsv-dlg::backdrop{background:rgba(20,12,45,.82)}
+#gsv-dlg .gsv-box{position:relative;background:#432d7c;border-radius:16px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);font-family:Montserrat,Poppins,Arial,sans-serif;box-sizing:border-box}
+#gsv-dlg .gsv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 10px 6px}
+#gsv-dlg .gsv-title{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;line-height:1.2;color:#fff;margin:0;letter-spacing:.01em}
+#gsv-dlg .gsv-x{all:unset;cursor:pointer;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1}
+#gsv-dlg .gsv-x:focus-visible{outline:3px solid #0bc2f3;outline-offset:2px}
+#gsv-dlg video{display:block;width:auto;height:auto;max-width:min(92vw,960px);max-height:calc(100dvh - 120px);border-radius:10px;background:#000}
+#gsv-dlg .gsv-body{display:flex;flex-direction:column;gap:12px}
+#gsv-dlg .gsv-notes{background:#fff;color:#111;border-radius:10px;padding:16px 18px;font-family:Poppins,Montserrat,Arial,sans-serif;font-size:15px;line-height:1.55;text-align:left;box-sizing:border-box}
+#gsv-dlg .gsv-notes[hidden]{display:none}
+#gsv-dlg .gsv-notes .vc__info-intro{font-weight:600;font-size:17px;line-height:1.35;color:#432d7c;margin:0 0 12px}
+#gsv-dlg .gsv-notes p{margin:0 0 10px}
+#gsv-dlg .gsv-notes p:last-child{margin-bottom:0}
+#gsv-dlg .gsv-notes ol,#gsv-dlg .gsv-notes ul{margin:0 0 10px;padding-left:22px}
+#gsv-dlg .gsv-notes li{margin-bottom:6px}
+#gsv-dlg .gsv-notes strong{font-weight:600}
+/* video + how-to-play text */
+#gsv-dlg .gsv-box.has-notes{width:min(94vw,1180px);max-height:calc(100dvh - 24px);overflow-y:auto}
+#gsv-dlg .has-notes video{width:100%;height:auto;max-width:none;max-height:50dvh;aspect-ratio:16/9;object-fit:contain}
+#gsv-dlg .has-notes .gsv-head{position:sticky;top:0;z-index:1;background:#432d7c;margin:-12px -12px 0;padding:12px 12px 10px 18px;border-radius:16px 16px 0 0}
+@media (min-width:900px){
+  #gsv-dlg .gsv-box.has-notes{overflow:visible;max-height:none}
+  #gsv-dlg .has-notes .gsv-head{position:static;margin:0;padding:2px 2px 10px 6px;background:none}
+  #gsv-dlg .has-notes .gsv-body{flex-direction:row;align-items:flex-start}
+  #gsv-dlg .has-notes video{flex:1 1 auto;min-width:0;width:100%;max-height:calc(100dvh - 110px)}
+  #gsv-dlg .has-notes .gsv-notes{flex:0 0 340px;max-height:calc(100dvh - 110px);overflow-y:auto}
+}
+</style>
+
+<dialog id="gsv-dlg" aria-labelledby="gsv-title">
+  <div class="gsv-box">
+    <div class="gsv-head"><h3 class="gsv-title" id="gsv-title"></h3><button type="button" class="gsv-x" aria-label="Close video">&times;</button></div>
+    <div class="gsv-body">
+      <video controls playsinline preload="auto"></video>
+      <div class="gsv-notes" hidden></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  if(window.__gsvInit) return; window.__gsvInit=true;
+  var ALL={{ section.settings.all | json }};
+  var TITLES={{ section.settings.titles | default: '' | json }}.split(',').map(function(t){return t.trim().toLowerCase().replace(/\s+/g,' ')}).filter(Boolean);
+  var dlg=document.getElementById('gsv-dlg'); if(!dlg) return;
+  var box=dlg.querySelector('.gsv-box'), player=dlg.querySelector('video'), titleEl=dlg.querySelector('.gsv-title'), notesEl=dlg.querySelector('.gsv-notes');
+  function titleOf(card){var item=card.parentElement, t=item&&item.querySelector('.vc__title');return t?t.textContent.trim():''}
+  function notesOf(card){var item=card.parentElement;return item?item.querySelector('template.vc__notes'):null}
+  function wanted(card){
+    if(!card||card.getAttribute('data-vc-type')==='info') return false;
+    if(!card.querySelector('video')) return false;
+    if(ALL||notesOf(card)) return true;
+    return TITLES.indexOf(titleOf(card).toLowerCase().replace(/\s+/g,' '))>-1;
+  }
+  function unlocked(){
+    if(document.querySelector('.vc[data-vc-customer="true"]')) return true;
+    if(document.cookie.indexOf('vc_unlocked=1')>-1) return true;
+    try{return localStorage.getItem('vc_unlocked_v1')==='1'}catch(e){return false}
+  }
+  function locked(card){var s=card.closest('.vc');return !!(s&&s.getAttribute('data-vc-gate')==='true'&&s.querySelector('.vc__modal:not(.vc__modal--info)')&&!unlocked())}
+  function open(card){
+    var src=card.querySelector('video'), notes=notesOf(card);
+    document.querySelectorAll('[data-vc-card] video').forEach(function(v){try{v.pause()}catch(e){}});
+    player.innerHTML=''; player.removeAttribute('src'); player.removeAttribute('poster');
+    var sources=src.querySelectorAll('source');
+    if(sources.length){sources.forEach(function(s){player.appendChild(s.cloneNode(true))})} else {player.src=src.currentSrc||src.src}
+    if(src.poster) player.poster=src.poster;
+    var heading=notes&&notes.getAttribute('data-heading');
+    titleEl.textContent=heading||titleOf(card).replace(/^\d+\s+/,'');
+    notesEl.innerHTML='';
+    if(notes){notesEl.appendChild(notes.content.cloneNode(true)); notesEl.hidden=false; notesEl.scrollTop=0; box.classList.add('has-notes'); box.scrollTop=0}
+    else {notesEl.hidden=true; box.classList.remove('has-notes')}
+    player.load();
+    if(!dlg.open) dlg.showModal();
+    var p=player.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  function close(){ if(dlg.open) dlg.close() }
+  dlg.addEventListener('close',function(){try{player.pause()}catch(e){} player.innerHTML=''; player.removeAttribute('src'); player.load(); notesEl.innerHTML=''; notesEl.hidden=true; box.classList.remove('has-notes')});
+  dlg.querySelector('.gsv-x').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+  /* runs before the Video Cards click handler (capture phase) */
+  document.addEventListener('click',function(e){
+    var hit=e.target.closest&&(e.target.closest('.vc__play')||e.target.closest('[data-vc-card] video'));
+    if(!hit) return;
+    var card=hit.closest('[data-vc-card]');
+    if(!wanted(card)) return;
+    if(locked(card)) return; /* let the sign-up form open first; it re-clicks play afterwards */
+    e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+    open(card);
+  },true);
+  /* stop pop-up videos from playing in the card (for example via keyboard or the native controls) */
+  document.addEventListener('play',function(e){
+    var v=e.target; if(!v||v.tagName!=='VIDEO'||v===player) return;
+    var card=v.closest('[data-vc-card]'); if(!wanted(card)) return;
+    v.pause(); if(!locked(card)) open(card);
+  },true);
+  function prep(){document.querySelectorAll('[data-vc-card]').forEach(function(card){if(wanted(card)){var v=card.querySelector('video');v.removeAttribute('controls');card.classList.add('gsv-popup')}})}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',prep); else prep();
+  document.addEventListener('shopify:section:load',prep);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "GS video pop-up",
+  "tag": "div",
+  "class": "gsv-section",
+  "settings": [
+    { "type": "paragraph", "content": "Opens chosen videos from the Video Cards sections on this page in a pop-up player instead of playing them in the card. A video card that also has how-to-play text (Intro line or Popup content) always opens here, with the text beside the video. This section shows nothing on its own." },
+    { "type": "text", "id": "titles", "label": "Video titles to open in a pop-up", "info": "Exactly as shown under the video. Separate several with commas.", "default": "04 Beth Says" },
+    { "type": "checkbox", "id": "all", "label": "Open every video in a pop-up", "default": false }
+  ],
+  "presets": [ { "name": "GS video pop-up" } ]
+}
+{% endschema %}

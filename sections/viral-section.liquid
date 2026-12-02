@@ -1,0 +1,160 @@
+<section class="viral-sensation">
+  <div class="page-width">
+  <h5 class="sub-heading">{{ section.settings.heading }}</h5>
+  <h2 class="common-heading">{{ section.settings.subheading }}</h2>
+
+  <div class="video-slider">
+    {% for block in section.blocks %}
+      <div class="video-slide" {{ block.shopify_attributes }}>
+        <div class="video-container">
+          <video 
+            src="{{ block.settings.video_url }}" 
+            poster="{{ block.settings.thumbnail | image_url }}" 
+            controls
+            class="video-player">
+          </video>
+
+
+<div></div>
+<div class="video-footer">
+  {% case block.settings.platform %}
+    {% when 'tiktok' %}
+      <a href="{{ block.settings.platform_link }}" target="_blank" rel="noopener">
+        <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/image_2_1.png?v=1762843092" alt="TikTok" class="platform-icon">
+      </a>
+      
+          {% if block.settings.view_count != blank %}
+            <p class="view-count">{{ block.settings.view_count }}</p>
+          {% endif %}
+
+    {% when 'instagram' %}
+      <a href="{{ block.settings.platform_link }}" target="_blank" rel="noopener">
+        <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/Vector_45.png?v=1762843171" alt="Instagram" class="platform-icon">
+      </a>
+      
+
+    {% when 'youtube' %}
+      <a href="{{ block.settings.platform_link }}" target="_blank" rel="noopener">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" class="platform-icon">
+        <span class="platform-name">YouTube</span>
+      </a>
+
+    {% when 'facebook' %}
+      <a href="{{ block.settings.platform_link }}" target="_blank" rel="noopener">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook" class="platform-icon">
+        <span class="platform-name">Facebook</span>
+      </a>
+
+    {% else %}
+      <a href="{{ block.settings.platform_link }}" target="_blank" rel="noopener">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="Social" class="platform-icon">
+        <span class="platform-name">Other</span>
+      </a>
+  {% endcase %}
+</div>
+
+
+
+        </div>
+
+
+      </div>
+    {% endfor %}
+  </div>
+  </div>
+</section>
+
+<!-- Include Slick Slider -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    $('.video-slider').slick({
+      dots: false,
+      infinite: true,
+      speed: 500,
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      autoplay: false,
+      autoplaySpeed: 3000,
+      arrows: false,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: { slidesToShow: 2 }
+        },
+        {
+          breakpoint: 600,
+          settings: { slidesToShow: 1 }
+        }
+      ]
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Viral Sensation Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A Viral Sensation"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "250 Million Views & Counting"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_block",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL",
+          "info": "Paste a .mp4 video link or YouTube embed URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail image"
+        },
+        {
+          "type": "select",
+          "id": "platform",
+          "label": "Social Media Platform",
+          "options": [
+            { "value": "tiktok", "label": "TikTok" },
+            { "value": "instagram", "label": "Instagram" },
+            { "value": "youtube", "label": "YouTube" },
+            { "value": "facebook", "label": "Facebook" },
+            { "value": "other", "label": "Other" }
+          ],
+          "default": "tiktok"
+        },
+        {
+          "type": "text",
+          "id": "view_count",
+          "label": "View count",
+          "default": "7.8 M"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Viral Sensation Slider",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

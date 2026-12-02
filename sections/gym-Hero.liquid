@@ -1,0 +1,229 @@
+<section class="skill-blox-hero">
+    <div class="gym-Container">
+  <div class="skill-blox-hero__container">
+
+  <!-- Background Media Wrapper (Show Thumbnail ONLY if Video is not added) -->
+    <div class="skill-blox-hero__media">
+      {%- if section.settings.video != blank -%}
+        <!-- Shopify Hosted Video -->
+        {{
+          section.settings.video
+          | video_tag:
+            image_size: '1920x',
+            autoplay: section.settings.video_autoplay,
+            loop: section.settings.video_loop,
+            muted: section.settings.video_muted,
+            controls: section.settings.video_controls,
+            playsinline: true,
+            class: 'skill-blox-hero__video'
+        }}
+
+      {%- elsif section.settings.video_url != blank -%}
+        <!-- Direct / External MP4 Video URL -->
+        <video
+          class="skill-blox-hero__video"
+          {% if section.settings.video_autoplay %}autoplay{% endif %}
+          {% if section.settings.video_loop %}loop{% endif %}
+          {% if section.settings.video_muted %}muted{% endif %}
+          {% if section.settings.video_controls %}controls{% endif %}
+          playsinline
+        >
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video>
+
+      {%- else -%}
+        <!-- Fallback Thumbnail (Rendered ONLY when no video is added) -->
+        <div class="skill-blox-hero__thumbnail">
+          {%- if section.settings.video_thumbnail != blank -%}
+            {{
+              section.settings.video_thumbnail
+              | image_url: width: 1920
+              | image_tag:
+                alt: section.settings.video_thumbnail_alt,
+                class: 'skill-blox-hero__thumbnail-img',
+                loading: 'eager',
+                fetchpriority: 'high'
+            }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'skill-blox-hero__placeholder-svg skill-blox-hero__placeholder-svg--thumbnail' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <!-- Optional Overlay Layer for Designer Styling -->
+      <div class="skill-blox-hero__overlay"></div>
+    </div>
+
+    <!-- Foreground Hero Content -->
+    <div class="skill-blox-hero__content">
+      
+      <!-- Boxed Headline ("Move. Improve. Repeat") -->
+      {%- if section.settings.heading_prefix != blank or section.settings.heading_highlight != blank or section.settings.heading_suffix != blank -%}
+        <div class="skill-blox-hero__heading-box">
+          <h1 class="skill-blox-hero__heading">
+            {%- if section.settings.heading_prefix != blank -%}
+              <span class="skill-blox-hero__heading-prefix">{{ section.settings.heading_prefix | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.heading_highlight != blank -%}
+              <span class="skill-blox-hero__heading-highlight">{{ section.settings.heading_highlight | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.heading_suffix != blank -%}
+              <span class="skill-blox-hero__heading-suffix">{{ section.settings.heading_suffix | escape }}</span>
+            {%- endif -%}
+          </h1>
+        </div>
+      {%- endif -%}
+
+      <!-- Subheading ("The Original Gymnastics Training Dice") -->
+      {%- if section.settings.subheading != blank -%}
+        <p class="skill-blox-hero__subheading">
+          {{ section.settings.subheading | escape }}
+        </p>
+      {%- endif -%}
+
+      <!-- CTA Button ("Shop Now") -->
+      {%- if section.settings.button_label != blank -%}
+        <div class="skill-blox-hero__actions">
+          <a
+            href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+            class="skill-blox-hero__button"
+          >
+            {{ section.settings.button_label | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Second button under Shop Now (e.g. How to Play), added Nov 2026 {%- endcomment -%}
+      {%- if section.settings.button2_label != blank -%}
+        <div class="skill-blox-hero__actions skill-blox-hero__actions--secondary">
+          <a href="{{ section.settings.button2_link | default: '#' }}" class="skill-blox-hero__button skill-blox-hero__button--secondary">{{ section.settings.button2_label | escape }}</a>
+        </div>
+        <style>.skill-blox-hero__button--secondary{background:transparent;color:#fff;border:3px solid var(--theme-blue);margin-top:14px}.skill-blox-hero__button--secondary:hover{color:#fff}.skill-blox-hero__button--secondary::before{background:rgba(41,170,225,.35)}</style>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "Skill Blox Hero",
+  "tag": "section",
+  "class": "section-skill-blox-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Video & Thumbnail Media"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Hero Video (Shopify-hosted)"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Fallback MP4 Video URL",
+      "info": "Used if no Shopify-hosted video is selected above."
+    },
+    {
+      "type": "image_picker",
+      "id": "video_thumbnail",
+      "label": "Video Thumbnail / Poster Image",
+      "info": "Displays while the video loads or as a fallback image."
+    },
+    {
+      "type": "text",
+      "id": "video_thumbnail_alt",
+      "label": "Thumbnail Alt Text",
+      "default": "Skill Blox Gymnastics Training Dice Hero Video"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Autoplay video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "Loop video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_muted",
+      "label": "Mute video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_controls",
+      "label": "Show video controls",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Hero Text Content"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading First Part",
+      "default": "Move."
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading Highlighted Word",
+      "default": "Improve."
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading Last Part",
+      "default": "Repeat"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "The Original Gymnastics Training Dice"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Second button label",
+      "info": "Shows under the first button. Leave empty to hide it.",
+      "default": "How to Play"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Second button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skill Blox Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,245 @@
+
+<section id="GymnasticsStar-{{ section.id }}" class="gymnastics-star-feature">
+<div class="gym-Container">
+
+  <!-- Background Image -->
+  <div class="gymnastics-star-feature__background" aria-hidden="true">
+    {% if section.settings.background_image != blank %}
+      {{ section.settings.background_image
+        | image_url: width: 2400
+        | image_tag: loading: 'lazy', alt: ''
+      }}
+    {% else %}
+      <div
+        class="gymnastics-star-feature__background-placeholder"
+        data-placeholder="Background image">
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="gymnastics-star-feature__container">
+
+    <div class="gymnastics-star-feature__card">
+
+      <!-- Main Product Image -->
+      <div class="gymnastics-star-feature__media">
+        {% if section.settings.product_image != blank %}
+
+          {% assign product_image_alt = section.settings.product_image.alt
+            | default: section.settings.heading
+          %}
+
+          {{
+            section.settings.product_image
+            | image_url: width: 1000
+            | image_tag:
+              loading: 'lazy',
+              alt: product_image_alt
+          }}
+
+        {% else %}
+          <div
+            class="gymnastics-star-feature__image-placeholder"
+            data-placeholder="Main product image">
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Product Content -->
+      <div class="gymnastics-star-feature__content">
+
+        {% if section.settings.heading != blank %}
+          <h2 class="gymnastics-star-feature__heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {% endif %}
+
+        <!-- First Description -->
+        {% if section.settings.description != blank %}
+          <div class="gymnastics-star-feature__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        <!-- Second Description -->
+        {% if section.settings.additional_description != blank %}
+          <div class="gymnastics-star-feature__additional-description">
+            {{ section.settings.additional_description }}
+          </div>
+        {% endif %}
+
+        <!-- What's Included -->
+        <div class="gymnastics-star-feature__box-content">
+
+          {% if section.settings.box_label != blank %}
+            <strong class="gymnastics-star-feature__box-label">
+              {{ section.settings.box_label | escape }}
+            </strong>
+          {% endif %}
+
+          {% if section.settings.box_description != blank %}
+            <span class="gymnastics-star-feature__box-description">
+              {{ section.settings.box_description | escape }}
+            </span>
+          {% endif %}
+
+        </div>
+
+        <!-- Product Price -->
+        {% if section.settings.price != blank %}
+          <div class="gymnastics-star-feature__price">
+            {%- if section.settings.compare_price != blank -%}<s class="gymnastics-star-feature__compare-price" style="font-size:0.6em;font-weight:500;color:#8a8496;margin-right:10px;">{{ section.settings.compare_price | escape }}</s>{%- endif -%}{{ section.settings.price | escape }}
+          </div>
+        {% endif %}
+
+        <!-- Shop Button -->
+        {% if section.settings.button_label != blank %}
+          <div class="gymnastics-star-feature__button-wrapper">
+
+            {% if section.settings.button_link != blank %}
+              <a
+                href="{{ section.settings.button_link }}"
+                class="gymnastics-star-feature__button"
+              >
+                {{ section.settings.button_label | escape }}
+              </a>
+            {% else %}
+              <span class="gymnastics-star-feature__button">
+                {{ section.settings.button_label | escape }}
+              </span>
+            {% endif %}
+
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- Supporting Product Images -->
+      <div class="gymnastics-star-feature__supporting-images">
+
+        <div class="gymnastics-star-feature__supporting-image">
+          {% if section.settings.detail_image_one != blank %}
+            {% assign detail_alt_one = section.settings.detail_image_one.alt
+              | default: 'Product detail image one'
+            %}
+            {{
+              section.settings.detail_image_one
+              | image_url: width: 500
+              | image_tag:
+                loading: 'lazy',
+                alt: detail_alt_one
+            }}
+          {% else %}
+            <div
+              class="gymnastics-star-feature__detail-placeholder"
+              data-placeholder="Supporting image one">
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "Gymnastics Star Feature",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "header",
+      "content": "Main Product Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Main product image"
+    },
+    {
+      "type": "header",
+      "content": "Product Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SKILL BLOX Gymnastics Star"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "First description",
+      "default": "<p>Developed with World Champion gymnast Beth Tweddle MBE, SKILL BLOX Gymnastics Star helps young gymnasts build confidence, coordination and strength through play. Every great gymnast starts with strong foundations. Balance, strength, coordination and body control form the building blocks of gymnastics, helping children develop the confidence needed to progress to more advanced skills.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "additional_description",
+      "label": "Additional description",
+      "default": "<p>Roll both blocks together, or each one individually, to create a challenge tailored to your ability. One block tests your balance while the other focuses on strength and skill. Use them separately or combine both to build your own gymnastics sequence. Hold a balance for longer, complete more repetitions or create increasingly challenging routines as your confidence grows. Suitable for all abilities, Gymnastics Star is a fun way to master these essential movements while having fun with family and friends.</p>"
+    },
+    {
+      "type": "header",
+      "content": "What's Included"
+    },
+    {
+      "type": "text",
+      "id": "box_label",
+      "label": "Content label",
+      "default": "In the box:"
+    },
+    {
+      "type": "textarea",
+      "id": "box_description",
+      "label": "Box contents",
+      "default": "Balance Block, Skill & Strength Block (8cm soft blocks), Progress Chart."
+    },
+    {
+      "type": "header",
+      "content": "Price and Button"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "£29.99" }, { "type": "text", "id": "compare_price", "label": "RRP / was price (shown crossed out)", "info": "Shown crossed out before the price. Leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Supporting Product Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "detail_image_one",
+      "label": "Supporting image one"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gymnastics Star Feature"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+<section class="shop-the-gear">
+  <div class="page-width">
+  {% if section.settings.title != blank %}
+    <h2 class="common-heading">{{ section.settings.title }}</h2>
+  {% endif %}
+
+  {% assign collection_handle = section.settings.collection %}
+  {% if collection_handle != blank %}
+    {% assign selected_collection = collections[collection_handle] %}
+
+    {% if selected_collection and selected_collection.products_count > 0 %}
+      <div class="gear-grid">
+        {% for product in selected_collection.products limit: section.settings.products_to_show %}
+          <div class="gear-item">
+            <a href="{{ product.url }}" class="gear-image">
+              {% if product.featured_image %}
+                <img
+                  src="{{ product.featured_image | image_url: width: 400 }}"
+                  alt="{{ product.title }}"
+                  loading="lazy"
+                >
+              {% else %}
+                <img
+                  src="{{ 'no-image.png' | asset_url }}"
+                  alt="No image available"
+                  loading="lazy"
+                >
+              {% endif %}
+            </a>
+
+            <h3 class="gear-title">{{ product.title }}</h3>
+
+            <a class="common-button" href="{{ product.url }}" class="gear-button">Shop Now</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="gear-empty">No products found in the selected collection.</p>
+    {% endif %}
+  {% else %}
+    <p class="gear-empty">Please select a collection in the theme editor.</p>
+  {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop The Gear",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "SHOP THE GEAR"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Number of products to show",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop The Gear",
+      "category": "Products"
+    }
+  ]
+}
+{% endschema %}

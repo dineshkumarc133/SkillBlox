@@ -1,0 +1,192 @@
+<style>
+  /* Basic positioning for the dropdown */
+  .breadcrumbs__item.dropdown {
+    position: relative;
+  }
+
+  .breadcrumbs__item .dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    top: 100%;
+    left: 0;
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    z-index: 1000;
+    white-space: nowrap;
+    display: flex;
+  }
+
+  .breadcrumbs__item .dropdown-menu li {
+    padding: 8px 12px;
+    border-right: 1px solid #ddd;
+  }
+
+  .breadcrumbs__item .dropdown-menu li:last-child {
+    border-right: none;
+  }
+
+  .breadcrumbs__item .dropdown-menu li a {
+    color: black;
+    text-decoration: none;
+  }
+
+  .breadcrumbs__item .dropdown-menu li a:hover {
+    background-color: #f0f0f0;
+  }
+
+  .breadcrumbs__item.dropdown.active .dropdown-menu {
+    display: block;
+  }
+
+  .breadcrumbs__item .dropdown-toggle {
+    cursor: pointer;
+    position: relative;
+    text-decoration: underline;
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .breadcrumbs__item {
+    display: inline-block;
+  }
+
+  .breadcrumbs__link {
+    text-decoration: underline;
+  }
+
+  .breadcrumbs__item:not(:last-child):after {
+    border-style: solid;
+    border-width: .10em .10em 0 0;
+    content: '';
+    display: inline-block;
+    height: .20em;
+    margin: 0 .20em;
+    position: relative;
+    transform: rotate(45deg);
+    vertical-align: middle;
+    width: .20em;
+  }
+</style>
+
+
+
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' or template == '404' -%}
+
+{%- assign t = template | split: '.' | first -%}
+
+<nav class="breadcrumbs" role="navigation" aria-label="breadcrumbs">
+  <ol class="breadcrumbs__list">
+
+    <!-- HOME -->
+    <li class="breadcrumbs__item">
+      <a class="breadcrumbs__link" href="/">Home</a>
+    </li>
+
+    {%- case t -%}
+
+
+  
+      {%- when 'page' -%}
+        {% if page.handle == 'academy' %}
+          <li class="breadcrumbs__item">
+            <a class="breadcrumbs__link" href="/pages/academy" aria-current="page">Academy</a>
+          </li>
+        {% else %}
+          <li class="breadcrumbs__item">
+            <a class="breadcrumbs__link" href="/pages/{{ page.handle }}" aria-current="page">{{ page.title }}</a>
+          </li>
+        {% endif %}
+
+
+     
+      {%- when 'product' -%}
+
+        {%- assign current_collection = collection -%}
+        {%- if current_collection == blank and product.collections.size > 0 -%}
+          {%- assign current_collection = product.collections.first -%}
+        {%- endif -%}
+
+        {% if current_collection %}
+          <li class="breadcrumbs__item">
+            <a class="breadcrumbs__link" href="{{ current_collection.url }}">{{ current_collection.title }}</a>
+          </li>
+        {% endif %}
+
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ current_collection.url }}">All</a>
+        </li>
+
+        {% for collection in product.collections %}
+          {% if collection.title != 'Men' and collection.title != 'Women' and collection.title != 'All Collection' %}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>
+            </li>
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ product.url }}" aria-current="page">{{ product.title }}</a>
+        </li>
+
+
+     
+      {%- when 'collection' -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>
+        </li>
+
+
+   
+      {%- when 'blog' -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ blog.url }}">{{ blog.title }}</a>
+        </li>
+
+
+      {%- when 'article' -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ blog.url }}">{{ blog.title }}</a>
+        </li>
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ article.url }}" aria-current="page">{{ article.title }}</a>
+        </li>
+
+
+ 
+      {%- else -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ request.path }}" aria-current="page">{{ page_title }}</a>
+        </li>
+
+    {%- endcase -%}
+
+  </ol>
+</nav>
+
+{%- endunless -%}
+
+
+
+<script>
+const dropdown = document.querySelector('.breadcrumbs__item.dropdown');
+
+if (dropdown) {
+  dropdown.addEventListener('mouseenter', function() {
+    this.classList.add('active');
+  });
+
+  dropdown.addEventListener('mouseleave', function() {
+    this.classList.remove('active');
+  });
+}
+</script>

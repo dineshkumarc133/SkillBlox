@@ -1,0 +1,687 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "cstm_class": "",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "gym_header_cQhDLn": {
+      "type": "gym-header",
+      "blocks": {
+        "nav_item_axKGJ7": {
+          "type": "nav_item",
+          "settings": {
+            "title": "How to Play",
+            "link": "#1",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_KCYTJ8": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Balance Block",
+            "link": "#balance-block",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_AKmq6r": {
+          "type": "nav_item",
+          "disabled": true,
+          "settings": {
+            "title": "Academy",
+            "link": "shopify://pages/new-academy",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_EgDgRL": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Skill & Strength Block",
+            "link": "#skill-strength-block",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_LdEQtg": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Games & Challenges",
+            "link": "#4",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_xCWWyW": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Meet Beth",
+            "link": "/pages/gymnastics-stars#meet-beth",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "nav_item_axKGJ7",
+        "nav_item_KCYTJ8",
+        "nav_item_AKmq6r",
+        "nav_item_EgDgRL",
+        "nav_item_LdEQtg",
+        "nav_item_xCWWyW"
+      ],
+      "name": "Skill Blox Header",
+      "settings": {
+        "logo_link": "shopify://pages/gymnastics-stars",
+        "logo_text_image": "shopify://shop_images/nav1-Logo.png",
+        "logo_text_alt": "Skill Blox Gymnastics Star",
+        "logo_dancer_image": "shopify://shop_images/GymnasticsStar_Figure_Purple_2.png",
+        "logo_dancer_alt": "Gymnast Star Icon",
+        "menu": "",
+        "nav_aria_label": "Skill Blox Navigation"
+      }
+    },
+    "inner_page_banner_mTJp6g": {
+      "type": "inner-page-banner",
+      "custom_css": [
+        ".home-banner__image,.home-banner__image-mobile {object-position: 50% 20%;}"
+      ],
+      "name": "Home Banner",
+      "settings": {
+        "image": "shopify://shop_images/vlcsnap-2026-11-13-08h24m21s681.png",
+        "image-mobile": "shopify://shop_images/vlcsnap-2026-11-13-08h24m21s681_1_1.png",
+        "heading": "How to Play",
+        "button_label": "",
+        "button_link": "",
+        "height": 400,
+        "overlay": 20
+      }
+    },
+    "video_academy_DgETjn": {
+      "type": "video-academy",
+      "blocks": {
+        "video_card_WcmR4T": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Skill Blox - Beth Intro (Worlds Footage).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/GS_Academy_Thumb_How-To-Play.jpg",
+            "title": "How To Play",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_LYp7yA": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Skill Blox - Balance Block 1080p_4b9788ec-b12b-4773-86ae-a6d423b4aad7.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/GS_Academy_Thumb_Balance-Block.jpg",
+            "title": "Balance Block ",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_CpkLPV": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Skill Blox - Skill & Strength Block 1080p.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/GS_Academy_Thumb_Skill-and-Strength-Block.jpg",
+            "title": "Skill & Strength Block",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_WcmR4T",
+        "video_card_LYp7yA",
+        "video_card_CpkLPV"
+      ],
+      "name": "Video Cards",
+      "settings": {
+        "anchor_id": "1",
+        "top_heading": "Learn Every Challenge With World Champion",
+        "top_highlight": "Beth Tweddle.",
+        "tilt": true,
+        "heading": "Getting Started",
+        "subheading": "Welcome to Gymnastics Star – Learn the Basics!",
+        "gate": true,
+        "popup_trigger": "scroll",
+        "popup_scroll": 200,
+        "popup_delay": 1,
+        "modal_title": "Sign-Up For Access Videos",
+        "name_label": "Parent Or Guardian's First Name",
+        "email_label": "Email Address",
+        "age_label": "I'm A Parent Or Guardian Aged 18 Or Over",
+        "marketing_label": "Send Me New Challenges And Offers From SKILL BLOX",
+        "button_label": "Unlock Videos",
+        "privacy_label": "Privacy Policy",
+        "privacy_url": "shopify://policies/privacy-policy",
+        "columns": 4,
+        "gap": 20,
+        "padding": 60,
+        "bg_color": "#432d7c",
+        "card_color": "#ffffff",
+        "show_dots": true,
+        "custom_class": "first-section-video"
+      }
+    },
+    "video_academy_W6XTnd": {
+      "type": "video-academy",
+      "blocks": {
+        "video_card_WqnYYP": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "Balance on just one body part. Hold it for \"1 gymnast, 2 gymnast, 3 gymnast\".",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_j7HhPr": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/website-skillblox-vid-short_Kdd0so8c.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "2 Body Parts",
+            "description": "Find a balance with only two body parts touching the floor.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_FTqzpa": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/SOFTSTRIKE HOME BALL PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "3 Body Part",
+            "description": "Make a balance using three points of contact.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_rKURK9": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "4 Body Parts",
+            "description": "Hold a strong, still balance on four body parts.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_X6bJCi": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/SKILLBLOX SHOTMASTER PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "2 Balance Sequence",
+            "description": "Link two different balances together in one smooth sequence.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_TVLBDR": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "3 Balance Sequence",
+            "description": "Balance Sequence",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_WqnYYP",
+        "video_card_j7HhPr",
+        "video_card_FTqzpa",
+        "video_card_rKURK9",
+        "video_card_X6bJCi",
+        "video_card_TVLBDR"
+      ],
+      "disabled": true,
+      "name": "Video Cards",
+      "settings": {
+        "anchor_id": "2",
+        "top_heading": "",
+        "top_highlight": "",
+        "tilt": true,
+        "heading": "Balance Block",
+        "subheading": "Explore challenges that build balance and body control.",
+        "gate": true,
+        "popup_trigger": "scroll",
+        "popup_scroll": 200,
+        "popup_delay": 1,
+        "modal_title": "Sign-Up For Access Videos",
+        "name_label": "Parent Or Guardian's First Name",
+        "email_label": "Email Address",
+        "age_label": "I'm A Parent Or Guardian Aged 18 Or Over",
+        "marketing_label": "Send Me New Challenges And Offers From SKILL BLOX",
+        "button_label": "Unlock Videos",
+        "privacy_label": "Privacy Policy",
+        "privacy_url": "shopify://policies/privacy-policy",
+        "columns": 4,
+        "gap": 20,
+        "padding": 40,
+        "bg_color": "#432d7c",
+        "card_color": "#ffffff",
+        "show_dots": true,
+        "custom_class": "video-sec-two"
+      }
+    },
+    "video_academy_PU44Je": {
+      "type": "video-academy",
+      "blocks": {
+        "video_card_nhKd9x": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "Tuck",
+            "description": "Make a tuck shape: knees in tight, chin tucked.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_Ge3r8i": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/website-skillblox-vid-short_Kdd0so8c.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "Star or Straddle",
+            "description": "Stretch out wide into a star or straddle shape.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_NbKXrp": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/SOFTSTRIKE HOME BALL PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "Straight",
+            "description": "Long and stretched, arms by your <br>ears.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_xVfWE4": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "Sit Ups",
+            "description": "How many sit ups can you do? Choose your number before you start.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_VVeyig": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/SKILLBLOX SHOTMASTER PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "Arm Circles",
+            "description": "Big, controlled arm circles. Go forwards, then backwards.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_U6E73V": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "Squat Jump",
+            "description": "Squat down low, then explode up. Land softly with bent knees.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_nhKd9x",
+        "video_card_Ge3r8i",
+        "video_card_NbKXrp",
+        "video_card_xVfWE4",
+        "video_card_VVeyig",
+        "video_card_U6E73V"
+      ],
+      "disabled": true,
+      "name": "Video Cards",
+      "settings": {
+        "anchor_id": "3",
+        "top_heading": "",
+        "top_highlight": "",
+        "tilt": true,
+        "heading": "Skill & Strength Block",
+        "subheading": "Try challenges that develop strength and gymnastics skills.",
+        "gate": true,
+        "popup_trigger": "scroll",
+        "popup_scroll": 200,
+        "popup_delay": 1,
+        "modal_title": "Sign-Up For Access Videos",
+        "name_label": "Parent Or Guardian's First Name",
+        "email_label": "Email Address",
+        "age_label": "I'm A Parent Or Guardian Aged 18 Or Over",
+        "marketing_label": "Send Me New Challenges And Offers From SKILL BLOX",
+        "button_label": "Unlock Videos",
+        "privacy_label": "Privacy Policy",
+        "privacy_url": "shopify://policies/privacy-policy",
+        "columns": 4,
+        "gap": 20,
+        "padding": 40,
+        "bg_color": "#432d7c",
+        "card_color": "#ffffff",
+        "show_dots": true,
+        "custom_class": "video-sec-third"
+      }
+    },
+    "video_academy_EMpNPr": {
+      "type": "video-academy",
+      "blocks": {
+        "video_card_MNVYVa": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "Balance on just one body part. Hold it for \"1 gymnast, 2 gymnast, 3 gymnast\".",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_3CpzJV": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/website-skillblox-vid-short_Kdd0so8c.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "Find a balance with only two body parts touching the floor.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_pweiaJ": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/SOFTSTRIKE HOME BALL PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "3 Body Parts",
+            "description": "Make a balance using three points of contact.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_zQwnqG": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "4 Body Parts",
+            "description": "Hold a strong, still balance on four body parts.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_VrXRiJ": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/SKILLBLOX SHOTMASTER PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_x3ejtL": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_MNVYVa",
+        "video_card_3CpzJV",
+        "video_card_pweiaJ",
+        "video_card_zQwnqG",
+        "video_card_VrXRiJ",
+        "video_card_x3ejtL"
+      ],
+      "disabled": true,
+      "name": "Video Cards",
+      "settings": {
+        "anchor_id": "",
+        "top_heading": "",
+        "top_highlight": "",
+        "tilt": true,
+        "heading": "Balance Block",
+        "subheading": "Explore challenges that build balance and body control.",
+        "gate": true,
+        "popup_trigger": "scroll",
+        "popup_scroll": 200,
+        "popup_delay": 1,
+        "modal_title": "Sign Up To Unlock Videos",
+        "name_label": "Parent Or Guardian's First Name",
+        "email_label": "Email Address",
+        "age_label": "I'm A Parent Or Guardian Aged 18 Or Over",
+        "marketing_label": "Send Me New Challenges And Offers From SKILL BLOX",
+        "button_label": "Unlock Videos",
+        "privacy_label": "Privacy Policy",
+        "privacy_url": "",
+        "columns": 4,
+        "gap": 20,
+        "padding": 40,
+        "bg_color": "#462c85",
+        "card_color": "#ffffff",
+        "show_dots": true,
+        "custom_class": "video-sec-fiv"
+      }
+    },
+    "gym_challenge_MRrX3K":{"type":"gym-Challenge","blocks":{"challenge_bNNHVT":{"type":"challenge","settings":{"group":"balance","challenge_name":"1 Body Part","challenge_image":"shopify://shop_images/BB1.png","challenge_link":"","popup_instruction":"Balance on just one body part. Hold it for \"1 gymnast, 2 gymnast, 3 gymnast\".","popup_tip":"<p><strong>Try:</strong> stork stand (on one foot), arabesque, or a V-sit balancing on your<br/>bottom.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_yHb8aV":{"type":"challenge","settings":{"group":"balance","challenge_name":"2 Body Parts","challenge_image":"shopify://shop_images/BB2.png","challenge_link":"","popup_instruction":"Find a balance with only two body parts touching the floor.","popup_tip":"<p><strong>Try: </strong>tiptoe balance on both feet, kneeling up on both knees, or a side<br/>balance on one hand and one foot.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_njBgbt":{"type":"challenge","settings":{"group":"balance","challenge_name":"3 Body Parts","challenge_image":"shopify://shop_images/BB3.png","challenge_link":"","popup_instruction":"Make a balance using three points of contact.","popup_tip":"<p><strong>Try: </strong>plank with one leg lifted (two hands, one foot), knee scale (two<br/>hands, one knee), or crab with one leg lifted.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_EyPXDY":{"type":"challenge","settings":{"group":"balance","challenge_name":"4 Body Parts","challenge_image":"shopify://shop_images/BB4.png","challenge_link":"","popup_instruction":"Hold a strong, still balance on four body parts.","popup_tip":"<p><strong>Try: </strong>front support (plank on hands and feet), back support (crab), or table-top on hands and knees.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_fUeBxc":{"type":"challenge","settings":{"group":"balance","challenge_name":"2 Balance Sequence","challenge_image":"shopify://shop_images/BB5.png","challenge_link":"","popup_instruction":"Link two different balances together in one smooth sequence.","popup_tip":"<p>Pause between them at first, then make it smooth.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_6L9yyB":{"type":"challenge","settings":{"group":"balance","challenge_name":"3 Balance Sequence","challenge_image":"shopify://shop_images/BB6.png","challenge_link":"","popup_instruction":"Link three balances together. Start and finish with a presentation pose!","popup_tip":"<p>Choose balances you know, then add a skill.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_9nNTrh":{"type":"challenge","settings":{"group":"strength","challenge_name":"Tuck","challenge_image":"shopify://shop_images/SS1.png","challenge_link":"","popup_instruction":"Make a tuck shape: knees in tight, chin tucked.","popup_tip":"<p>Start with a tuck sit, then try a tuck jump.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_TagAiG":{"type":"challenge","settings":{"group":"strength","challenge_name":"Star or Straddle","challenge_image":"shopify://shop_images/SS2.png","challenge_link":"","popup_instruction":"Stretch out wide into a star or straddle shape.","popup_tip":"<p>Try a star jump, landing with feet together.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_F9Qqcc":{"type":"challenge","settings":{"group":"strength","challenge_name":"Sit Ups","challenge_image":"shopify://shop_images/SS3.png","challenge_link":"","popup_instruction":"How many sit ups can you do? Choose your number before you start.","popup_tip":"<p>Add more each week.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_pXWJpK":{"type":"challenge","settings":{"group":"strength","challenge_name":"Arm Circles","challenge_image":"shopify://shop_images/SS4.png","challenge_link":"","popup_instruction":"Big, controlled arm circles. Go forwards, then backwards.","popup_tip":"<p>Start&nbsp;small, then make them bigger.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_HK7FR8":{"type":"challenge","settings":{"group":"strength","challenge_name":"Squat Jump","challenge_image":"shopify://shop_images/SS5.png","challenge_link":"","popup_instruction":"Squat down low, then explode up. Land softly with bent knees.","popup_tip":"<p>Squat without the jump to start.</p>","popup_video_link":"shopify://pages/new-academy"}},"challenge_7wtyGG":{"type":"challenge","settings":{"group":"strength","challenge_name":"Straight","challenge_image":"shopify://shop_images/SS6.png","challenge_link":"","popup_instruction":"Long and stretched, arms by your ears.","popup_tip":"<p>Try a straight jump and land still.</p>","popup_video_link":"shopify://pages/new-academy"}}},"block_order":["challenge_bNNHVT","challenge_yHb8aV","challenge_njBgbt","challenge_EyPXDY","challenge_fUeBxc","challenge_6L9yyB","challenge_9nNTrh","challenge_TagAiG","challenge_F9Qqcc","challenge_pXWJpK","challenge_HK7FR8","challenge_7wtyGG"],"name":"Gymnastics Challenges","settings":{"main_heading":"Rolled A Challenge? Tap It To Learn It","balance_heading":"Balance Block","balance_description":"<p>Explore challenges that build balance and body control.</p>","strength_heading":"Skill & Strength Block","strength_description":"<p>Try challenges that develop strength and gymnastics skills.</p>","popup_button_label":"Watch Beth's Video"}},"gs_challenge_cards_9Tzdmh":{"type":"gs-challenge-cards","name":"GS challenge cards","settings":{"show_video":false,"video_label":"Watch Beth's video"}},"video_academy_R3Czx6": {
+      "type": "video-academy",
+      "blocks": {
+        "video_card_XVWeki": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Skill Blox - Speed Game 1080p.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/GS_Academy_Thumb_Speed-Game.jpg",
+            "title": "03 Speed Game",
+            "description": "Repeat the action in 15 seconds and beat your score!",
+            "info_heading": "Speed Game",
+            "info_intro": "How many can you do in 15 seconds?",
+            "info_content": "<p><strong>How to play:</strong><br/>1. Roll the Skill & Strength Block only.<br/>2. Set a timer for 15 seconds.<br/>3. Ready, steady, go! See how many times you can repeat the action before the time runs out.<br/>4. Count your score. Can you beat it next time?</p><p><strong>Top tip:</strong> It's not just about going fast. Complete each movement safely and with good technique.</p><p><strong>Make it easier or harder: </strong>Feel free to adapt the time limit to suit you.</p>"
+          }
+        },
+        "video_card_9hEHwA": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Skill Blox - Memory Game 1080p.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/GS_Academy_Thumb_Memory-Game.jpg",
+            "title": "05 Memory Game (Add On)",
+            "description": "Take turns adding movements and repeating the sequence from memory!",
+            "info_heading": "Memory Game: Add On",
+            "info_intro": "How long a sequence can you remember?",
+            "info_content": "<p><strong>How to play:</strong><br/>1. Roll any block and perform the action.<br/>2. The next person rolls either block, then performs the previous movement AND the new one.<br/>3. Keep taking turns, adding a new movement each time. The sequence gets longer and longer!</p><p><strong>Example:</strong> Tuck. Then Tuck + 2 Body Parts. Then Tuck + 2 Body Parts + Squat Jump.<br/></p><p>Forgot one? Don't worry, just have another go!</p><p><strong>Make it easier or harder:</strong> Use fewer challenges to make it easier, or add more to make it harder.</p><p><strong>Players:</strong> Play alone or with a friend!</p>"
+          }
+        },
+        "video_card_LrqD3E": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/Skill Blox - Beth Says 1080p.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/GS_Academy_Thumb_Beth-Says.jpg",
+            "title": "04 Beth Says",
+            "description": "Play Simon Says with Beth—move only when she says “Beth says”",
+            "info_heading": "Beth Says",
+            "info_intro": "A twist on the classic “Simon Says” game!",
+            "info_content": "<p><strong>How to play:</strong><br/>1. Choose one player to be Beth.<br/>2. Beth rolls one or both blocks and calls out the challenge.<br/>3. Everyone must complete it, but only when the instruction begins with “Beth says…”. If Beth doesn't say it, everyone must stay still!<br/>4. Anyone who moves when Beth doesn't say “Beth says”, or doesn't complete the challenge successfully, is out.</p><p><strong>The last player remaining wins!</strong></p>"
+          }
+        },
+        "video_card_TJPAnr": {
+          "type": "video_card",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "4 Body Parts",
+            "description": "Hold a strong, still balance on four body parts.",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_ndfpJM": {
+          "type": "video_card",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/SKILLBLOX SHOTMASTER PROMO.mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        },
+        "video_card_DGpfHh": {
+          "type": "video_card",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/WEBSITE-SKILLBLOX-VID-SHORT (1) (1).mp4",
+            "video_url": "",
+            "cover": "shopify://shop_images/Mask_group_5.png",
+            "title": "1 Body Part",
+            "description": "",
+            "info_heading": "",
+            "info_intro": "",
+            "info_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_XVWeki",
+        "video_card_9hEHwA",
+        "video_card_LrqD3E",
+        "video_card_TJPAnr",
+        "video_card_ndfpJM",
+        "video_card_DGpfHh"
+      ],
+      "name": "Video Cards",
+      "settings": {
+        "anchor_id": "4",
+        "top_heading": "",
+        "top_highlight": "",
+        "tilt": true,
+        "heading": "Games",
+        "subheading": "Fun Games to Build Your Skills",
+        "gate": true,
+        "popup_trigger": "scroll",
+        "popup_scroll": 200,
+        "popup_delay": 1,
+        "modal_title": "Sign-Up For Access Videos",
+        "name_label": "Parent Or Guardian's First Name",
+        "email_label": "Email Address",
+        "age_label": "I'm A Parent Or Guardian Aged 18 Or Over",
+        "marketing_label": "Send Me New Challenges And Offers From SKILL BLOX",
+        "button_label": "Unlock Videos",
+        "privacy_label": "Privacy Policy",
+        "privacy_url": "shopify://pages/privacy-policy",
+        "columns": 4,
+        "gap": 20,
+        "padding": 40,
+        "bg_color": "#432d7c",
+        "card_color": "#ffffff",
+        "show_dots": true,
+        "custom_class": "video-sec-fourth"
+      }
+    },
+    "gym_howit_works_yDeneH":{"type":"gym-HowitWorks","custom_css":[".skill-blox-how-it-works {background: linear-gradient(#432d7c, #432d7c) top / 100% 40% no-repeat;}"],"blocks":{"step_kfqkFh":{"type":"step","settings":{"step_number":"1","title":"Roll The\nBalance Block","dice_image":"shopify://shop_images/How-Dice1.png","dice_image_alt":"Skill Blox Dice","card_theme":"lavender","card_link":""}},"step_i6yiQY":{"type":"step","settings":{"step_number":"2","title":"Roll The Skill\nAnd Strength Block","dice_image":"shopify://shop_images/How-Dice2.png","dice_image_alt":"Skill Blox Dice","card_theme":"purple","card_link":""}},"step_pfebfj":{"type":"step","settings":{"step_number":"3","title":"Roll Both\nTogether","dice_image":"shopify://shop_images/HIQ.png","dice_image_alt":"Skill Blox Dice","card_theme":"light-blue","card_link":""}}},"block_order":["step_kfqkFh","step_i6yiQY","step_pfebfj"],"name":"Skill Blox How It Works","settings":{"background_image_mobile":"shopify://shop_images/How-BG.png","section_anchor_id":"how-to-play","background_image":"shopify://shop_images/how-bg-with-bubbles-transparent.png","background_image_alt":"How It Works Background","top_heading_prefix":"Just Opened Your Box?","top_heading_highlight":"Start Here","start_here_link":"","notice_label":"Warm-Up Advice Plus:","notice_text":"Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard.","steps_heading":"How It Works","badge_prefix":"Warm-Up Advice Plus:","badge_text":"Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard."}},"gym_more_ways_nBbRKT":{"type":"gym-MoreWays","blocks":{"play_card_yV3WyL":{"type":"play_card","settings":{"icon":"shopify://shop_images/M1.svg","title":"SPEED GAME","description":"<p>Roll the Skill & Strength block only. See how many times you can repeat the action in 15 seconds. Can you beat your score next time?</p>","button_label":"Watch The Demo","button_url":"#4"}},"play_card_T7wXrP":{"type":"play_card","settings":{"icon":"shopify://shop_images/M2.svg","title":"MEMORY GAME (ADD ON)","description":"<p>Roll either block and perform the movement. The next person rolls, performs the previous person's movement and the new one. Keep taking turns and see how long a sequence you can remember!</p>","button_label":"Watch The Demo","button_url":"#4"}},"play_card_XzAf4E":{"type":"play_card","settings":{"icon":"shopify://shop_images/M3.svg","title":"COMPLETE THE SET (FIRST TO 6 OR 12)","description":"<p>Can you complete every side of your block? Keep rolling and ticking off each challenge. If you roll one you've done, roll again. Play with both blocks for 12 challenges.</p>","button_label":"Watch The Demo","button_url":""}},"play_card_eCni4j":{"type":"play_card","settings":{"icon":"shopify://shop_images/M4.svg","title":"BETH SAYS","description":"<p>A twist on Simon Says. One person is Beth and rolls the dice to call the challenge. Only move if she says \"Beth says\"!</p>","button_label":"Watch The Demo","button_url":"#4"}},"play_card_Y3pemM":{"type":"play_card","settings":{"icon":"shopify://shop_images/M5.svg","title":"THE 6-WEEK CHALLENGE","description":"<p>Use the progress chart. Complete each challenge at least once a week and fill in the star. Can you make it harder each week and see how much you improve?</p>","button_label":"Watch The Demo","button_url":""}}},"block_order":["play_card_yV3WyL","play_card_T7wXrP","play_card_XzAf4E","play_card_eCni4j","play_card_Y3pemM"],"name":"More Ways To Play","settings":{"heading":"More Ways To Play"}},"gs_video_popup_eJVfYK": {
+      "type": "gs-video-popup",
+      "name": "GS video pop-up",
+      "settings": {
+        "titles": "How To Play, Balance Block, Skill & Strength Block, 04 Beth Says",
+        "all": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gym_header_cQhDLn",
+    "inner_page_banner_mTJp6g",
+    "video_academy_DgETjn","gym_howit_works_yDeneH","gym_challenge_MRrX3K","gs_challenge_cards_9Tzdmh",
+    "video_academy_W6XTnd",
+    "video_academy_PU44Je",
+    "video_academy_EMpNPr",
+    "video_academy_R3Czx6","gym_more_ways_nBbRKT",
+    "gs_video_popup_eJVfYK"
+  ]
+}

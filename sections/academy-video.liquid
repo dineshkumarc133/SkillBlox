@@ -1,0 +1,229 @@
+{% comment %}
+Video Grid Section (football Academy). Locked videos open a sign-up pop-up (Nov 2026). Only people who tick the offers box are saved to Shopify, tagged football-academy + marketing-opt-in; everyone gets the videos. The unlock is remembered on the device for a year (cookie fa_unlocked). Logged-in customers are always unlocked.
+{% endcomment %}
+
+<section class="video-grid-section first-videos">
+  <div class="container">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="video-grid-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="row video-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'video_item' %}
+        <div class="col-md-3">
+          <div class="video-item {% unless customer %}locked-video{% endunless %}">
+            <div class="video-thumb-wrapper">
+
+              <img 
+                src="{{ block.settings.thumbnail | img_url: 'master' }}" 
+                alt="{{ block.settings.title }}" 
+                class="video-thumb-img"
+              >
+
+              {% if block.settings.video_url1 != blank %}
+               {% comment %} <video 
+                  width="100%" 
+                  style="display:none;" 
+                  controls 
+                  playsinline 
+                  controlsList="nodownload" 
+                  oncontextmenu="return false;"
+                >
+                  <source src="{{ block.settings.video_url }}" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>  {% endcomment %}
+
+                {% if block.settings.video_url1 != blank %}
+{{ block.settings.video_url1
+  | video_tag: controls: true,
+              autoplay: false,
+              loop: false,
+              muted: false,
+              controlsList: "nodownload",
+              style: "display:none; width:100%; object-fit: cover;" }}
+
+
+{% endif %}
+              {% endif %}
+
+              <span class="video-play-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="71" height="71" viewBox="0 0 71 71" fill="none">
+                  <circle cx="35.5" cy="35.5" r="35.5" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M49 42.0692C53 39.8157 53 34.1851 49 31.9316L31 21.7941C27 19.5387 22 22.356 22 26.8629V47.1379C22 51.6448 27 54.4601 31 52.2067L49 42.0692Z" fill="#F27C00"/>
+                </svg>
+              </span>
+            </div>
+
+            {% if block.settings.title != blank %}
+              <h3 class="video-title">{{ block.settings.title }}</h3>
+            {% endif %}
+
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="video-grid-section second-videos">
+  <div class="container">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="video-grid-heading">{{ section.settings.secondheading }}</h2>
+    {% endif %}
+
+    <div class="row video-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'video_second' %}
+        <div class="col-md-3">
+          <div class="video-item {% unless customer %}locked-video{% endunless %}">
+            <div class="video-thumb-wrapper">
+
+              <img 
+                src="{{ block.settings.thumbnail | img_url: 'master' }}" 
+                alt="{{ block.settings.title }}" 
+                class="video-thumb-img"
+              >
+
+              {% if block.settings.video_url1 != blank %}
+                {% comment %} <video 
+                  width="100%" 
+                  style="display:none;" 
+                  controls 
+                  playsinline 
+                  controlsList="nodownload" 
+                  oncontextmenu="return false;"
+                >
+                  <source src="{{ block.settings.video_url }}" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video> {% endcomment %}
+
+                 {% if block.settings.video_url1 != blank %}
+  {{ block.settings.video_url1
+  | video_tag: controls: true,
+              autoplay: false,
+              loop: false,
+              muted: false,
+              controlsList: "nodownload",
+              style: "display:none; width:100%; object-fit: cover;" }}
+
+
+{% endif %}
+              {% endif %}
+
+              <span class="video-play-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="71" height="71" viewBox="0 0 71 71" fill="none">
+                  <circle cx="35.5" cy="35.5" r="35.5" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M49 42.0692C53 39.8157 53 34.1851 49 31.9316L31 21.7941C27 19.5387 22 22.356 22 26.8629V47.1379C22 51.6448 27 54.4601 31 52.2067L49 42.0692Z" fill="#F27C00"/>
+                </svg>
+              </span>
+            </div>
+
+            {% if block.settings.title != blank %}
+              <h3 class="video-title">{{ block.settings.title }}</h3>
+            {% endif %}
+
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+
+{% unless customer %}<div id="video-popup" class="video-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="fa-popup-title"><div class="video-popup-box"><button type="button" class="close-popup" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 3l12 12M15 3L3 15" stroke="#121212" stroke-width="2.5" stroke-linecap="round"/></svg></button><h3 id="fa-popup-title">Unlock Academy Videos for Free!</h3><p class="fa-intro">Enter your details to watch every Academy video.</p>{%- form 'customer', id: 'fa-signup-form', class: 'fa-form', novalidate: 'novalidate' -%}<input type="hidden" name="contact[tags]" value="football-academy, marketing-opt-in"><label class="fa-label" for="fa-name">Parent or guardian's first name</label><input class="fa-input" id="fa-name" type="text" name="contact[first_name]" placeholder="First name" autocomplete="given-name" required><label class="fa-label" for="fa-email">Email address</label><input class="fa-input" id="fa-email" type="email" name="contact[email]" placeholder="Email" autocomplete="email" required><label class="fa-check"><input type="checkbox" name="fa_age" required><span>I'm a parent or guardian aged 18 or over<b>*</b></span></label><label class="fa-check"><input type="checkbox" name="fa_marketing"><span>Send me new challenges and offers from SKILL BLOX</span></label><p class="fa-error" role="alert" hidden></p><button type="submit" class="newsletter-form__button fa-submit">Unlock Videos</button><p class="fa-small">See our <a href="/pages/privacy-policy">Privacy Policy</a>. Already have an account? <a href="/account/login">Log in</a></p>{%- endform -%}</div></div><style>#video-popup .video-popup-box{width:min(420px,calc(100vw - 32px));box-sizing:border-box;margin:6vh auto 0;max-height:88vh;overflow-y:auto;padding:30px 24px 22px;text-align:left}#video-popup h3{font-size:26px;line-height:1.2;text-align:center;margin:0 18px 8px}#video-popup .fa-intro{font-size:15px;text-align:center;margin:0 0 14px;color:#444}#video-popup .fa-form{display:flex;flex-direction:column;gap:6px;margin:0}#video-popup .fa-label{font-size:14px;font-weight:600;margin-top:6px;color:#121212}#video-popup .fa-input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #bbb;border-radius:4px;font-size:16px;font-family:inherit}#video-popup .fa-input:focus{outline:2px solid #F27C00;outline-offset:0;border-color:#F27C00}#video-popup .fa-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;margin-top:8px;cursor:pointer;color:#121212}#video-popup .fa-check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#F27C00}#video-popup .fa-check b{color:#F27C00}#video-popup .fa-error{color:#c0392b;font-size:13px;margin:6px 0 0}#video-popup .fa-error[hidden]{display:none}#video-popup .fa-submit:hover{background:#d96f00;color:#fff}#video-popup .fa-submit{background:#F27C00;color:#fff;border-radius:4px;border:0;cursor:pointer;font-size:17px;font-weight:700;line-height:1.2;padding:13px 18px;margin-top:12px;width:100%;text-align:center}#video-popup .fa-submit:disabled{opacity:.7;cursor:default}#video-popup .fa-small{font-size:12px;text-align:center;margin:12px 0 0;color:#555}#video-popup .fa-small a{color:inherit;text-decoration:underline}#video-popup .close-popup{background:none;border:0;padding:6px;line-height:0;cursor:pointer}</style>{% endunless %}
+
+
+<style>
+.video-thumb-wrapper { position: relative; cursor: pointer; }
+.video-thumb-img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.video-play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); cursor: pointer; }
+.video-popup-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; }
+.video-popup-box { width:350px; background:#fff; padding:25px; margin:120px auto; border-radius:8px; text-align:center; position:relative; }
+.close-popup { position:absolute; right:12px; top:10px; cursor:pointer; font-size:22px; }
+.newsletter-form__button { background:#F27C00; color:white; padding:10px 18px; border-radius:4px; display:block; }
+</style>
+
+
+<script>(function(){var KEY='fa_unlocked';var isCustomer={% if customer %}true{% else %}false{% endif %};var popup=document.getElementById('video-popup');var form=document.getElementById('fa-signup-form');var pending=null;function onDevice(){if(document.cookie.indexOf(KEY+'=1')>-1)return true;try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}function remember(){document.cookie=KEY+'=1; path=/; max-age=31536000; SameSite=Lax';try{localStorage.setItem(KEY,'1');}catch(e){}}function unlockAll(){document.querySelectorAll('.video-item.locked-video').forEach(function(el){el.classList.remove('locked-video');});}function openPopup(){if(!popup)return;popup.style.display='block';document.body.style.overflow='hidden';var f=document.getElementById('fa-name');if(f)setTimeout(function(){f.focus();},60);}function closePopup(){if(!popup)return;popup.style.display='none';document.body.style.overflow='';}function playItem(item){var video=item.querySelector('video');if(!video)return;document.querySelectorAll('.video-item video').forEach(function(v){if(v!==video){v.pause();v.style.display='none';var it=v.closest('.video-item');if(!it)return;it.classList.remove('active');var im=it.querySelector('img');if(im)im.style.display='';var pb=it.querySelector('.video-play-button');if(pb)pb.style.display='';}});item.classList.add('active');var img=item.querySelector('img');if(img)img.style.display='none';var btn=item.querySelector('.video-play-button');if(btn)btn.style.display='none';video.style.display='block';var p=video.play();if(p&&p.catch)p.catch(function(){});}if(isCustomer||onDevice())unlockAll();document.querySelectorAll('.video-play-button').forEach(function(b){b.addEventListener('click',function(ev){ev.stopPropagation();var item=b.closest('.video-item');if(!item)return;if(item.classList.contains('locked-video')){pending=item;openPopup();return;}playItem(item);});});if(popup){popup.addEventListener('click',function(ev){if(ev.target===popup||ev.target.closest('.close-popup'))closePopup();});document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&popup.style.display==='block')closePopup();});}if(form){form.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();var name=document.getElementById('fa-name');var email=document.getElementById('fa-email');var age=form.querySelector('[name="fa_age"]');var mkt=form.querySelector('[name="fa_marketing"]');var err=form.querySelector('.fa-error');var btn=form.querySelector('.fa-submit');function showErr(m){err.textContent=m;err.hidden=!m;}if(!name.value.trim()){showErr('Please enter your first name.');name.focus();return;}var ev=email.value.trim();var at=ev.indexOf('@');if(!email.checkValidity()||at<1||ev.lastIndexOf('.')<at+2){showErr('Please enter a valid email address.');email.focus();return;}if(!age.checked){showErr('Please confirm you are a parent or guardian aged 18 or over.');return;}showErr('');var label=btn.textContent;btn.disabled=true;btn.textContent='Please wait...';function done(){remember();unlockAll();btn.disabled=false;btn.textContent=label;closePopup();if(pending){var it=pending;pending=null;playItem(it);}}if(!mkt.checked){done();return;}try{fetch(form.getAttribute('action')||'/contact',{method:'POST',body:new FormData(form),credentials:'same-origin'}).then(done,done);}catch(x){done();}},true);}})();</script>
+
+
+{% schema %}
+{
+  "name": "Video Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Ball Mastery Tutorials"
+    },
+       {
+      "type": "text",
+      "id": "secondheading",
+      "label": "Section Heading",
+      "default": "Ball Mastery Tutorials"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_item",
+      "name": "Video Item ",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Video Title"
+        },
+        
+        {
+          "type": "video",
+          "id": "video_url1",
+          "label": "Video URL"
+        }
+      ]
+    },
+    {
+      "type": "video_second",
+      "name": "Second Item ",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Video Title"
+        },
+        
+        {
+          "type": "video",
+          "id": "video_url1",
+          "label": "Video URL"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Video Grid"
+    }
+  ]
+}
+{% endschema %}

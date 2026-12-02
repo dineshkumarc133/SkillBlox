@@ -1,0 +1,99 @@
+<!-- Include jQuery if not already in your theme -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="custom-product video-product-section">
+  <h2 class="common-heading">{{ section.settings.image_heading }}</h2>
+
+  <div class="custom-product-video-wrapper">
+    {% if section.settings.left_image != blank %}
+      <div class="custom-product-video" style="position: relative; display: inline-block;">
+
+        <!-- Background Image -->
+        <img src="{{ section.settings.left_image | img_url: 'master' }}" alt="left_image" style="display: block; width: 100%;">
+
+        <!-- Play button -->
+        {% if section.settings.video_url1 != blank %}
+        <button class="play-btn" 
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                       background: none; border: none; cursor: pointer;">
+          <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/play-btn.png?v=1762854345" alt="Play">
+        </button>
+
+        <!-- Video element (hidden by default) -->
+        {% comment %} <video class="custom-video" style="display:none; width:100%;" controls>
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video> {% endcomment %}
+
+         {{ section.settings.video_url1
+  | video_tag: controls: true,
+              autoplay: false,
+              loop: false,
+              muted: false,
+              controlsList: "nodownload",
+              style: "display:none; width:100%; object-fit: cover;",
+            class: "custom-video" }}
+
+
+
+
+        {% endif %}
+
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    // Play video on button click
+    $('.custom-product-video-wrapper').on('click', '.play-btn', function() {
+      var videoContainer = $(this).closest('.custom-product-video');
+      var video = videoContainer.find('video')[0];
+
+      // Hide image and play button
+      videoContainer.find('img').hide();
+      $(this).hide();
+
+      // Show and play video
+      $(video).show();
+      video.play();
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "CustomProduct",
+  "class": "CustomProduct-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "image_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL"
+    },
+     {
+      "type": "video",
+      "id": "video_url1",
+      "label": "Video URL"
+    }
+
+    
+  ],
+  "presets": [
+    {
+      "name": "CustomProduct",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

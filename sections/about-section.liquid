@@ -1,0 +1,81 @@
+{% schema %}
+{
+  "name": "About-section",
+  "class": "About-section",
+  "settings": [
+    
+
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Image"
+    },
+    
+    {
+      "type": "text",
+      "id": "brand_heading",
+      "label": "Sub Title"
+    },
+    {
+      "type": "text",
+      "id": "brand",
+      "label": "Title"
+    },
+     {
+      "type": "text",
+      "id": "brand_content",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "brand_content2",
+      "label": "Content"
+    },
+     {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+      ],
+  "presets": [
+    {
+      "name": "About-section",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}
+
+
+<div class="home-thirdsection about-story">
+  <div class="about-up shp-img">
+    <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/about-up.png?v=1762844676" alt="">
+    </div>
+<div class="page-width">
+  <div class="row-flex">
+    <div class="about-story-first-col">
+    <div class="about-story-img-left-wrap">
+  {% if section.settings.left_image != blank %}
+    <img src="{{ section.settings.left_image | img_url: 'master' }}" alt="left_image">
+  {% endif %}
+
+    </div>
+    </div>
+    <div class="about-story-second-col">
+      <h5 class="sub-heading">{{ section.settings.brand_heading }}</h5>
+          <h2 class="common-heading">{{ section.settings.brand }}</h2>
+          <p>{{ section.settings.brand_content }}</p>
+          <p>{{ section.settings.brand_content2 }}</p>
+          <a class="common-button" href="{{ section.settings.button_link }}" class="btn-primery"> {{ section.settings.button_text }} </a>
+    </div>
+  </div>
+</div>
+ <div class="about-down shp-img">
+    <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/about-down.png?v=1762844675" alt="">
+    </div>
+</div>

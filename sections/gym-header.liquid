@@ -1,0 +1,257 @@
+<section class="Gym-Nav-Section">
+    <div class="gym-Container">
+<header class="skill-blox-header"">
+  <div class="skill-blox-header__container">
+    
+    <!-- Brand Logos Wrapper (Text Logo + Dancing/Gymnast Image) -->
+    <div class="skill-blox-header__branding">
+      <a href="{{ section.settings.logo_link | default: routes.root_url }}" class="skill-blox-header__logo-link">
+        
+        <!-- Logo 1: Skill Blox Text Logo -->
+        <div class="skill-blox-header__logo-text">
+          {%- if section.settings.logo_text_image != blank -%}
+            {{
+              section.settings.logo_text_image
+              | image_url: width: 400
+              | image_tag:
+                alt: section.settings.logo_text_alt,
+                class: 'skill-blox-header__img skill-blox-header__img--text',
+                loading: 'eager'
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'skill-blox-header__placeholder skill-blox-header__placeholder--text' }}
+          {%- endif -%}
+        </div>
+
+        <!-- Logo 2: Dancing / Gymnast Icon Image -->
+        <div class="skill-blox-header__logo-dancer">
+          {%- if section.settings.logo_dancer_image != blank -%}
+            {{
+              section.settings.logo_dancer_image
+              | image_url: width: 300
+              | image_tag:
+                alt: section.settings.logo_dancer_alt,
+                class: 'skill-blox-header__img skill-blox-header__img--dancer',
+                loading: 'eager'
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'skill-blox-header__placeholder skill-blox-header__placeholder--dancer' }}
+          {%- endif -%}
+        </div>
+
+      </a>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="skill-blox-header__nav" role="navigation" aria-label="{{ section.settings.nav_aria_label | default: 'Main Navigation' }}">
+      <button type="button" class="skill-blox-header__close" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4L16 16M16 4L4 16" stroke="#3b1f7a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="skill-blox-header__menu">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'nav_item' -%}
+              <li class="skill-blox-header__menu-item" {{ block.shopify_attributes }}>
+                <a
+                  href="{{ block.settings.link | default: '#' }}"
+                  class="skill-blox-header__menu-link"
+                  {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                >
+                  {{ block.settings.title | escape }}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- elsif section.settings.menu != blank -%}
+        <ul class="skill-blox-header__menu">
+          {%- for link in section.settings.menu.links -%}
+            <li class="skill-blox-header__menu-item">
+              <a
+                href="{{ link.url }}"
+                class="skill-blox-header__menu-link{% if link.active %} is-active{% endif %}"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </nav>
+
+    <!-- Hamburger Toggle -->
+    <button type="button" class="skill-blox-header__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_520_7321)">
+<path d="M16.875 15.75H1.12501C0.503661 15.75 0 15.2463 0 14.625C0 14.0037 0.503661 13.5 1.12501 13.5H16.875C17.4963 13.5 18 14.0037 18 14.625C18 15.2463 17.4963 15.75 16.875 15.75ZM16.875 10.125H1.12501C0.503661 10.125 0 9.62133 0 9.00002C0 8.37871 0.503661 7.87501 1.12501 7.87501H16.875C17.4963 7.87501 18 8.37867 18 9.00002C18 9.62137 17.4963 10.125 16.875 10.125ZM16.875 4.49999H1.12501C0.503661 4.49999 0 3.99633 0 3.37498C0 2.75364 0.503661 2.24998 1.12501 2.24998H16.875C17.4963 2.24998 18 2.75364 18 3.37498C18 3.99633 17.4963 4.49999 16.875 4.49999Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_520_7321">
+<rect width="18" height="18" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+    </button>
+
+  </div>
+</header>
+</div>
+</section>
+
+<script>
+  (function () {
+  var header = document.querySelector('.skill-blox-header');
+  if (!header) return;
+
+  var container = header.querySelector('.skill-blox-header__container');
+  var toggle = header.querySelector('.skill-blox-header__toggle');
+  var closeBtn = header.querySelector('.skill-blox-header__close');
+  if (!container || !toggle) return;
+
+  toggle.addEventListener('click', function () {
+    var isActive = container.classList.toggle('active');
+    toggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      container.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Skill Blox Header",
+  "tag": "section",
+  "class": "section-skill-blox-header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand Logos"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo Link URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_text_image",
+      "label": "Skill Blox Text Logo (Left)"
+    },
+    {
+      "type": "text",
+      "id": "logo_text_alt",
+      "label": "Text Logo Alt Text",
+      "default": "Skill Blox Gymnastics Star"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_dancer_image",
+      "label": "Dancing / Gymnast Image (Right)"
+    },
+    {
+      "type": "text",
+      "id": "logo_dancer_alt",
+      "label": "Dancing Image Alt Text",
+      "default": "Gymnast Star Icon"
+    },
+    {
+      "type": "header",
+      "content": "Navigation Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Fallback Navigation Menu",
+      "info": "Used if no individual navigation link blocks are added below."
+    },
+    {
+      "type": "text",
+      "id": "nav_aria_label",
+      "label": "Navigation Accessibility Label",
+      "default": "Skill Blox Navigation"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Navigation Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Label",
+          "default": "Menu Item"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL (or #anchor)"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open link in a new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skill Blox Header",
+      "blocks": [
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "How to Play",
+            "link": "#how-to-play"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Balance Block",
+            "link": "#balance-block"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Academy",
+            "link": "#cademy-block"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Skill & Strength Block",
+            "link": "#skill-strength-block"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Games & Challenges",
+            "link": "#games-challenges"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Meet Beth",
+            "link": "#meet-beth"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

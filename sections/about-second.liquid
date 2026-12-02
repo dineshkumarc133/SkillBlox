@@ -1,0 +1,115 @@
+<section class="why-mission-section product-features-section">
+  <div class="page-width">
+
+    <div class="wm-row wm-row-1">
+      <div class="wm-text">
+        <h3>{{ section.settings.heading_1 }}</h3>
+        <div class="wm-paragraph">
+            <p> {{ section.settings.text }}</p>
+             <p>{{ section.settings.text_1 }}</p>
+            <p>{{ section.settings.content }}</p>
+        </div>
+      </div>
+
+      <div class="wm-image">
+        {% if section.settings.image_1 %}
+          <img src="{{ section.settings.image_1 | img_url: '1200x' }}" alt="Why Choose Us Image">
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="wm-row wm-row-2">
+      <div class="wm-image">
+        {% if section.settings.image_2 %}
+          <img src="{{ section.settings.image_2 | img_url: '1200x' }}" alt="Mission & Vision Image">
+        {% endif %}
+      </div>
+
+      <div class="wm-text">
+        <h3>{{ section.settings.heading_2 }}</h3>
+        <div class="wm-paragraph">
+            <p>{{ section.settings.text_2 }}</p>
+          <p>{{ section.settings.text_3 }}</p>
+           <p>{{ section.settings.text_4 }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+{% schema %}
+{
+  "name": "Mission Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "BLOCK 1 — Why Choose Us"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Heading 1",
+      "default": "WHY CHOOSE US"
+    },
+        {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text "
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text 1"
+    },
+        {
+      "type": "textarea",
+      "id": "content",
+      "label": "Text 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+
+    {
+      "type": "header",
+      "content": "BLOCK 2 — Mission & Vision"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Heading 2",
+      "default": "MISSION & VISION"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text 2"
+    },
+        {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text "
+    },
+           {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text "
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mission Section"
+    }
+  ]
+}
+{% endschema %}

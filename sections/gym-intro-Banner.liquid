@@ -1,0 +1,412 @@
+<section class="skill-blox-intro" >
+<div class="gym-Container same-BG-Class">
+  <!-- Background Image Wrapper -->
+  <div class="skill-blox-intro__background">
+    {%- if section.settings.background_image != blank -%}
+      {{
+        section.settings.background_image
+        | image_url: width: 1920
+        | image_tag:
+          alt: section.settings.background_image_alt,
+          class: 'skill-blox-intro__bg-img',
+          loading: 'lazy'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'skill-blox-intro__placeholder skill-blox-intro__placeholder--bg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="skill-blox-intro__container">
+
+    <!-- Left Column: Text & Buttons -->
+    <div class="skill-blox-intro__content">
+
+      <!-- Boxed Headline ("Move. Improve. Repeat") -->
+      {%- if section.settings.heading_prefix != blank or section.settings.heading_highlight != blank or section.settings.heading_suffix != blank -%}
+        <div class="skill-blox-intro__heading-box">
+          <h2 class="skill-blox-intro__heading">
+            {%- if section.settings.heading_prefix != blank -%}
+              <span class="skill-blox-intro__heading-prefix">{{ section.settings.heading_prefix | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.heading_highlight != blank -%}
+              <span class="skill-blox-intro__heading-highlight">{{ section.settings.heading_highlight | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.heading_suffix != blank -%}
+              <span class="skill-blox-intro__heading-suffix">{{ section.settings.heading_suffix | escape }}</span>
+            {%- endif -%}
+          </h2>
+        </div>
+      {%- endif -%}
+
+      <!-- Subheading / Lead Text -->
+      {%- if section.settings.subheading != blank -%}
+        <p class="skill-blox-intro__subheading">
+          {{ section.settings.subheading | escape }}
+        </p>
+      {%- endif -%}
+
+      <!-- Body Description Text -->
+      {%- if section.settings.description != blank -%}
+        <div class="skill-blox-intro__description rte">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+
+      <!-- Dual Action Buttons ("How To Play" & "Shop Gymnastics Star") -->
+      {%- if section.settings.primary_button_label != blank or section.settings.secondary_button_label != blank -%}
+        <div class="skill-blox-intro__actions">
+          {%- if section.settings.primary_button_label != blank -%}
+            <a
+              href="#how-to-play-popup-{{ section.id }}"
+              class="skill-blox-intro__button skill-blox-intro__button--primary js-how-to-play-open"
+              role="button"
+              aria-haspopup="dialog"
+              aria-controls="how-to-play-popup-{{ section.id }}"
+            >
+              {{ section.settings.primary_button_label | escape }}
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.secondary_button_label != blank -%}
+            <a
+              href="{{ section.settings.secondary_button_link | default: routes.all_products_collection_url }}"
+              class="skill-blox-intro__button skill-blox-intro__button--secondary"
+            >
+              {{ section.settings.secondary_button_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Right Column: Visuals (Single Two-Dice Image + Girl Image) -->
+    <div class="skill-blox-intro__media">
+
+      <!-- Image 1: Two Dice (Single Combined Image) -->
+      <div class="skill-blox-intro__dice">
+        {%- if section.settings.dice_image != blank -%}
+          {{
+            section.settings.dice_image
+            | image_url: width: 900
+            | image_tag:
+              alt: section.settings.dice_image_alt,
+              class: 'skill-blox-intro__img skill-blox-intro__img--dice',
+              loading: 'lazy'
+          }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'skill-blox-intro__placeholder skill-blox-intro__placeholder--dice' }}
+        {%- endif -%}
+      </div>
+
+      <!-- Image 2: Girl / Athlete Image -->
+      <div class="skill-blox-intro__person">
+        {%- if section.settings.girl_image != blank -%}
+          {{
+            section.settings.girl_image
+            | image_url: width: 1000
+            | image_tag:
+              alt: section.settings.girl_image_alt,
+              class: 'skill-blox-intro__img skill-blox-intro__img--girl',
+              loading: 'lazy'
+          }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'skill-blox-intro__placeholder skill-blox-intro__placeholder--girl' }}
+        {%- endif -%}
+      </div>
+
+    </div>
+
+    <!-- Right Column: Visuals (Single Two-Dice Image + Girl Image) -->
+    <div class="mobile-version">
+
+      <!-- Image 2: Girl / Athlete Image -->
+      <div class="skill-blox-mobile-banner">
+        {%- if section.settings.girl_image1 != blank -%}
+          {{
+            section.settings.girl_image1
+            | image_url: width: 1000
+            | image_tag:
+              alt: section.settings.girl_image_alt1,
+              class: 'skill-blox-intro__img skill-blox-intro__img--girl',
+              loading: 'lazy'
+          }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'skill-blox-intro__placeholder skill-blox-intro__placeholder--girl' }}
+        {%- endif -%}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- How To Play Video Popup -->
+<div
+  class="skill-blox-popup"
+  id="how-to-play-popup-{{ section.id }}"
+  role="dialog"
+  aria-modal="true"
+  aria-label="How To Play Video"
+  hidden
+>
+  <div class="skill-blox-popup__overlay js-how-to-play-close"></div>
+  <div class="skill-blox-popup__box">
+    <button type="button" class="skill-blox-popup__close js-how-to-play-close" aria-label="Close video">&times;</button>
+    <div class="skill-blox-popup__video">
+      {%- assign htp_video = section.settings.how_to_play_video -%}
+      {%- if htp_video != blank -%}
+        <video
+          class="js-how-to-play-video"
+          controls
+          playsinline
+          preload="none"
+          {% if htp_video.preview_image %}poster="{{ htp_video.preview_image | image_url: width: 1200 }}"{% endif %}
+        >
+          {%- for source in htp_video.sources -%}
+            <source src="{{ source.url }}" type="{{ source.mime_type }}">
+          {%- endfor -%}
+        </video>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .skill-blox-popup[hidden] { display: none; }
+  .skill-blox-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .skill-blox-popup__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+  }
+  .skill-blox-popup__box {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    z-index: 1;
+  }
+  .skill-blox-popup__video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .skill-blox-popup__video iframe,
+  .skill-blox-popup__video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .skill-blox-popup__close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  body.skill-blox-popup-open { overflow: hidden; }
+</style>
+
+<script>
+  (function () {
+    var sectionId = '{{ section.id }}';
+    var popup = document.getElementById('how-to-play-popup-' + sectionId);
+    if (!popup) return;
+
+    var openBtns = document.querySelectorAll('[aria-controls="how-to-play-popup-' + sectionId + '"]');
+    var closeBtns = popup.querySelectorAll('.js-how-to-play-close');
+    var video = popup.querySelector('.js-how-to-play-video');
+
+    function openPopup(e) {
+      e.preventDefault();
+      popup.hidden = false;
+      document.body.classList.add('skill-blox-popup-open');
+      if (video) {
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    }
+
+    function closePopup() {
+      popup.hidden = true;
+      document.body.classList.remove('skill-blox-popup-open');
+      if (video) { video.pause(); video.currentTime = 0; }
+    }
+
+    openBtns.forEach(function (btn) { btn.addEventListener('click', openPopup); });
+    closeBtns.forEach(function (btn) { btn.addEventListener('click', closePopup); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !popup.hidden) closePopup();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Skill Blox Intro Banner",
+  "tag": "section",
+  "class": "section-skill-blox-intro",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Section Background Image"
+    },
+    {
+      "type": "text",
+      "id": "background_image_alt",
+      "label": "Background Image Alt Text",
+      "default": "Skill Blox Background"
+    },
+    {
+      "type": "header",
+      "content": "Heading Content"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading First Part",
+      "default": "Move."
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading Highlighted Word",
+      "default": "Improve."
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading Last Part",
+      "default": "Repeat"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Your journey to mastering the fundamental movements of gymnastics starts right here!"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>To get started, find a clear, safe space with enough room to perform each movement. Roll your Gymnastics Star blocks individually, or together, and complete the challenge set. Roll again to create a new challenge every time.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary Button Label",
+      "default": "How To Play"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary Button Label",
+      "default": "Shop Gymnastics Star"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "header",
+      "content": "How To Play Video"
+    },
+    {
+      "type": "video",
+      "id": "how_to_play_video",
+      "label": "How To Play Video (upload file)",
+      "info": "Select or upload an MP4 video from Shopify Files"
+    },
+    {
+      "type": "header",
+      "content": "Foreground Images (Two Dice & Girl)"
+    },
+    {
+      "type": "image_picker",
+      "id": "dice_image",
+      "label": "Two Dice Image (Single Image)"
+    },
+    {
+      "type": "text",
+      "id": "dice_image_alt",
+      "label": "Two Dice Image Alt Text",
+      "default": "Skill Blox Gymnastics Star Training Dice"
+    },
+    {
+      "type": "image_picker",
+      "id": "girl_image",
+      "label": "Girl / Athlete Image"
+    },
+    {
+      "type": "text",
+      "id": "girl_image_alt",
+      "label": "Girl / Athlete Image Alt Text",
+      "default": "Gymnastics Star Athlete"
+    },
+    {
+      "type": "image_picker",
+      "id": "dice_image1",
+      "label": "Two Dice Image (Single Image)"
+    },
+    {
+      "type": "text",
+      "id": "dice_image_alt1",
+      "label": "Two Dice Image Alt Text",
+      "default": "Skill Blox Gymnastics Star Training Dice"
+    },
+    {
+      "type": "image_picker",
+      "id": "girl_image1",
+      "label": "Girl / Athlete Image"
+    },
+    {
+      "type": "text",
+      "id": "girl_image_alt1",
+      "label": "Girl / Athlete Image Alt Text",
+      "default": "Gymnastics Star Athlete"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skill Blox Intro Banner"
+    }
+  ]
+}
+{% endschema %}

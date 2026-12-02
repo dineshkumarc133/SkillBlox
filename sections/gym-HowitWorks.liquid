@@ -1,0 +1,320 @@
+<section
+  id="{{ section.settings.section_anchor_id | default: 'how-to-play' }}"
+  class="skill-blox-how-it-works"
+  data-section-id="{{ section.id }}"
+>
+<div class="gym-Container">
+  <!-- Optional Background Image(s) -->
+  {% comment %} {%- if section.settings.background_image != blank -%}
+    <div class="skill-blox-how-it-works__background">
+      {{
+        section.settings.background_image
+        | image_url: width: 1920
+        | image_tag:
+          alt: section.settings.background_image_alt,
+          class: 'skill-blox-how-it-works__bg-img',
+          loading: 'lazy'
+      }}
+    </div>
+  {%- endif -%} {% endcomment %}
+
+  <!-- Desktop Background Image -->
+{%- if section.settings.background_image != blank -%}
+  <div class="skill-blox-how-it-works__background skill-blox-how-it-works__background--desktop">
+    {{
+      section.settings.background_image
+      | image_url: width: 1920
+      | image_tag:
+        alt: section.settings.background_image_alt,
+        class: 'skill-blox-how-it-works__bg-img',
+        loading: 'lazy'
+    }}
+  </div>
+{%- endif -%}
+
+<!-- Mobile Background Image -->
+{%- if section.settings.background_image_mobile != blank -%}
+  <div class="skill-blox-how-it-works__background skill-blox-how-it-works__background--mobile">
+    {{
+      section.settings.background_image_mobile
+      | image_url: width: 900
+      | image_tag:
+        alt: section.settings.background_image_alt,
+        class: 'skill-blox-how-it-works__bg-img',
+        loading: 'lazy'
+    }}
+  </div>
+{%- endif -%}
+
+
+  <!-- Main Steps Area ("How It Works" + 3 Step Cards) -->
+  <div class="skill-blox-how-it-works__main">
+    <div class="skill-blox-how-it-works__container">
+
+       <!-- Bottom Warning / Advice Pill -->
+      {% if section.settings.badge_prefix != blank or section.settings.badge_text != blank %}
+        <div class="just-opened-box-section__notice-wrapper">
+          <div class="just-opened-box-section__notice">
+            {% if section.settings.badge_prefix != blank %}
+              <strong class="just-opened-box-section__notice-prefix">
+                {{ section.settings.badge_prefix | escape }}
+              </strong>
+            {% endif %}
+            {% if section.settings.badge_text != blank %}
+              <span class="just-opened-box-section__notice-text">
+                {{ section.settings.badge_text | escape }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+
+      {%- if section.settings.steps_heading != blank -%}
+        <h3 class="skill-blox-how-it-works__steps-heading">
+          {{ section.settings.steps_heading | escape }}
+        </h3>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="skill-blox-how-it-works__grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'step' -%}
+              <div
+                class="skill-blox-how-it-works__card skill-blox-how-it-works__card--step-{{ forloop.index }} skill-blox-how-it-works__card--{{ block.settings.card_theme }}" {% if block.settings.card_link == blank and section.settings.enable_popups != false %}data-hiw-open="hiw-{{ section.id }}-{{ forloop.index }}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ block.settings.title | newline_to_br | strip_newlines | replace: '<br />', ' ' | escape }} - tap to find out more"{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.card_link != blank -%}
+                  <a href="{{ block.settings.card_link }}" class="skill-blox-how-it-works__card-link">
+                {%- endif -%}
+
+                <!-- Card Content (Step Number Badge + Title) -->
+                <div class="skill-blox-how-it-works__card-content">
+                  <span class="skill-blox-how-it-works__step-number">
+                    {{ block.settings.step_number | default: forloop.index | escape }}
+                  </span>
+
+                  {%- if block.settings.title != blank -%}
+                    <h4 class="skill-blox-how-it-works__card-title">
+                      {{ block.settings.title | newline_to_br }}
+                    </h4>
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.card_link == blank and section.settings.enable_popups != false -%}<span class="hiw-more" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" focusable="false"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>{%- endif -%}<!-- Floating Dice Image (or Placeholder) -->
+                <div class="skill-blox-how-it-works__card-media">
+                  {%- if block.settings.dice_image != blank -%}
+                    {{
+                      block.settings.dice_image
+                      | image_url: width: 500
+                      | image_tag:
+                        alt: block.settings.dice_image_alt,
+                        class: 'skill-blox-how-it-works__dice-img',
+                        loading: 'lazy'
+                    }}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'skill-blox-how-it-works__placeholder skill-blox-how-it-works__placeholder--dice' }}
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.card_link != blank -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+</section>
+
+{%- comment -%} Explainer pop-ups for the step cards (Nov 2026). Text comes from the instruction insert unless the card's Pop-up text is filled in. {%- endcomment -%}{%- if section.settings.enable_popups != false -%}{%- for block in section.blocks -%}{%- if block.type == 'step' and block.settings.card_link == blank -%}{%- assign hiw_title = block.settings.popup_heading -%}{%- if hiw_title == blank -%}{%- assign hiw_title = block.settings.title | newline_to_br | strip_newlines | replace: '<br />', ' ' -%}{%- endif -%}{%- assign hiw_label = block.settings.popup_link_label -%}{%- assign hiw_link = block.settings.popup_link -%}{%- assign hiw_body = block.settings.popup_text -%}{%- assign hiw_step = block.settings.step_number | default: forloop.index | append: '' -%}{%- if hiw_body == blank -%}{%- if hiw_step == '1' -%}{%- capture hiw_body -%}<p class="hiw-modal__lead">The Balance Block sets the balance challenge.</p><p>Complete the challenge by choosing a balance using the number of body parts shown. If you roll a Balance Sequence, create one using the number of balances shown.</p><p>Decide how long to hold each balance, complete the challenge and fill in a star on the chart!</p><p class="hiw-modal__sides-title">The six sides of the Balance Block</p><ul class="hiw-modal__sides"><li>1 Body Part</li><li>2 Body Parts</li><li>3 Body Parts</li><li>4 Body Parts</li><li>2 Balance Sequence</li><li>3 Balance Sequence</li></ul>{%- endcapture -%}{%- if hiw_label == blank -%}{%- assign hiw_label = 'See the balance challenges' -%}{%- assign hiw_link = '/pages/new-academy#balance-block' -%}{%- endif -%}{%- elsif hiw_step == '2' -%}{%- capture hiw_body -%}<p class="hiw-modal__lead">The Skill &amp; Strength Block sets the skill challenge or strength exercise.</p><p>Complete the skill or strength challenge shown on the block. Decide how long to hold the movement or how many repetitions to perform.</p><p>Complete the challenge and fill in a star on the chart!</p><p class="hiw-modal__sides-title">The six sides of the Skill &amp; Strength Block</p><ul class="hiw-modal__sides"><li>Tuck</li><li>Star or Straddle</li><li>Straight</li><li>Sit Ups</li><li>Arm Circles</li><li>Squat Jump</li></ul>{%- endcapture -%}{%- if hiw_label == blank -%}{%- assign hiw_label = 'See the skill and strength challenges' -%}{%- assign hiw_link = '/pages/new-academy#skill-strength-block' -%}{%- endif -%}{%- elsif hiw_step == '3' -%}{%- capture hiw_body -%}<p class="hiw-modal__lead">For an extra test, roll both blocks together and perform the two movements as a sequence.</p><p>Create a sequence by rolling both blocks together. Choose a balance matching the instruction on the Balance Block before transitioning into the movement displayed on the Skill &amp; Strength Block.</p><p>Decide how long you will perform each challenge for, or how many times you will repeat them.</p><p class="hiw-modal__tip">Watch the videos to learn different balances and skills with Beth.</p>{%- endcapture -%}{%- if hiw_label == blank -%}{%- assign hiw_label = "Watch Beth's videos" -%}{%- assign hiw_link = '/pages/new-academy#1' -%}{%- endif -%}{%- endif -%}{%- endif -%}{%- assign hiw_id = 'hiw-' | append: section.id | append: '-' | append: forloop.index -%}<div class="hiw-modal" id="{{ hiw_id }}" role="dialog" aria-modal="true" aria-labelledby="{{ hiw_id }}-t" hidden><div class="hiw-modal__box"><button type="button" class="hiw-modal__close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="hiw-modal__head"><span class="hiw-modal__num">{{ hiw_step | escape }}</span>{%- if block.settings.dice_image != blank -%}{{ block.settings.dice_image | image_url: width: 240 | image_tag: alt: '', class: 'hiw-modal__dice', loading: 'lazy' }}{%- endif -%}</div><h3 class="hiw-modal__title" id="{{ hiw_id }}-t">{{ hiw_title | escape }}</h3><div class="hiw-modal__body">{{ hiw_body }}</div>{%- if hiw_label != blank and hiw_link != blank -%}<a class="hiw-modal__cta" href="{{ hiw_link }}">{{ hiw_label | escape }}</a>{%- endif -%}</div></div>{%- endif -%}{%- endfor -%}{%- endif -%}<style>html.hiw-lock{overflow:hidden}.skill-blox-how-it-works__card[data-hiw-open]{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.skill-blox-how-it-works__card[data-hiw-open]:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(20,10,45,.35)}.skill-blox-how-it-works__card[data-hiw-open]:focus-visible{outline:3px solid #0BC2F3;outline-offset:4px}.hiw-more{position:absolute;right:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:#432d7c;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}.hiw-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(25,14,58,.72)}.hiw-modal[hidden]{display:none}.hiw-modal .hiw-modal__box{position:relative;width:min(540px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:24px;padding:24px 26px 26px;color:#2c1f57;font-family:Poppins,sans-serif;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.4)}.hiw-modal .hiw-modal__close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#e4e2ee;color:#432d7c;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0;box-shadow:none}.hiw-modal .hiw-modal__close:hover{background:#432d7c;color:#fff}.hiw-modal .hiw-modal__head{display:flex;align-items:center;gap:14px;padding-right:48px}.hiw-modal .hiw-modal__num{flex:none;width:46px;height:46px;border-radius:50%;background:#432d7c;color:#fff;font-family:Anton,sans-serif;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}.hiw-modal .hiw-modal__dice{width:90px;height:auto;display:block}.hiw-modal .hiw-modal__title{font-family:Anton,sans-serif;font-weight:400;font-size:32px;line-height:1.1;letter-spacing:.5px;color:#432d7c;margin:12px 0;text-transform:none}.hiw-modal .hiw-modal__body p{font-family:Poppins,sans-serif;font-size:15px;line-height:1.6;margin:0 0 12px;color:#2c1f57}.hiw-modal .hiw-modal__body .hiw-modal__lead{font-weight:700;font-size:16px;color:#432d7c}.hiw-modal .hiw-modal__body .hiw-modal__sides-title{font-weight:700;margin:16px 0 8px}.hiw-modal .hiw-modal__body .hiw-modal__tip{background:#e1f6fd;border-radius:12px;padding:10px 14px;font-weight:600;color:#432d7c}.hiw-modal .hiw-modal__sides{list-style:none;padding:0;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px}.hiw-modal .hiw-modal__sides li{background:#e1f6fd;color:#432d7c;border-radius:999px;padding:6px 12px;font-family:Poppins,sans-serif;font-size:13px;font-weight:600;line-height:1.3;margin:0}.hiw-modal .hiw-modal__cta{display:block;text-align:center;margin-top:18px;background:#432d7c;color:#fff;border-radius:999px;padding:14px 20px;font-family:Poppins,sans-serif;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none}.hiw-modal .hiw-modal__cta:hover{background:#0BC2F3;color:#fff}@media (max-width:600px){.hiw-more{width:30px;height:30px;right:12px;bottom:12px}.hiw-modal{align-items:flex-end;padding:0}.hiw-modal .hiw-modal__box{border-radius:24px 24px 0 0;max-height:90vh;padding:20px 20px 28px}.hiw-modal .hiw-modal__title{font-size:28px}.hiw-modal .hiw-modal__dice{width:72px}}</style><script>(function(){var pre='hiw-{{ section.id }}-';var cards=document.querySelectorAll('[data-hiw-open^="'+pre+'"]');if(!cards.length)return;document.querySelectorAll('body > .hiw-modal[id^="'+pre+'"]').forEach(function(o){o.remove();});var openEl=null,lastFocus=null;function hide(noFocus){if(!openEl)return;openEl.hidden=true;openEl=null;document.documentElement.classList.remove('hiw-lock');if(!noFocus&&lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}function show(id){var m=document.getElementById(id);if(!m)return;lastFocus=document.activeElement;m.hidden=false;openEl=m;document.documentElement.classList.add('hiw-lock');var c=m.querySelector('.hiw-modal__close');if(c)c.focus({preventScroll:true});}document.querySelectorAll('.hiw-modal[id^="'+pre+'"]').forEach(function(m){document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target.closest('.hiw-modal__cta')){hide(true);return;}if(e.target===m||e.target.closest('.hiw-modal__close'))hide();});});cards.forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('a'))return;show(card.getAttribute('data-hiw-open'));});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(card.getAttribute('data-hiw-open'));}});});document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});})();</script>{% schema %}
+{
+  "name": "Skill Blox How It Works",
+  "tag": "section",
+  "class": "section-skill-blox-how-it-works",
+  "settings": [
+    {
+  "type": "image_picker",
+  "id": "background_image_mobile",
+  "label": "Mobile Background Image"
+},
+    {
+      "type": "text",
+      "id": "section_anchor_id",
+      "label": "Section Anchor ID",
+      "default": "how-to-play",
+      "info": "Allows #how-to-play links in the header/footer to scroll to this section." }, { "type": "checkbox", "id": "enable_popups", "label": "Tap a step card to open its explainer pop-up", "default": true
+    },
+    {
+      "type": "header",
+      "content": "Background Image (Optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Section Background Image"
+    },
+    {
+      "type": "text",
+      "id": "background_image_alt",
+      "label": "Background Image Alt Text",
+      "default": "How It Works Background"
+    },
+    {
+      "type": "header",
+      "content": "Top Heading (Just Opened Your Box?)"
+    },
+    {
+      "type": "text",
+      "id": "top_heading_prefix",
+      "label": "Top Heading First Part (Blue)",
+      "default": "Just Opened Your Box?"
+    },
+    {
+      "type": "text",
+      "id": "top_heading_highlight",
+      "label": "Top Heading Second Part (Underlined)",
+      "default": "Start Here"
+    },
+    {
+      "type": "url",
+      "id": "start_here_link",
+      "label": "Optional Link for 'Start Here'"
+    },
+    {
+      "type": "header",
+      "content": "Warm-Up Advice & Safety Notice Badge"
+    },
+    {
+      "type": "text",
+      "id": "notice_label",
+      "label": "Notice Highlight Label",
+      "default": "Warm-Up Advice Plus:"
+    },
+    {
+      "type": "textarea",
+      "id": "notice_text",
+      "label": "Notice Warning Text",
+      "default": "Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard."
+    },
+    {
+      "type": "header",
+      "content": "Steps Section"
+    },
+    {
+      "type": "text",
+      "id": "steps_heading",
+      "label": "Steps Heading",
+      "default": "How It Works"
+    },
+     {
+      "type": "header",
+      "content": "Bottom Notice Bar"
+    },
+    {
+      "type": "text",
+      "id": "badge_prefix",
+      "label": "Notice highlighted prefix",
+      "default": "Warm-Up Advice Plus:"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Notice text",
+      "default": "Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step Card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step Number",
+          "default": "1"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Roll The\nBalance Block"
+        },
+        {
+          "type": "image_picker",
+          "id": "dice_image",
+          "label": "Step Dice Image"
+        },
+        {
+          "type": "text",
+          "id": "dice_image_alt",
+          "label": "Dice Image Alt Text",
+          "default": "Skill Blox Dice"
+        },
+        {
+          "type": "select",
+          "id": "card_theme",
+          "label": "Card Color Theme Class",
+          "default": "lavender",
+          "options": [
+            {
+              "value": "lavender",
+              "label": "Card 1 - Light Lavender"
+            },
+            {
+              "value": "purple",
+              "label": "Card 2 - Medium Purple"
+            },
+            {
+              "value": "light-blue",
+              "label": "Card 3 - Light Blue"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "Optional Card Link", "info": "Leave empty so tapping the card opens its explainer pop-up." }, { "type": "header", "content": "Explainer pop-up" }, { "type": "text", "id": "popup_heading", "label": "Pop-up heading", "info": "Leave empty to use the card title." }, { "type": "richtext", "id": "popup_text", "label": "Pop-up text", "info": "Leave empty to use the How to Play text from the instruction insert (steps 1 to 3)." }, { "type": "text", "id": "popup_link_label", "label": "Pop-up button text" }, { "type": "url", "id": "popup_link", "label": "Pop-up button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skill Blox How It Works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "title": "Roll The\nBalance Block",
+            "card_theme": "lavender"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "title": "Roll The Skill\nAnd Strength Block",
+            "card_theme": "purple"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "title": "Roll Both\nTogether",
+            "card_theme": "light-blue"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

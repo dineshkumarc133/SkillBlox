@@ -1,0 +1,80 @@
+{% comment %}
+  OUR BLOG SECTION - Dynamic Version
+  Automatically fetches posts from a selected Shopify blog
+{% endcomment %}
+
+<section class="our-blog">
+  <div class="about-up shp-img">
+    <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/about-up.png?v=1762844676" alt="">
+    </div>
+  <div class="page-width">
+    <h2 class="common-heading text-center">{{ section.settings.title }}</h2>
+
+    {% assign selected_blog = blogs[section.settings.blog_handle] %}
+
+    {% if selected_blog.articles_count > 0 %}
+      <div class="row-flex">
+        {% for article in selected_blog.articles limit: section.settings.post_limit %}
+          <div class="our-blog__item" onclick="window.location.href='{{ article.url }}'">
+            <div class="our-blog__image">
+              {% if article.image %}
+                <img
+                  src="{{ article.image | img_url: '600x600' }}"
+                  alt="{{ article.title | escape }}"
+                  loading="lazy"
+                >
+                {% endif %}
+
+            </div><div class="our-blog__content">
+  <p class="our-blog__text our-blog__title-text">{{ article.title }}</p>
+  <p class="our-blog__text our-blog__desc">
+    {{ article.excerpt  }}
+  </p>
+  <a class="common-button border-btn" href="{{ article.url }}" class="our-blog__btn">Read More</a>
+</div>
+
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color:white;">No posts found in the selected blog.</p>
+    {% endif %}
+  </div>
+  <div class="about-down shp-img">
+    <img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/about-down.png?v=1762844675" alt="">
+    </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Dynamic Blog Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "OUR BLOG"
+    },
+    {
+      "type": "blog",
+      "id": "blog_handle",
+      "label": "Select Blog Category"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of Posts to Show",
+      "min": 1,
+      "max": 12,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Blog Section",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}

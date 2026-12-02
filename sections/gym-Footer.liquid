@@ -1,0 +1,240 @@
+{%- liquid assign gs_gym_pages = 'new-academy' | split: ',' -%}
+{%- liquid assign gs_is_gym = false -%}
+{%- if template.name == 'page' and gs_gym_pages contains template.suffix -%}{%- assign gs_is_gym = true -%}{%- endif -%}
+{%- comment -%} Gymnastics Star pages show this blue footer; every other page shows the main SKILL BLOX footer (footer.liquid). {%- endcomment -%}
+{%- if gs_is_gym -%}
+ <footer class="skill-blox-footer" data-section-id="{{ section.id }}">
+    <div class="gym-Container">
+  <!-- Optional Background / Top Wave Image -->
+  {%- if section.settings.background_image != blank -%}
+    <div class="skill-blox-footer__background">
+      {{
+        section.settings.background_image
+        | image_url: width: 1920
+        | image_tag:
+          alt: section.settings.background_image_alt,
+          class: 'skill-blox-footer__bg-img',
+          loading: 'lazy'
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="skill-blox-footer__container">
+
+    <!-- Footer Main Content (Logo + Navigation) -->
+    <div class="skill-blox-footer__main">
+
+      <!-- Single Combined Footer Logo Image -->
+      <div class="skill-blox-footer__branding">
+        <a href="{{ section.settings.logo_link | default: routes.root_url }}" class="skill-blox-footer__logo-link">
+          {%- if section.settings.footer_logo != blank -%}
+            {{
+              section.settings.footer_logo
+              | image_url: width: 600
+              | image_tag:
+                alt: section.settings.footer_logo_alt,
+                class: 'skill-blox-footer__logo-img',
+                loading: 'lazy'
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'skill-blox-footer__placeholder skill-blox-footer__placeholder--logo' }}
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Footer Navigation Links -->
+      <nav class="skill-blox-footer__nav" role="navigation" aria-label="{{ section.settings.nav_aria_label | default: 'Footer Navigation' }}">
+        {%- if section.blocks.size > 0 -%}
+          <ul class="skill-blox-footer__menu">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'nav_item' -%}
+                <li class="skill-blox-footer__menu-item" {{ block.shopify_attributes }}>
+                  <a
+                    href="{{ block.settings.link | default: '#' }}"
+                    class="skill-blox-footer__menu-link"
+                    {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                  >
+                    {{ block.settings.title | escape }}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- elsif section.settings.menu != blank -%}
+          <ul class="skill-blox-footer__menu">
+            {%- for link in section.settings.menu.links -%}
+              <li class="skill-blox-footer__menu-item">
+                <a
+                  href="{{ link.url }}"
+                  class="skill-blox-footer__menu-link{% if link.active %} is-active{% endif %}"
+                  {% if link.current %}aria-current="page"{% endif %}
+                >
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </nav>
+
+    </div>
+
+    <!-- Footer Bottom / Copyright Bar -->
+    <div class="skill-blox-footer__bottom">
+      <p class="skill-blox-footer__copyright">
+        {%- if section.settings.show_dynamic_year -%}
+          &copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_text | escape }}
+        {%- else -%}
+          {{ section.settings.copyright_text | escape }}
+        {%- endif -%}
+      </p>
+    </div>
+
+  </div>
+</div>
+</footer>
+
+{%- endif -%}
+{% schema %}
+{
+  "name": "Skill Blox Footer",
+  "tag": "section",
+  "class": "section-skill-blox-footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Footer Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer Logo Image (Single Image)"
+    },
+    {
+      "type": "text",
+      "id": "footer_logo_alt",
+      "label": "Footer Logo Alt Text",
+      "default": "Skill Blox Gymnastics Star"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Background Image (Optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Footer Background / Wave Image"
+    },
+    {
+      "type": "text",
+      "id": "background_image_alt",
+      "label": "Background Image Alt Text",
+      "default": "Skill Blox Footer Background"
+    },
+    {
+      "type": "header",
+      "content": "Navigation Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Fallback Footer Menu",
+      "info": "Used if no individual navigation link blocks are added below."
+    },
+    {
+      "type": "text",
+      "id": "nav_aria_label",
+      "label": "Navigation Accessibility Label",
+      "default": "Footer Navigation"
+    },
+    {
+      "type": "header",
+      "content": "Copyright Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_year",
+      "label": "Automatically prepend © and current year",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Skill Blox Gymnastics Star"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Navigation Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Label",
+          "default": "Menu Item"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL (or #anchor)"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open link in a new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skill Blox Footer",
+      "blocks": [
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "How to Play",
+            "link": "#how-to-play"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Balance Block",
+            "link": "#balance-block"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Skill & Strength Block",
+            "link": "#skill-strength-block"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Games & Challenges",
+            "link": "#games-challenges"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "title": "Meet Beth",
+            "link": "#meet-beth"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

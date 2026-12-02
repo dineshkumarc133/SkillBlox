@@ -1,0 +1,187 @@
+<section class="product-features-section">
+  <div class="page-width">
+    <h2 class="common-heading">{{ section.settings.heading }}</h2>
+
+    <div class="features-grid">
+      <!-- Left Features -->
+      <div class="features-left">
+        {% for block in section.blocks %}
+          {% if block.type == 'feature_left' %}
+            <div class="feature-item">
+              <img src="{{ block.settings.icon | image_url: width: 64 }}" alt="icon" class="feature-icon">
+              <div class="feature-content">
+                <div class="content-wrap">
+                <h4>{{ block.settings.title }}</h4>
+                <p>{{ block.settings.text }}</p>
+                  </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Center Image -->
+      <div class="features-image">
+        <img src="{{ section.settings.product_image | image_url: width: 600 }}" alt="Product Image">
+
+
+        
+             <div class="feature-item"> 
+              <img src="{{ section.settings.product_icon | image_url: width: 64 }}" alt="icon" class="feature-icon">
+              <div class="content-wrap">
+                <h4>{{ section.settings.product_title }}</h4>
+                <p>{{ section.settings.product_text }}</p>
+                </div>
+              </div>
+          </div>
+
+
+      <!-- Right Features -->
+      <div class="features-right">
+        {% for block in section.blocks %}
+          {% if block.type == 'feature_right' %}
+            <div class="feature-item">
+              <img src="{{ block.settings.icon | image_url: width: 64 }}" alt="icon" class="feature-icon">
+              <div class="feature-content">
+                 <div class="content-wrap">
+                <h4>{{ block.settings.title }}</h4>
+                <p>{{ block.settings.text }}</p>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+
+  
+  <style>
+    .product-features-section {
+      background: #111;
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .product-features-section .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+    {% comment %} .features-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 30px;
+    } {% endcomment %}
+    .features-left, .features-right {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 10px;
+    }
+    .feature-content h4 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .feature-content p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+    .features-image img {
+      max-width: 250px;
+      height: auto;
+    }
+
+    @media(max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-image {
+        order: -1;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Product Features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Product Features"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "product_icon",
+      "label": "Content"
+    },
+    
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Content"
+    },
+    
+    {
+      "type": "text",
+      "id": "product_text",
+      "label": "Content"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_left",
+      "name": "Left Feature",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    },
+    {
+      "type": "feature_right",
+      "name": "Right Feature",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Features Example",
+      "blocks": [
+        { "type": "feature_left", "settings": { "title": "Durable Material", "text": "Made from high-quality, lightweight materials." } },
+        { "type": "feature_left", "settings": { "title": "Portable Size", "text": "Easy to carry in a football bag." } },
+        { "type": "feature_right", "settings": { "title": "Skill Challenges", "text": "Multiple juggling and control exercises printed on each dice face." } },
+        { "type": "feature_right", "settings": { "title": "Improves", "text": "Coordination, focus, ball control, and confidence with the ball." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

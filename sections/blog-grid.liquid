@@ -1,0 +1,93 @@
+{% paginate blogs[section.settings.blog_handle].articles by nil %}
+<section class="blog-grid">
+  <div class="page-width">
+    <h2 class="common-heading">{{ section.settings.title }}</h2>
+
+    <div class="row-flex">
+      {% for article in blogs[section.settings.blog_handle].articles %}
+        <div class="blog__item" onclick="window.location.href='{{ article.url }}'">
+          <div class="blog__image">
+            {% if article.image %}
+              <img
+                src="{{ article.image | img_url: '600x600' }}"
+                alt="{{ article.title | escape }}"
+                loading="lazy"
+              >
+            {% endif %}
+          </div>
+
+          <div class="blog__content">
+            <p class="blog__text our-blog__title-text">{{ article.title }}</p>
+            <p class="blog__text our-blog__desc">{{ article.excerpt }}</p>
+            <a class="common-button border-btn" href="{{ article.url }}">Read More</a>
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="pagination">
+      {% if paginate.previous %}
+        <a href="{{ paginate.previous.url }}" class="prev"></a>
+      {% endif %}
+
+      {% for part in paginate.parts %}
+        {% if part.is_link %}
+          <a href="{{ part.url }}">{{ part.title }}</a>
+        {% else %}
+          <span class="active">{{ part.title }}</span>
+        {% endif %}
+      {% endfor %}
+
+      {% if paginate.next %}
+        <a href="{{ paginate.next.url }}" class="next"></a>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endpaginate %}
+
+
+{% schema %}
+{
+  "name": "Blog-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "OUR BLOG"
+    },
+    {
+      "type": "blog",
+      "id": "blog_handle",
+      "label": "Select Blog Category"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of Posts to Show",
+      "min": 1,
+      "max": 12,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog-grid",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% paginate blogs[section.settings.blog_handle].articles | reverse by 9 %}"
+  to: "{% paginate blogs[section.settings.blog_handle].articles by nil %}"
+  position: 0..66
+{% endcomment %}

@@ -1,0 +1,230 @@
+<!-- Slick Slider CDN -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var $slider = $('.join-academy__slider');
+
+    if ($slider.length && typeof $slider.slick === 'function') {
+      $slider.slick({
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        arrows: true,
+        dots: false,
+        infinite: true,
+        autoplay: false,
+        autoplaySpeed: 2500,
+        prevArrow: '<button type="button" class="slick-prev">‹</button>',
+        nextArrow: '<button type="button" class="slick-next">›</button>',
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: { slidesToShow: 3 }
+          },
+          {
+            breakpoint: 768,
+            settings: { slidesToShow: 2 }
+          },
+          {
+            breakpoint: 480,
+            settings: { slidesToShow: 1 }
+          }
+        ]
+      });
+
+      // Play video on button click
+      $('.public-video .play-btn').on('click', function() {
+        var videoContainer = $(this).closest('.join-academy__video');
+        var video = videoContainer.find('video')[0];
+
+        videoContainer.find('img').hide();
+        videoContainer.find('.play-btn').hide();
+        videoContainer.find('video').show();
+        video.play();
+      });
+
+
+         $('.private-video .play-btn').on('click', function() {
+  $('#video-popup').fadeIn();
+  })
+
+  $('.close-popup').on('click', function () {
+    $('#video-popup').fadeOut();
+  });
+
+    }
+  });
+
+
+  {% comment %} $(".private-video .play-btn").click(function(){ {% endcomment %}
+ 
+</script>
+
+
+{% unless customer %}
+  <div id="video-popup" class="video-popup-overlay" style="display: none;">
+    <div class="video-popup-box">
+      <span class="close-popup"><img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/X.png?v=1763385351"/></span>
+      <h3>Unlock Academy Videos for Free!</h3>
+      <p>Please log in or sign up to watch</p>
+      <div class="field">
+        <a href="/account/login" class="newsletter-form__button">Continue</a>
+      </div>
+    </div>
+  </div>
+{% endunless %}
+
+<div class="join-academy__marquee">
+  <div class="join-academy__marquee-inner">
+    {% for i in (1..20) %}
+      <span>JOIN THE ACADEMY</span>
+    {% endfor %}
+  </div>
+  <div class="join-academy__marquee-inner clone">
+    {% for i in (1..20) %}
+      <span>JOIN THE ACADEMY</span>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="join-academy__content">
+  <div class="page-width">
+    <div class="row-flex">
+
+      <div class="join-academy__slider-wrapper">
+        <div class="join-academy__slider">
+
+          {%- comment -%}
+          SHOW FIRST 5 IF NOT LOGGED IN  
+          SHOW ALL IF LOGGED IN  
+          ADD PUBLIC / PRIVATE CLASS
+          {%- endcomment -%}
+
+         {% for block in section.blocks %}
+  {% assign video_index = forloop.index %}
+
+  {% if customer %}
+      {%- assign video_class = "public-video" -%} 
+      {%- comment -%} Logged in = All videos unlocked {%- endcomment -%}
+
+  {% else %}
+      {% if video_index <= 5 %}
+          {%- assign video_class = "public-video" -%}
+      {% else %}
+          {%- assign video_class = "private-video" -%}
+      {% endif %}
+  {% endif %}
+
+  <div class="join-academy__slide {{ video_class }}">
+    <div class="join-academy__video">
+
+      {% if block.settings.image != blank %}
+        <img src="{{ block.settings.image | img_url: '600x600' }}" alt="academy video" loading="lazy">
+      {% endif %}
+
+      {% if block.settings.video_url != blank %}
+        <video width="100%" style="display:none;" controls>
+          <source src="{{ block.settings.video_url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      {% endif %}
+
+      {% if video_class == "public-video" %}
+          <button class="play-btn"><img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/play-btn.png?v=1762854345"></button>
+      {% else %}
+          <button class="play-btn"><img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/play-btn.png?v=1762854345"></button>
+      {% endif %}
+
+    </div>
+  </div>
+
+{% endfor %}
+
+        </div>
+      </div>
+
+      <div class="join-academy__text">
+        <h2 class="common-heading"><span>{{ section.settings.title_highlight }}</span> {{ section.settings.title }}</h2>
+        <p>{{ section.settings.description }}</p>
+        <a class="common-button" href="{{ section.settings.button_link }}" class="join-academy__btn">{{ section.settings.button_label }}</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="join-academy__marquee">
+  <div class="join-academy__marquee-inner">
+    {% for i in (1..20) %}
+      <span>JOIN THE ACADEMY</span>
+    {% endfor %}
+  </div>
+  <div class="join-academy__marquee-inner clone">
+    {% for i in (1..20) %}
+      <span>JOIN THE ACADEMY</span>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Academy Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Highlighted Title Text",
+      "default": "JOIN"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "THE ACADEMY"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Unlock your full potential by joining The Academy, where learning meets opportunity..."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Join Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_slide",
+      "name": "Video Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Academy Section"
+    }
+  ]
+}
+{% endschema %}

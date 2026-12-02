@@ -1,0 +1,341 @@
+
+<div class="Benefit-Class">
+  <div class="Benefit-BgImage"><img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/BENEFIT.png?v=1793611868" ></div>
+
+<section id="GymnasticsBenefits-{{ section.id }}" class="gymnastics-benefits-section">
+<div class="gym-Container">
+  <!-- Background Image -->
+  <div class="gymnastics-benefits-section__background" aria-hidden="true">
+    {% if section.settings.background_image != blank %}
+      {{
+        section.settings.background_image
+        | image_url: width: 2400
+        | image_tag: loading: 'lazy', alt: ''
+      }}
+    {% else %}
+      <div
+        class="gymnastics-benefits-section__background-placeholder"
+        data-placeholder="Background image">
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="gymnastics-benefits-section__container">
+
+    <!-- Section Heading -->
+    {% if section.settings.heading != blank %}
+      <div class="gymnastics-benefits-section__header">
+        <h2>
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+    {% endif %}
+
+    <!-- Benefits List -->
+    <div class="gymnastics-benefits-section__items">
+
+      {% for block in section.blocks %}
+
+        <div
+          class="gymnastics-benefits-section__item"
+          {{ block.shopify_attributes }}
+        >
+
+          <!-- Benefit Icon -->
+          <div class="gymnastics-benefits-section__icon">
+
+            {% if block.settings.icon != blank %}
+
+              {% assign icon_alt = block.settings.icon.alt
+                | default: block.settings.title
+              %}
+
+              {{
+                block.settings.icon
+                | image_url: width: 200
+                | image_tag:
+                  loading: 'lazy',
+                  alt: icon_alt
+              }}
+
+            {% else %}
+              <div
+                class="gymnastics-benefits-section__icon-placeholder"
+                data-placeholder="Benefit icon">
+              </div>
+            {% endif %}
+
+          </div>
+
+          <!-- Benefit Title -->
+          {% if block.settings.title != blank %}
+            <div class="gymnastics-benefits-section__title">
+              {{ block.settings.title | escape | newline_to_br }}
+            </div>
+          {% endif %}
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+</div>
+</section>
+</div>
+
+
+{% schema %}
+{
+  "name": "Gymnastics Benefits",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Benefits"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Benefit icon"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Benefit title",
+          "default": "Improve Balance"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Gymnastics Benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "IMPROVE\nBALANCE"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "BUILD\nSTRENGTH"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "DEVELOP\nCORE CONTROL"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "MOVE\nANYWHERE"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "HAVE FUN!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+
+<style>
+  /* ==========================================================================
+   Gymnastics Benefits Section - Fixed Overlay & Slanted PNG Support
+   ========================================================================== */
+
+.gymnastics-benefits-section {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent !important;
+  padding: 0;
+}
+
+/* Stack background and content in the same CSS Grid cell
+   so the content sits directly on top of the PNG */
+.gymnastics-benefits-section .gym-Container {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  align-items: center;
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Background Image Layer */
+.gymnastics-benefits-section__background {
+  grid-area: 1 / 1 / 2 / 2;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gymnastics-benefits-section__background img,
+.gymnastics-benefits-section__background-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 310px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Foreground Content Layer (1650px max-width) */
+.gymnastics-benefits-section__container {
+  grid-area: 1 / 1 / 2 / 2;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1650px;
+  margin: 0 auto;
+  padding: 64px 40px 76px;
+  box-sizing: border-box;
+}
+
+/* Tilted Section Heading ("Benefits") */
+.gymnastics-benefits-section__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.gymnastics-benefits-section__header h2 {
+  display: inline-block;
+  margin: 0;
+  color: #452371;
+  font-family: 'Anton', sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 169%;
+  letter-spacing: 0;
+  transform: rotate(-4deg);
+  transform-origin: center center;
+}
+
+/* 5-Column Desktop Grid */
+.gymnastics-benefits-section__items {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
+}
+
+/* Individual Benefit Item (Icon + Title Side-by-Side) */
+.gymnastics-benefits-section__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+/* Icon Wrapper (No duplicate blue background if your icon PNG already has the blue box) */
+.gymnastics-benefits-section__icon {
+  flex: 0 0 72px;
+  width: 84px;
+  height: 84px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gymnastics-benefits-section__icon img,
+.gymnastics-benefits-section__icon-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Benefit Title Text */
+.gymnastics-benefits-section__title {
+    flex: 0 1 auto;
+    max-width: 165px;
+    margin: 0;
+    color: #432D7C;
+    font-family: 'Montserrat', 'Nunito Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 130%;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    text-align: left;
+}
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media screen and (max-width: 1279px) {
+  .gymnastics-benefits-section__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .gymnastics-benefits-section__container {
+    padding: 48px 20px 60px;
+  }
+
+  .gymnastics-benefits-section__header {
+    margin-bottom: 32px;
+  }
+
+  .gymnastics-benefits-section__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .gymnastics-benefits-section__item {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .gymnastics-benefits-section__icon {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .gymnastics-benefits-section__title {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .gymnastics-benefits-section__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+</style>

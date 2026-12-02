@@ -1,0 +1,116 @@
+<section id="JustOpenedBox-{{ section.id }}" class="just-opened-box-section">
+  <div class="gym-Container">
+
+
+
+    <div class="just-opened-box-section__container">
+
+      <!-- Main Tilted Heading & Link -->
+      {% if section.settings.heading_prefix != blank or section.settings.heading_link_text != blank %}
+        <div class="just-opened-box-section__header">
+          <h2 class="just-opened-box-section__title">
+            {% if section.settings.heading_prefix != blank %}
+              <span class="just-opened-box-section__title-prefix">
+                {{ section.settings.heading_prefix | escape }}
+              </span>
+            {% endif %}
+
+            {% if section.settings.heading_link_text != blank %}
+              {% if section.settings.heading_link != blank %}
+                <a href="{{ section.settings.heading_link }}" class="just-opened-box-section__title-link">
+                  {{ section.settings.heading_link_text | escape }}
+                </a>
+              {% else %}
+                <span class="just-opened-box-section__title-link">
+                  {{ section.settings.heading_link_text | escape }}
+                </span>
+              {% endif %}
+            {% endif %}
+          </h2>
+        </div>
+      {% endif %}
+
+     
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Just Opened Your Box",
+  "tag": "section",
+  "class": "section-just-opened-box",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "header",
+      "content": "Heading & Link"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading text",
+      "default": "Just Opened Your Box?"
+    },
+    {
+      "type": "text",
+      "id": "heading_link_text",
+      "label": "Link text",
+      "default": "Start Here"
+    },
+    {
+      "type": "url",
+      "id": "heading_link",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Notice Bar"
+    },
+    {
+      "type": "text",
+      "id": "badge_prefix",
+      "label": "Notice highlighted prefix",
+      "default": "Warm-Up Advice Plus:"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Notice text",
+      "default": "Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Highlight blue color",
+      "default": "#29aae1"
+    },
+    {
+      "type": "color",
+      "id": "purple_color",
+      "label": "Deep purple color",
+      "default": "#452371"
+    },
+    {
+      "type": "color",
+      "id": "notice_text_color",
+      "label": "Notice text color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Just Opened Your Box"
+    }
+  ]
+}
+{% endschema %}

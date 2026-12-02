@@ -1,0 +1,312 @@
+{% comment %}
+  Frequently Bought Together Section with Dynamic Shopify Review Ratings
+  Added checkboxes so only selected products are added to cart
+{% endcomment %}
+
+<section class="fbt-section">
+  <div class="fbt-container page-width">
+    <h2 class="common-heading">{{ section.settings.title }}</h2>
+
+    {% assign first_product = product.metafields.custom.first_product.value | default: section.settings.first_product %}
+    {% assign second_product = product.metafields.custom.second_product.value | default: section.settings.second_product %}
+
+    <div class="product-list-sect">
+      {% if first_product and second_product %}
+        <form id="fbt-form">
+          <div class="fbt-products">
+            
+            <!-- First Product -->
+            <div class="product-infowrap">
+              <div class="fbt-product">
+                <img src="{{ first_product.featured_image | img_url: '400x' }}" alt="{{ first_product.title }}" loading="lazy">
+
+<label class="fbt-checkbox custom-checkbox corner-checkbox">
+  <input type="checkbox" name="id[]" value="{{ first_product.selected_or_first_available_variant.id }}" checked>
+  <span class="checkmark"></span>
+</label>
+
+
+              </div>
+
+              <div class="fbt-info">
+                <!-- Rating -->
+                {%- if first_product.metafields.reviews.rating.value != blank -%}
+                  {% liquid
+                    assign rating_decimal = 0
+                    assign decimal = first_product.metafields.reviews.rating.value.rating | modulo: 1
+                    if decimal >= 0.3 and decimal <= 0.7
+                      assign rating_decimal = 0.5
+                    elsif decimal > 0.7
+                      assign rating_decimal = 1
+                    endif
+                  %}
+                  <div class="rating-wrapper">
+                    <div class="rating" role="img" aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: first_product.metafields.reviews.rating.value.rating, rating_max: first_product.metafields.reviews.rating.value.scale_max }}">
+                      <span aria-hidden="true" class="rating-star" style="--rating: {{ first_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ first_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"></span>
+                    </div>
+                    <p class="rating-text caption">
+                      <span aria-hidden="true">
+                        {{ first_product.metafields.reviews.rating.value.rating }} / {{ first_product.metafields.reviews.rating.value.scale_max }}
+                      </span>
+                    </p>
+                    <p class="rating-count caption">
+                      <span aria-hidden="true">({{ first_product.metafields.reviews.rating_count }})</span>
+                      <span>{{ first_product.metafields.reviews.rating_count }} {{ 'accessibility.total_reviews' | t }}</span>
+                    </p>
+                  </div>
+                {%- endif -%}
+
+                <p class="fbt-name"><strong>{{ first_product.title }}</strong></p>
+
+                {% assign compare_price_1 = first_product.compare_at_price %}
+                {% assign price_1 = first_product.price %}
+                {% if compare_price_1 > price_1 %}
+                  {% assign discount_1 = compare_price_1 | minus: price_1 | times: 100 | divided_by: compare_price_1 %}
+                {% endif %}
+                <p class="fbt-price">
+                  {% if discount_1 %}
+                    <span class="fbt-discount">-{{ discount_1 | round }}%</span>
+                  {% endif %}
+                  <span class="fbt-sale-price">{{ price_1 | money }}</span>
+                  {% if compare_price_1 > price_1 %}
+                    <span class="fbt-old-price">{{ compare_price_1 | money }}</span>
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+
+            <div class="fbt-plus">+</div>
+
+            <!-- Second Product -->
+            <div class="product-infowrap">
+              <div class="fbt-product">
+                <img src="{{ second_product.featured_image | img_url: '400x' }}" alt="{{ second_product.title }}" loading="lazy">
+
+
+<label class="fbt-checkbox custom-checkbox corner-checkbox">
+  <input type="checkbox" name="id[]" value="{{ second_product.selected_or_first_available_variant.id }}" checked>
+  <span class="checkmark"></span>
+</label>
+
+              </div>
+
+              <div class="fbt-info">
+                <!-- Rating -->
+                {%- if second_product.metafields.reviews.rating.value != blank -%}
+                  {% liquid
+                    assign rating_decimal = 0
+                    assign decimal = second_product.metafields.reviews.rating.value.rating | modulo: 1
+                    if decimal >= 0.3 and decimal <= 0.7
+                      assign rating_decimal = 0.5
+                    elsif decimal > 0.7
+                      assign rating_decimal = 1
+                    endif
+                  %}
+                  <div class="rating-wrapper">
+                    <div class="rating" role="img" aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: second_product.metafields.reviews.rating.value.rating, rating_max: second_product.metafields.reviews.rating.value.scale_max }}">
+                      <span aria-hidden="true" class="rating-star" style="--rating: {{ second_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ second_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"></span>
+                    </div>
+                    <p class="rating-text caption">
+                      <span aria-hidden="true">
+                        {{ second_product.metafields.reviews.rating.value.rating }} / {{ second_product.metafields.reviews.rating.value.scale_max }}
+                      </span>
+                    </p>
+                    <p class="rating-count caption">
+                      <span aria-hidden="true">({{ second_product.metafields.reviews.rating_count }})</span>
+                      <span >{{ second_product.metafields.reviews.rating_count }} {{ 'accessibility.total_reviews' | t }}</span>
+                    </p>
+                  </div>
+                {%- endif -%}
+
+                <p class="fbt-name"><strong>{{ second_product.title }}</strong></p>
+
+                {% assign compare_price_2 = second_product.compare_at_price %}
+                {% assign price_2 = second_product.price %}
+                {% if compare_price_2 > price_2 %}
+                  {% assign discount_2 = compare_price_2 | minus: price_2 | times: 100 | divided_by: compare_price_2 %}
+                {% endif %}
+                <p class="fbt-price">
+                  {% if discount_2 %}
+                    <span class="fbt-discount">-{{ discount_2 | round }}%</span>
+                  {% endif %}
+                  <span class="fbt-sale-price">{{ price_2 | money }}</span>
+                  {% if compare_price_2 > price_2 %}
+                    <span class="fbt-old-price">{{ compare_price_2 | money }}</span>
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Total Price -->
+          {% assign total_price = price_1 | plus: price_2 %}
+          <div class="fbt-summary">
+            <p class="fbt-total"><strong>Total price:</strong> {{ total_price | money }}</p>
+            <button type="submit" class="fbt-button">{{ section.settings.button_text }}</button>
+          </div>
+        </form>
+
+      {% else %}
+        <p>Please set <strong>first_product</strong> and <strong>second_product</strong> metafields for this product.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript for dynamic adding to the cart -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const fbtForm = document.getElementById('fbt-form');
+
+  fbtForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const checkedProducts = Array.from(fbtForm.querySelectorAll('input[name="id[]"]:checked'))
+      .map(input => ({ id: input.value, quantity: 1 }));
+
+    if (checkedProducts.length === 0) {
+      alert("Please select at least one product to add to cart.");
+      return;
+    }
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ items: checkedProducts })
+    })
+    .then(res => res.json())
+    .then(data => {
+      // optional: redirect to cart page
+      window.location.href = '/cart';
+    })
+    .catch(err => console.error(err));
+  });
+});
+</script>
+
+
+<style>
+  .fbt-section {
+    background: #fff;
+    padding: 50px 0;
+    text-align: center;
+  }
+  .fbt-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .fbt-products {
+    display: flex;
+    gap: 25px;
+  }
+  .fbt-product {
+    max-width: 260px;
+    text-align: left;
+  }
+  .fbt-product img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  .fbt-info {
+    margin-top: 10px;
+  }
+  .fbt-plus {
+    font-size: 40px;
+    font-weight: 700;
+    color: #000;
+  }
+  .fbt-discount {
+    color: #e35b00;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .fbt-sale-price {
+    color: #000;
+    font-weight: 600;
+  }
+  .fbt-old-price {
+    color: #666;
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+  .fbt-summary {
+    background: #f8f5f0;
+    padding: 25px 40px;
+    border-radius: 8px;
+    margin-top: 25px;
+  }
+  .fbt-total {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .fbt-button {
+    background: #f26b00;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .fbt-button:hover {
+    background: #d65e00;
+  }
+  .fbt-checkbox {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .fbt-products {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .fbt-plus {
+      transform: rotate(90deg);
+    }
+    .fbt-summary {
+      width: 90%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Frequently Bought",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "SKILL BLOX Products Customers Bought Together"
+    },
+    {
+      "type": "product",
+      "id": "first_product",
+      "label": "Fallback First Product"
+    },
+    {
+      "type": "product",
+      "id": "second_product",
+      "label": "Fallback Second Product"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Add to Cart Button Text",
+      "default": "Add To Cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Frequently Bought"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,430 @@
+<section
+  id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip }}{% else %}MeetBeth-{{ section.id }}{% endif %}"
+  class="meet-beth-section"
+>
+
+  <div class="gym-Container">
+
+    <!-- Background Image -->
+    <div class="meet-beth-section__background" aria-hidden="true">
+      {% if section.settings.background_image != blank %}
+        {{
+          section.settings.background_image
+          | image_url: width: 2400
+          | image_tag: loading: 'lazy', alt: ''
+        }}
+      {% else %}
+        <div
+          class="meet-beth-section__background-placeholder"
+          data-placeholder="Background image">
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="meet-beth-section__container">
+
+      <!-- Left: Profile Image -->
+      <div class="meet-beth-section__profile">
+        {% if section.settings.profile_image != blank %}
+          {% assign profile_alt = section.settings.profile_image.alt | default: section.settings.heading %}
+          {{
+            section.settings.profile_image
+            | image_url: width: 1000
+            | image_tag: loading: 'lazy', alt: profile_alt
+          }}
+        {% else %}
+          <div
+            class="meet-beth-section__profile-placeholder"
+            data-placeholder="Beth profile image">
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Right: Content -->
+      <div class="meet-beth-section__content">
+
+        {% if section.settings.heading != blank %}
+          <div class="meet-beth-section__header">
+            <h2>{{ section.settings.heading | escape }}</h2>
+          </div>
+        {% endif %}
+
+        <!-- Complete Championship SVG -->
+        <div class="meet-beth-section__champion-graphic">
+          {% assign champion_svg = section.settings.champion_graphic_url | strip %}
+          {% if champion_svg != blank %}
+            <img
+              src="{{ champion_svg | escape }}"
+              alt="{{ section.settings.champion_graphic_alt | escape }}"
+              loading="lazy"
+            >
+          {% else %}
+            <div
+              class="meet-beth-section__champion-placeholder"
+              data-placeholder="Complete championship SVG">
+            </div>
+          {% endif %}
+        </div>
+
+        {% if section.settings.description != blank %}
+          <div class="meet-beth-section__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        <!-- CTA Button (opens popup) -->
+        {% if section.settings.button_label != blank %}
+          <div class="meet-beth-section__button-wrapper">
+            <button
+              type="button"
+              class="meet-beth-section__button"
+              data-beth-open="beth-modal-{{ section.id }}"
+              aria-haspopup="dialog"
+              aria-controls="beth-modal-{{ section.id }}"
+            >
+              {{ section.settings.button_label | escape }}
+            </button>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== POPUP ========== -->
+
+</section>
+<div class="beth-modal" id="beth-modal-{{ section.id }}" role="dialog" aria-modal="true"
+  aria-labelledby="beth-modal-title-{{ section.id }}" hidden>
+  <div class="beth-modal__overlay" data-beth-close></div>
+
+  <div class="beth-modal__dialog" tabindex="-1">
+    <button type="button" class="beth-modal__close" data-beth-close aria-label="Close">
+      &times;
+    </button>
+
+    <div class="beth-modal__grid">
+
+      <!-- Image: Beth cut-out + badge + signature -->
+      <div class="beth-modal__media">
+        {% if section.settings.popup_image != blank %}
+        {{
+        section.settings.popup_image
+        | image_url: width: 900
+        | image_tag: loading: 'lazy', alt: section.settings.popup_heading, class: 'beth-modal__cutout'
+        }}
+        {% endif %}
+        {% if section.settings.popup_badge_image != blank %}
+        {{
+        section.settings.popup_badge_image
+        | image_url: width: 500
+        | image_tag: loading: 'lazy', alt: section.settings.champion_graphic_alt, class: 'beth-modal__badge'
+        }}
+        {% endif %}
+      </div>
+
+      <!-- Text -->
+      <div class="beth-modal__text">
+        {% if section.settings.popup_heading != blank %}
+        <h3 class="beth-modal__title" id="beth-modal-title-{{ section.id }}">
+          {{ section.settings.popup_heading | escape }}
+        </h3>
+        {% endif %}
+
+        {% if section.settings.popup_subheading != blank %}
+        <p class="beth-modal__subheading">{{ section.settings.popup_subheading | escape }}</p>
+        {% endif %}
+
+        <ul class="beth-modal__facts">
+          {% if section.settings.fact_1 != blank %}<li>{{ section.settings.fact_1 | escape }}</li>{% endif %}
+          {% if section.settings.fact_2 != blank %}<li>{{ section.settings.fact_2 | escape }}</li>{% endif %}
+          {% if section.settings.fact_3 != blank %}<li>{{ section.settings.fact_3 | escape }}</li>{% endif %}
+        </ul>
+
+        {% if section.settings.popup_body != blank %}
+        <div class="beth-modal__body">{{ section.settings.popup_body }}</div>
+        {% endif %}
+
+        {% if section.settings.popup_tip != blank %}
+        <p class="beth-modal__tip">{{ section.settings.popup_tip | escape }}</p>
+        {% endif %}
+
+        {% if section.settings.popup_button_label != blank %}
+        <a class="beth-modal__button" href="{{ section.settings.popup_button_link | default: '#' }}">
+          {{ section.settings.popup_button_label | escape }}
+        </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+<style>
+  html { scroll-behavior: smooth; }
+  .meet-beth-section { scroll-margin-top: 160px; }
+
+  /* Button reset (button element now, not <a>) */
+  button.meet-beth-section__button { cursor: pointer; font: inherit; }
+
+  /* Popup */
+  .beth-modal[hidden] { display: none; }
+  .beth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .beth-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+  }
+  .beth-modal__dialog {
+    position: relative;
+    background: #fff;
+    color: #222;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 40px;
+    outline: none;
+    animation: bethPop .25s ease;
+  }
+  @keyframes bethPop {
+    from { opacity: 0; transform: translateY(16px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  .beth-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f1f1;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .beth-modal__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .beth-modal__media { position: relative; text-align: center; }
+  .beth-modal__cutout { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .beth-modal__badge {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 45%;
+    height: auto;
+  }
+  img.beth-modal__badge {
+    background: #000;
+    padding: 2px;
+    left: unset;
+}
+.beth-modal__title {
+    margin: 0 0 6px;
+    font-size: 23px;
+    color: #432D7C;
+    font-family: 'Anton', sans-serif;
+}
+.beth-modal__subheading {
+    margin: 0 0 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #000;
+}
+  .beth-modal__facts {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+.beth-modal__facts li {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 999px;
+    background: #432D7C;
+    font-weight: 500;
+    font-size: 12px;
+    color: #fff;
+}
+  .beth-modal__body p { margin: 0 0 14px; }
+  .beth-modal__tip { margin: 0 0 22px; font-weight: 700; font-style: italic; }
+
+.beth-modal__text .beth-modal__button {
+    text-decoration: none;
+    display: inline-block;
+    min-width: 300px;
+    height: 56px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--theme-purple);
+    font-family: 'Montserrat', sans-serif !important;
+    background: var(--theme-blue);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    z-index: 1;
+}
+  body.beth-modal-open { overflow: hidden; }
+  @media(max-width:1365px){
+
+.beth-modal__dialog {
+    max-height: 70vh;
+}
+}
+
+@media(max-width:991px){
+  .beth-modal__dialog {
+    max-height: 70vh;
+  }
+}
+  @media (max-width: 768px) {
+    .beth-modal__dialog { padding: 24px 18px; }
+    .beth-modal__grid { grid-template-columns: 1fr; gap: 20px; }
+    .beth-modal__media { max-width: 280px; margin: 0 auto; }
+    .beth-modal__title { font-size: 1.5rem; }
+  }
+  @media(max-width:567px){
+  .beth-modal__text .beth-modal__button {
+    min-width: 290px;
+    height: 46px;
+    font-size: 18px;
+}
+  }
+</style>
+
+<script>
+  (function () {
+    var section = document.currentScript.closest('section') || document;
+    var modal = document.getElementById('beth-modal-{{ section.id }}');
+    if (!modal) return;
+    var lastFocus = null;
+
+    function openModal() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('beth-modal-open');
+      modal.querySelector('.beth-modal__dialog').focus();
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove('beth-modal-open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll('[data-beth-open="beth-modal-{{ section.id }}"]').forEach(function (btn) {
+      btn.addEventListener('click', openModal);
+    });
+    modal.querySelectorAll('[data-beth-close]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Meet Beth",
+  "settings": [
+    { "type": "header", "content": "Background" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "default": "meet-beth" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+
+    { "type": "header", "content": "Profile Image" },
+    { "type": "image_picker", "id": "profile_image", "label": "Beth profile image" },
+
+    { "type": "header", "content": "Section Heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Meet Beth" },
+
+    { "type": "header", "content": "Championship SVG" },
+    {
+      "type": "text",
+      "id": "champion_graphic_url",
+      "label": "Complete championship SVG URL",
+      "info": "Upload the SVG to Shopify Files and paste its CDN URL here."
+    },
+    {
+      "type": "text",
+      "id": "champion_graphic_alt",
+      "label": "SVG alt text",
+      "default": "Developed with World Champion Beth Tweddle"
+    },
+
+    { "type": "header", "content": "Description" },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Beth is Great Britain's most successful female gymnast, winning Olympic, World and European medals throughout her incredible career. Working together with SKILL BLOX, Beth has helped develop Gymnastics Star to introduce children to the fundamental movements and skills that form the foundation of gymnastics.</p>"
+    },
+
+    { "type": "header", "content": "Section Button (opens popup)" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Meet Beth" },
+
+    { "type": "header", "content": "Popup: Images" },
+    {
+      "type": "image_picker",
+      "id": "popup_image",
+      "label": "Beth cut-out image (white jacket)"
+    },
+    {
+      "type": "image_picker",
+      "id": "popup_badge_image",
+      "label": "Badge + signature image (optional)",
+      "info": "Leave empty if the badge and signature are already part of the cut-out image."
+    },
+
+    { "type": "header", "content": "Popup: Text" },
+    { "type": "text", "id": "popup_heading", "label": "Heading", "default": "Meet Beth Tweddle MBE" },
+    {
+      "type": "text",
+      "id": "popup_subheading",
+      "label": "Sub-heading",
+      "default": "Great Britain's most successful female gymnast"
+    },
+    { "type": "text", "id": "fact_1", "label": "Fact 1", "default": "3× World Champion" },
+    { "type": "text", "id": "fact_2", "label": "Fact 2", "default": "6× European Champion" },
+    { "type": "text", "id": "fact_3", "label": "Fact 3", "default": "Olympic medallist" },
+    {
+      "type": "richtext",
+      "id": "popup_body",
+      "label": "Body",
+      "default": "<p>Beth started gymnastics when she was seven. In 2006 she won Britain's first ever gold medal at the World Gymnastics Championships, and went on to win Olympic, World and European medals throughout her incredible career.</p><p>Every great gymnast starts with strong foundations. Working together with SKILL BLOX, Beth helped develop Gymnastics Star so you can build balance, strength and confidence through play.</p>"
+    },
+    {
+      "type": "text",
+      "id": "popup_tip",
+      "label": "Closing line",
+      "default": "Beth's top tip: Smile and enjoy your routine!"
+    },
+
+    { "type": "header", "content": "Popup: Button" },
+    { "type": "text", "id": "popup_button_label", "label": "Button label", "default": "Watch Beth's videos" },
+    { "type": "url", "id": "popup_button_link", "label": "Button link (Academy page)" }
+  ],
+  "presets": [
+    { "name": "Meet Beth" }
+  ]
+}
+{% endschema %}

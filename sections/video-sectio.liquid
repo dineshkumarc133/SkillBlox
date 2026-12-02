@@ -1,0 +1,167 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+
+
+<style>
+  #video-slider-{{ section.id }} .video-slider__media { position: relative; }
+  #video-slider-{{ section.id }} .video-slider__tile-link { display: block; position: absolute; inset: 0; z-index: 5; border-radius: inherit; }
+  #video-slider-{{ section.id }} .video-slider__tile-link:focus-visible { outline: 3px solid #0bc2f3; outline-offset: 2px; }
+</style>
+<section class="video-slider" id="video-slider-{{ section.id }}">
+
+  <!-- Top marquee strip (optional) -->
+  {% if section.settings.strip_text != blank %}
+    <div class="video-slider__strip video-slider__strip--top">
+      <div class="video-slider__strip-track">
+        {% for i in (1..14) %}<span>{{ section.settings.strip_text | split: '•' | first | strip }}</span>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="video-slider__inner">
+
+    <!-- LEFT (desktop) / TOP (mobile): Slick slider -->
+    <div class="video-slider__slides js-video-slider">
+      {% for block in section.blocks %}
+        {%- assign uploaded_mp4 = block.settings.video.sources | where: 'format', 'mp4' | last -%}
+        <div class="video-slider__slide" {{ block.shopify_attributes }}>
+          <div class="video-slider__media"
+               data-video-id="{{ block.settings.video_url.id }}"
+               data-video-type="{{ block.settings.video_url.type }}"
+               data-video-src="{{ uploaded_mp4.url }}">
+            {% if block.settings.thumbnail != blank %}
+              {{ block.settings.thumbnail | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.thumbnail.alt }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag }}
+            {% endif %}
+            <button type="button" class="video-slider__play" aria-label="Play video">&#9658;</button>
+            {%- comment -%} No video on this tile: tapping it opens the Academy (the button link), Nov 2026 {%- endcomment -%}
+            {%- if uploaded_mp4.url == blank and block.settings.video_url == blank and section.settings.button_link != blank -%}
+              <a class="video-slider__tile-link" href="{{ section.settings.button_link }}" aria-label="{{ section.settings.button_label | default: 'Open the Academy' | escape }}: {{ section.settings.heading | escape }}"></a>
+            {%- endif -%}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- RIGHT (desktop) / BOTTOM (mobile): text + button -->
+    <div class="video-slider__content">
+      <h2 class="video-slider__heading">{{ section.settings.heading }}</h2>
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="video-slider__button button">
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- Bottom marquee strip (optional) -->
+  {% if section.settings.strip_text != blank %}
+    <div class="video-slider__strip video-slider__strip--bottom">
+      <div class="video-slider__strip-track">
+        {% for i in (1..14) %}<span>{{ section.settings.strip_text | split: '•' | first | strip }}</span>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script>
+  (function () {
+    function init() {
+      var $ = window.jQuery;
+      if (!$ || !$.fn.slick) { return setTimeout(init, 100); }
+
+      var $slider = $('#video-slider-{{ section.id }} .js-video-slider');
+
+      // Har media ka original HTML (thumbnail + play button) save kar lo
+      $slider.find('.video-slider__media').each(function () {
+        $(this).data('original-html', $(this).html());
+      });
+
+      $slider.slick({
+        slidesToShow: 4,        // desktop: 4 videos
+        slidesToScroll: 1,
+        arrows: true,
+        dots: false,
+        infinite: true,
+        responsive: [
+          { breakpoint: 991, settings: { slidesToShow: 2 } },
+          { breakpoint: 750, settings: { slidesToShow: 1 } }   // mobile: 1 video
+        ]
+      });
+
+      // Click play -> pehle baaki sab videos band karo, phir ye wala chalao
+      $slider.on('click', '.video-slider__play', function () {
+        var $media = $(this).closest('.video-slider__media');
+
+        // Baaki sab playing videos ko thumbnail par wapas le aao
+        $slider.find('.video-slider__media').not($media).each(function () {
+          var original = $(this).data('original-html');
+          if (original && $(this).find('video, iframe').length) {
+            $(this).html(original);
+          }
+        });
+
+        var id = $media.data('video-id');
+        var type = $media.data('video-type');
+        var fileSrc = $media.attr('data-video-src');
+
+        // 1) Uploaded video (takes priority)
+        if (fileSrc) {
+          $media.html('<video src="' + fileSrc + '" width="100%" controls autoplay playsinline controlslist="nodownload" style="width:100%;object-fit:cover;"></video>');
+          return;
+        }
+
+        // 2) YouTube / Vimeo URL
+        if (!id) { return; }
+
+        var src = type === 'vimeo'
+          ? 'https://player.vimeo.com/video/' + id + '?autoplay=1'
+          : 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+
+        $media.html('<iframe src="' + src + '" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>');
+      });
+    }
+    init();
+  })();
+</script>
+{% schema %}
+{
+  "name": "Video Slider",
+  "tag": "section",
+  "class": "section-video-slider",
+  "settings": [
+    { "type": "text", "id": "strip_text", "label": "Strip text", "default": "Join The Academy" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Unlock All Of Beth's Video Tips, Free" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join Now" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "image_picker", "id": "thumbnail", "label": "Thumbnail" },
+        { "type": "video_url", "id": "video_url", "label": "Video URL", "accept": ["youtube", "vimeo"] },
+        { "type": "video", "id": "video", "label": "Or upload video (used instead of URL)" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Video Slider",
+      "blocks": [
+        { "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }
+      ]
+    }
+  ]
+}
+{% endschema %}

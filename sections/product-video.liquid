@@ -1,0 +1,167 @@
+<!-- Slick Slider CDN -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var $slider = $('.join-academy__slider');
+
+    if ($slider.length && typeof $slider.slick === 'function') {
+      $slider.slick({
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        arrows: true,
+        dots: false,
+        infinite: true,
+        autoplay: false,
+        autoplaySpeed: 2500,
+        prevArrow: '<button type="button" class="slick-prev">‹</button>',
+        nextArrow: '<button type="button" class="slick-next">›</button>',
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 3
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 2
+            }
+          },
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 1
+            }
+          }
+        ]
+      });
+
+      // Play video on button click
+      $('.public-video .play-btn').on('click', function() {
+        var videoContainer = $(this).closest('.join-academy__video');
+        var video = videoContainer.find('video')[0];
+        
+        // Hide the image and play the video
+        videoContainer.find('img').hide();
+        videoContainer.find('.play-btn').hide();
+        videoContainer.find('video').show();
+        video.play();
+      });
+
+       $('.private-video .play-btn').on('click', function() {
+  $('#video-popup').fadeIn();
+  })
+
+  $('.close-popup').on('click', function () {
+    $('#video-popup').fadeOut();
+  });
+
+  
+    }
+  });
+</script>
+
+
+{% unless customer %}
+  <div id="video-popup" class="video-popup-overlay" style="display: none;">
+    <div class="video-popup-box">
+      <span class="close-popup"><img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/X.png?v=1763385351"/></span>
+      <h3>Unlock Academy Videos for Free!</h3>
+      <p>Please log in or sign up to watch</p>
+      <div class="field">
+        <a href="/account/login" class="newsletter-form__button">Continue</a>
+      </div>
+    </div>
+  </div>
+{% endunless %}
+
+  
+  <div class="join-academy__content{{section.settings.cstm_class }}">
+    <div class="page-width">
+    <h2 class="common-heading">{{ section.settings.video_heading }}</h2>
+        <div class="join-academy__slider-wrapper">
+        <div class="join-academy__slider">
+          {% for block in section.blocks %}
+  {% assign video_index = forloop.index %}
+
+  {% if customer %}
+      {%- assign video_class = "public-video" -%} 
+      {%- comment -%} Logged in = All videos unlocked {%- endcomment -%}
+
+  {% else %}
+      {% if video_index <= 5 %}
+          {%- assign video_class = "public-video" -%}
+      {% else %}
+          {%- assign video_class = "private-video" -%}
+      {% endif %}
+  {% endif %}
+            <div class="join-academy__slide {{ video_class }}">
+              <div class="join-academy__video">
+                {% if block.settings.image != blank %}
+                  <img src="{{ block.settings.image | img_url: '600x600' }}" alt="academy video" loading="lazy">
+                {% endif %}
+                
+                {% if block.settings.video_url != blank %}
+                  <video width="100%" style="display:none;" controls>
+                    <source src="{{ block.settings.video_url }}" type="video/mp4">
+                  </video>
+                {% endif %}
+                
+                <button class="play-btn"><img src="https://cdn.shopify.com/s/files/1/0933/6524/0135/files/play-btn.png?v=1762854345"></button>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  
+
+{% schema %}
+{
+  "name": "Product-video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "cstm_class",
+      "label": "Custom class",
+    },
+    {
+      "type": "text",
+      "id": "video_heading",
+      "label": "Video Heading",
+    },
+  ],
+  "blocks": [
+    {
+      "type": "video_slide",
+      "name": "Video Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product-video"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,673 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "cstm_class": "",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "gym_header_dz97cV": {
+      "type": "gym-header",
+      "blocks": {
+        "nav_item_BTiBig": {
+          "type": "nav_item",
+          "settings": {
+            "title": "How to Play",
+            "link": "/pages/new-academy#1",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_Udq6Rf": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Balance Block",
+            "link": "/pages/new-academy#balance-block",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_zaHPQb": {
+          "type": "nav_item",
+          "disabled": true,
+          "settings": {
+            "title": "Academy",
+            "link": "shopify://pages/new-academy",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_RPYwkC": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Skill & Strength Block",
+            "link": "/pages/new-academy#skill-strength-block",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_kjdeyp": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Games & Challenges",
+            "link": "/pages/new-academy#4",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_DJiQXR": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Meet Beth",
+            "link": "#meet-beth",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "nav_item_BTiBig",
+        "nav_item_Udq6Rf",
+        "nav_item_zaHPQb",
+        "nav_item_RPYwkC",
+        "nav_item_kjdeyp",
+        "nav_item_DJiQXR"
+      ],
+      "name": "Skill Blox Header",
+      "settings": {
+        "logo_link": "shopify://pages/gymnastics-stars",
+        "logo_text_image": "shopify://shop_images/nav1-Logo.png",
+        "logo_text_alt": "Skill Blox Gymnastics Star",
+        "logo_dancer_image": "shopify://shop_images/GymnasticsStar_Figure_Purple_2.png",
+        "logo_dancer_alt": "Gymnast Star Icon",
+        "menu": "",
+        "nav_aria_label": "Skill Blox Navigation"
+      }
+    },
+    "gym_hero_njCHDf": {
+      "type": "gym-Hero",
+      "name": "Skill Blox Hero",
+      "settings": {
+        "video": "shopify://files/videos/Skillblox_GymnasticsStar_WebsiteHero_Loop_1080p.mp4",
+        "video_url": "#",
+        "video_thumbnail": "shopify://shop_images/BannerIMG.png",
+        "video_thumbnail_alt": "Skill Blox Gymnastics Training Dice Hero Video",
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_muted": true,
+        "video_controls": false,
+        "heading_prefix": "Move.",
+        "heading_highlight": "Improve.",
+        "heading_suffix": "Repeat",
+        "subheading": "The Original Gymnastics Training Dice",
+        "button_label": "Shop Now",
+        "button_link": "shopify://products/gymnastics-star",
+        "button2_label": "How to Play",
+        "button2_link": "shopify://pages/new-academy"
+      }
+    },
+    "gym_intro_banner_aMVGge": {
+      "type": "gym-intro-Banner",
+      "name": "Skill Blox Intro Banner",
+      "settings": {
+        "background_image": "shopify://shop_images/intro-Back.png",
+        "background_image_alt": "Skill Blox Background",
+        "heading_prefix": "Move.",
+        "heading_highlight": "Improve.",
+        "heading_suffix": "Repeat",
+        "subheading": "Your journey to mastering the fundamental movements of gymnastics starts right here!",
+        "description": "<p>To get started, find a clear, safe space with enough room to perform each movement. Roll your Gymnastics Star blocks individually, or together, and complete the challenge set. Roll again to create a new challenge every time.</p>",
+        "primary_button_label": "How To Play",
+        "primary_button_link": "",
+        "secondary_button_label": "Shop Gymnastics Star",
+        "secondary_button_link": "shopify://products/gymnastics-star",
+        "how_to_play_video": "shopify://files/videos/Skill Blox - Short form (Worlds footage).mp4",
+        "dice_image": "shopify://shop_images/2dice.png",
+        "dice_image_alt": "Skill Blox Gymnastics Star Training Dice",
+        "girl_image": "shopify://shop_images/PersonImg.png",
+        "girl_image_alt": "Gymnastics Star Athlete",
+        "dice_image_alt1": "Skill Blox Gymnastics Star Training Dice",
+        "girl_image1": "shopify://shop_images/Group_1171275135_1.png",
+        "girl_image_alt1": "Gymnastics Star Athlete"
+      }
+    },
+    "gym_just_open_hW8QrV": {
+      "type": "gym-justOpen",
+      "name": "Just Opened Your Box",
+      "settings": {
+        "heading_prefix": "Just Opened Your Box?",
+        "heading_link_text": "Start Here",
+        "heading_link": "shopify://pages/new-academy",
+        "badge_prefix": "Warm-Up Advice Plus:",
+        "badge_text": "Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard.",
+        "accent_color": "#29aae1",
+        "purple_color": "#452371",
+        "notice_text_color": "#ffffff"
+      }
+    },
+    "gym_howit_works_yDeneH": {
+      "type": "gym-HowitWorks",
+      "blocks": {
+        "step_kfqkFh": {
+          "type": "step",
+          "settings": {
+            "step_number": "1",
+            "title": "Roll The\nBalance Block",
+            "dice_image": "shopify://shop_images/How-Dice1.png",
+            "dice_image_alt": "Skill Blox Dice",
+            "card_theme": "lavender",
+            "card_link": ""
+          }
+        },
+        "step_i6yiQY": {
+          "type": "step",
+          "settings": {
+            "step_number": "2",
+            "title": "Roll The Skill\nAnd Strength Block",
+            "dice_image": "shopify://shop_images/How-Dice2.png",
+            "dice_image_alt": "Skill Blox Dice",
+            "card_theme": "purple",
+            "card_link": ""
+          }
+        },
+        "step_pfebfj": {
+          "type": "step",
+          "settings": {
+            "step_number": "3",
+            "title": "Roll Both\nTogether",
+            "dice_image": "shopify://shop_images/HIQ.png",
+            "dice_image_alt": "Skill Blox Dice",
+            "card_theme": "light-blue",
+            "card_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_kfqkFh",
+        "step_i6yiQY",
+        "step_pfebfj"
+      ],
+      "name": "Skill Blox How It Works",
+      "settings": {
+        "background_image_mobile": "shopify://shop_images/How-BG.png",
+        "section_anchor_id": "how-to-play",
+        "background_image": "shopify://shop_images/how-bg-with-bubbles-transparent.png",
+        "background_image_alt": "How It Works Background",
+        "top_heading_prefix": "Just Opened Your Box?",
+        "top_heading_highlight": "Start Here",
+        "start_here_link": "",
+        "notice_label": "Warm-Up Advice Plus:",
+        "notice_text": "Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard.",
+        "steps_heading": "How It Works",
+        "badge_prefix": "Warm-Up Advice Plus:",
+        "badge_text": "Not Suitable For Children Under 36 Months. Small Parts. Choking Hazard."
+      }
+    },
+    "video_sectio_WYnNJy": {
+      "type": "video-sectio",
+      "blocks": {
+        "video_GQdGj9": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/Mask_group_1_c50cb13b-d882-4613-9609-48ad28f610dc.png",
+            "video_url": ""
+          }
+        },
+        "video_xjBRXd": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/Mask_group_2.png",
+            "video_url": ""
+          }
+        },
+        "video_wNFbUe": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/Mask_group.png",
+            "video_url": ""
+          }
+        },
+        "video_wE8Awj": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/Mask_group_1.png",
+            "video_url": ""
+          }
+        },
+        "video_cmwt6L": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/Mask_group_1_c50cb13b-d882-4613-9609-48ad28f610dc.png",
+            "video_url": ""
+          }
+        },
+        "video_dqtntw": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/Mask_group_2.png",
+            "video_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_GQdGj9",
+        "video_xjBRXd",
+        "video_wNFbUe",
+        "video_wE8Awj",
+        "video_cmwt6L",
+        "video_dqtntw"
+      ],
+      "name": "Video Slider",
+      "settings": {
+        "strip_text": "JOIN THE ACADEMY • JOIN THE ACADEMY • JOIN THE ACADEMY • JOIN THE ACADEMY",
+        "heading": "Unlock All Of Beth's Video Tips, Free",
+        "button_label": "Join Now",
+        "button_link": "shopify://pages/new-academy"
+      }
+    },
+    "gym_star_feature_QdM3jF": {
+      "type": "gym-StarFeature",
+      "name": "Gymnastics Star Feature",
+      "settings": {
+        "product_image": "shopify://shop_images/Min-ProductImg.png",
+        "heading": "SKILL BLOX Gymnastics Star",
+        "description": "<p>Developed with World Champion gymnast Beth Tweddle MBE, SKILL BLOX Gymnastics Star helps young gymnasts build confidence, coordination and strength through play. Every great gymnast starts with strong foundations. Balance, strength, coordination and body control form the building blocks of gymnastics, helping children develop the confidence needed to progress to more advanced skills.<br/></p>",
+        "additional_description": "<p>Roll both blocks together, or each one individually, to create a challenge tailored to your ability. One block tests your balance while the other focuses on strength and skill. Use them separately or combine both to build your own gymnastics sequence. Hold a balance for longer, complete more repetitions or create increasingly challenging routines as your confidence grows. Suitable for all abilities, Gymnastics Star is a fun way to master these essential movements while having fun with family and friends.</p>",
+        "box_label": "In the box:",
+        "box_description": "Balance Block, Skill & Strength Block (8cm soft blocks), Progress Chart.",
+        "price": "£19.99",
+        "compare_price": "£24.99",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://products/gymnastics-star",
+        "detail_image_one": "shopify://shop_images/Product-Dice.png"
+      }
+    },
+    "gym_challenge_MRrX3K": {
+      "type": "gym-Challenge",
+      "blocks": {
+        "challenge_bNNHVT": {
+          "type": "challenge",
+          "settings": {
+            "group": "balance",
+            "challenge_name": "1 Body Part",
+            "challenge_image": "shopify://shop_images/BB1.png",
+            "challenge_link": "",
+            "popup_instruction": "Balance on just one body part. Hold it for \"1 gymnast, 2 gymnast, 3 gymnast\".",
+            "popup_tip": "<p><strong>Try:</strong> stork stand (on one foot), arabesque, or a V-sit balancing on your<br/>bottom.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_yHb8aV": {
+          "type": "challenge",
+          "settings": {
+            "group": "balance",
+            "challenge_name": "2 Body Parts",
+            "challenge_image": "shopify://shop_images/BB2.png",
+            "challenge_link": "",
+            "popup_instruction": "Find a balance with only two body parts touching the floor.",
+            "popup_tip": "<p><strong>Try: </strong>tiptoe balance on both feet, kneeling up on both knees, or a side<br/>balance on one hand and one foot.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_njBgbt": {
+          "type": "challenge",
+          "settings": {
+            "group": "balance",
+            "challenge_name": "3 Body Parts",
+            "challenge_image": "shopify://shop_images/BB3.png",
+            "challenge_link": "",
+            "popup_instruction": "Make a balance using three points of contact.",
+            "popup_tip": "<p><strong>Try: </strong>plank with one leg lifted (two hands, one foot), knee scale (two<br/>hands, one knee), or crab with one leg lifted.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_EyPXDY": {
+          "type": "challenge",
+          "settings": {
+            "group": "balance",
+            "challenge_name": "4 Body Parts",
+            "challenge_image": "shopify://shop_images/BB4.png",
+            "challenge_link": "",
+            "popup_instruction": "Hold a strong, still balance on four body parts.",
+            "popup_tip": "<p><strong>Try: </strong>front support (plank on hands and feet), back support (crab), or table-top on hands and knees.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_fUeBxc": {
+          "type": "challenge",
+          "settings": {
+            "group": "balance",
+            "challenge_name": "2 Balance Sequence",
+            "challenge_image": "shopify://shop_images/BB5.png",
+            "challenge_link": "",
+            "popup_instruction": "Link two different balances together in one smooth sequence.",
+            "popup_tip": "<p>Pause between them at first, then make it smooth.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_6L9yyB": {
+          "type": "challenge",
+          "settings": {
+            "group": "balance",
+            "challenge_name": "3 Balance Sequence",
+            "challenge_image": "shopify://shop_images/BB6.png",
+            "challenge_link": "",
+            "popup_instruction": "Link three balances together. Start and finish with a presentation pose!",
+            "popup_tip": "<p>Choose balances you know, then add a skill.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_9nNTrh": {
+          "type": "challenge",
+          "settings": {
+            "group": "strength",
+            "challenge_name": "Tuck",
+            "challenge_image": "shopify://shop_images/SS1.png",
+            "challenge_link": "",
+            "popup_instruction": "Make a tuck shape: knees in tight, chin tucked.",
+            "popup_tip": "<p>Start with a tuck sit, then try a tuck jump.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_TagAiG": {
+          "type": "challenge",
+          "settings": {
+            "group": "strength",
+            "challenge_name": "Star or Straddle",
+            "challenge_image": "shopify://shop_images/SS2.png",
+            "challenge_link": "",
+            "popup_instruction": "Stretch out wide into a star or straddle shape.",
+            "popup_tip": "<p>Try a star jump, landing with feet together.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_F9Qqcc": {
+          "type": "challenge",
+          "settings": {
+            "group": "strength",
+            "challenge_name": "Sit Ups",
+            "challenge_image": "shopify://shop_images/SS3.png",
+            "challenge_link": "",
+            "popup_instruction": "How many sit ups can you do? Choose your number before you start.",
+            "popup_tip": "<p>Add more each week.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_pXWJpK": {
+          "type": "challenge",
+          "settings": {
+            "group": "strength",
+            "challenge_name": "Arm Circles",
+            "challenge_image": "shopify://shop_images/SS4.png",
+            "challenge_link": "",
+            "popup_instruction": "Big, controlled arm circles. Go forwards, then backwards.",
+            "popup_tip": "<p>Start&nbsp;small, then make them bigger.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_HK7FR8": {
+          "type": "challenge",
+          "settings": {
+            "group": "strength",
+            "challenge_name": "Squat Jump",
+            "challenge_image": "shopify://shop_images/SS5.png",
+            "challenge_link": "",
+            "popup_instruction": "Squat down low, then explode up. Land softly with bent knees.",
+            "popup_tip": "<p>Squat without the jump to start.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        },
+        "challenge_7wtyGG": {
+          "type": "challenge",
+          "settings": {
+            "group": "strength",
+            "challenge_name": "Straight",
+            "challenge_image": "shopify://shop_images/SS6.png",
+            "challenge_link": "",
+            "popup_instruction": "Long and stretched, arms by your ears.",
+            "popup_tip": "<p>Try a straight jump and land still.</p>",
+            "popup_video_link": "shopify://pages/new-academy"
+          }
+        }
+      },
+      "block_order": [
+        "challenge_bNNHVT",
+        "challenge_yHb8aV",
+        "challenge_njBgbt",
+        "challenge_EyPXDY",
+        "challenge_fUeBxc",
+        "challenge_6L9yyB",
+        "challenge_9nNTrh",
+        "challenge_TagAiG",
+        "challenge_F9Qqcc",
+        "challenge_pXWJpK",
+        "challenge_HK7FR8",
+        "challenge_7wtyGG"
+      ],
+      "name": "Gymnastics Challenges",
+      "settings": {
+        "main_heading": "Rolled A Challenge? Tap It To Learn It",
+        "balance_heading": "Balance Block",
+        "balance_description": "<p>Explore challenges that build balance and body control.</p>",
+        "strength_heading": "Skill & Strength Block",
+        "strength_description": "<p>Try challenges that develop strength and gymnastics skills.</p>",
+        "popup_button_label": "Watch Beth's Video"
+      }
+    },
+    "gym_benefits_pzQTVX": {
+      "type": "gym-Benefits",
+      "blocks": {
+        "benefit_VCdPHJ": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/B1.png",
+            "title": "IMPROVE\nBALANCE"
+          }
+        },
+        "benefit_EXxAe9": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/B2.png",
+            "title": "BUILD\nSTRENGTH"
+          }
+        },
+        "benefit_x7iLJG": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/B3.png",
+            "title": "DEVELOP\nCORE CONTROL"
+          }
+        },
+        "benefit_QrCKYi": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/B4.png",
+            "title": "MOVE\nANYWHERE"
+          }
+        },
+        "benefit_XHieYn": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/B5.png",
+            "title": "HAVE FUN!"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_VCdPHJ",
+        "benefit_EXxAe9",
+        "benefit_x7iLJG",
+        "benefit_QrCKYi",
+        "benefit_XHieYn"
+      ],
+      "name": "Gymnastics Benefits",
+      "settings": {
+        "background_image": "shopify://shop_images/Group_1171275087.png",
+        "heading": "Benefits"
+      }
+    },
+    "gym_meet_beth_AbBKrm": {
+      "type": "gym-meetBeth",
+      "name": "Meet Beth",
+      "settings": {
+        "anchor_id": "meet-beth",
+        "profile_image": "shopify://shop_images/Beth.png",
+        "heading": "Meet Beth",
+        "champion_graphic_url": "https://cdn.shopify.com/s/files/1/0933/6524/0135/files/SIGNATURE_f70eab01-22f5-4f9c-96ac-5287e65bc1c7.svg?v=1793353901",
+        "champion_graphic_alt": "Developed with World Champion Beth Tweddle",
+        "description": "<p>Beth is Great Britain's most successful female gymnast, winning Olympic, World and European medals throughout her incredible career. Working together with SKILL BLOX, Beth has helped develop Gymnastics Star to introduce children to the fundamental movements and skills that form the foundation of gymnastics.</p>",
+        "button_label": "Meet Beth",
+        "popup_image": "shopify://shop_images/Beth.png",
+        "popup_badge_image": "shopify://shop_images/GS_Badge_DevelopedWithBethTweddle_WithSignature_1.png",
+        "popup_heading": "Meet Beth Tweddle MBE",
+        "popup_subheading": "Great Britain's most successful female gymnast",
+        "fact_1": "3× World Champion",
+        "fact_2": "6× European Champion",
+        "fact_3": "Olympic medallist",
+        "popup_body": "<p>Beth started gymnastics when she was seven. In 2006 she won Britain's first ever gold medal at the World Gymnastics Championships, and went on to win Olympic, World and European medals throughout her incredible career.</p><p>Every great gymnast starts with strong foundations. Working together with SKILL BLOX, Beth helped develop Gymnastics Star so you can build balance, strength and confidence through play.</p>",
+        "popup_tip": "Beth's top tip: Smile and enjoy your routine!",
+        "popup_button_label": "Watch Beth's videos",
+        "popup_button_link": "shopify://pages/new-academy"
+      }
+    },
+    "gym_more_ways_nBbRKT": {
+      "type": "gym-MoreWays",
+      "blocks": {
+        "play_card_yV3WyL": {
+          "type": "play_card",
+          "settings": {
+            "icon": "shopify://shop_images/M1.svg",
+            "title": "SPEED GAME",
+            "description": "<p>Roll the Skill & Strength block only. See how many times you can repeat the action in 15 seconds. Can you beat your score next time?</p>",
+            "button_label": "Watch The Demo",
+            "button_url": "#"
+          }
+        },
+        "play_card_T7wXrP": {
+          "type": "play_card",
+          "settings": {
+            "icon": "shopify://shop_images/M2.svg",
+            "title": "MEMORY GAME (ADD ON)",
+            "description": "<p>Roll either block and perform the movement. The next person rolls, performs the previous person's movement and the new one. Keep taking turns and see how long a sequence you can remember!</p>",
+            "button_label": "Watch The Demo",
+            "button_url": "#"
+          }
+        },
+        "play_card_XzAf4E": {
+          "type": "play_card",
+          "settings": {
+            "icon": "shopify://shop_images/M3.svg",
+            "title": "COMPLETE THE SET (FIRST TO 6 OR 12)",
+            "description": "<p>Can you complete every side of your block? Keep rolling and ticking off each challenge. If you roll one you've done, roll again. Play with both blocks for 12 challenges.</p>",
+            "button_label": "Watch The Demo",
+            "button_url": ""
+          }
+        },
+        "play_card_eCni4j": {
+          "type": "play_card",
+          "settings": {
+            "icon": "shopify://shop_images/M4.svg",
+            "title": "BETH SAYS",
+            "description": "<p>A twist on Simon Says. One person is Beth and rolls the dice to call the challenge. Only move if she says \"Beth says\"!</p>",
+            "button_label": "Watch The Demo",
+            "button_url": "#"
+          }
+        },
+        "play_card_Y3pemM": {
+          "type": "play_card",
+          "settings": {
+            "icon": "shopify://shop_images/M5.svg",
+            "title": "THE 6-WEEK CHALLENGE",
+            "description": "<p>Use the progress chart. Complete each challenge at least once a week and fill in the star. Can you make it harder each week and see how much you improve?</p>",
+            "button_label": "Watch The Demo",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "play_card_yV3WyL",
+        "play_card_T7wXrP",
+        "play_card_XzAf4E",
+        "play_card_eCni4j",
+        "play_card_Y3pemM"
+      ],
+      "name": "More Ways To Play",
+      "settings": {
+        "heading": "More Ways To Play"
+      }
+    },
+    "gym_faq_7VFrp6": {
+      "type": "gym-FAQ",
+      "blocks": {
+        "faq_fwqUR7": {
+          "type": "faq",
+          "settings": {
+            "question": "WHAT AGE IS IT FOR?",
+            "answer": "<p>Gymnastics Star is for anyone aged 3+. The challenges grow with your child: younger children can start with simple balances and short holds, while older children (and grown-ups!) can go for longer holds, trickier combinations and faster times. Little ones should always play with an adult close by.</p>"
+          }
+        },
+        "faq_bg3y6B": {
+          "type": "faq",
+          "settings": {
+            "question": "DO I NEED A GYM OR EQUIPMENT?",
+            "answer": "<p>No gym needed - just your Gymnastics Star dice and some space. Take care to make sure you have plenty of room to move safely, clear of furniture and anything breakable, ideally on a soft, non-slip surface such as carpet or a mat.</p>"
+          }
+        },
+        "faq_qFCTWq": {
+          "type": "faq",
+          "settings": {
+            "question": "CAN I PLAY ON MY OWN?",
+            "answer": "<p>Yes! Challenge yourself and track your progress on the Progress Chart, or play with friends and family and create some fun challenges together.</p>"
+          }
+        },
+        "faq_7Pyj8C": {
+          "type": "faq",
+          "settings": {
+            "question": "I'VE LOST MY INSTRUCTIONS?",
+            "answer": "<p>Don't worry - email us at <a href=\"mailto:chat@skillblox.co.uk\" title=\"mailto:chat@skillblox.co.uk\">chat@skillblox.co.uk</a> and we'll send you a new set of instructions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_fwqUR7",
+        "faq_bg3y6B",
+        "faq_qFCTWq",
+        "faq_7Pyj8C"
+      ],
+      "name": "FAQ and Safety",
+      "settings": {
+        "heading": "FAQ and safety"
+      }
+    },
+    "gs_challenge_cards_9Tzdmh": {
+      "type": "gs-challenge-cards",
+      "name": "GS challenge cards",
+      "settings": {
+        "show_video": false,
+        "video_label": "Watch Beth's video"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gym_header_dz97cV",
+    "gym_hero_njCHDf",
+    "gym_intro_banner_aMVGge",
+    "gym_just_open_hW8QrV",
+    "gym_howit_works_yDeneH",
+    "video_sectio_WYnNJy",
+    "gym_star_feature_QdM3jF",
+    "gym_challenge_MRrX3K",
+    "gym_benefits_pzQTVX",
+    "gym_meet_beth_AbBKrm",
+    "gym_more_ways_nBbRKT",
+    "gym_faq_7VFrp6",
+    "gs_challenge_cards_9Tzdmh"
+  ]
+}

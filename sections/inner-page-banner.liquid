@@ -1,0 +1,127 @@
+{%- assign mobile_img = section.settings['image-mobile'] -%}
+
+<section class="home-banner{% if mobile_img != blank %} home-banner--has-mobile{% endif %}" style="--banner-height: {{ section.settings.height }}px;">
+  {%- if section.settings.image != blank -%}
+    <img
+      class="home-banner__image"
+      src="{{ section.settings.image | img_url: 'master' }}"
+      alt="{{ section.settings.image.alt | escape | default: section.settings.heading }}"
+      width="{{ section.settings.image.width }}"
+      height="{{ section.settings.image.height }}"
+      loading="eager"
+    >
+  {%- else -%}
+    <div class="home-banner__placeholder">
+      {{ 'hero-apparel-1' | placeholder_svg_tag }}
+    </div>
+  {%- endif -%}
+
+  {%- if mobile_img != blank -%}
+    <div class="mobile-banner">
+      <img
+        class="home-banner__image-mobile"
+        src="{{ mobile_img | img_url: 'master' }}"
+        alt="{{ mobile_img.alt | escape | default: section.settings.heading }}"
+        width="{{ mobile_img.width }}"
+        height="{{ mobile_img.height }}"
+        loading="eager"
+      >
+    </div>
+  {%- endif -%}
+
+  <div class="home-banner__overlay" style="background: rgba(0,0,0,{{ section.settings.overlay | divided_by: 100.0 }});"></div>
+
+  <div class="home-banner__content">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="home-banner__heading">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link }}" class="home-banner__button">
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .home-banner {
+    position: relative;
+    width: 100%;
+    height: var(--banner-height);
+    overflow: hidden;
+  }
+  .home-banner__image,
+  .home-banner__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mobile-banner {
+    display: none;
+    position: absolute;
+    inset: 0;
+  }
+  .home-banner__image-mobile {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .home-banner__overlay {
+    position: absolute;
+    inset: 0;
+  }
+  .home-banner__content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    color: #fff;
+  }
+  .home-banner__heading {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 6vw, 4rem);
+    text-transform: uppercase;
+  }
+  .home-banner__button {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #462c85;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  @media (max-width: 749px) {
+    .home-banner { height: calc(var(--banner-height) * 0.6); }
+    .home-banner--has-mobile .home-banner__image,
+    .home-banner--has-mobile .home-banner__placeholder { display: none; }
+    .home-banner--has-mobile .mobile-banner { display: block; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Home Banner",
+  "tag": "section",
+  "class": "section-home-banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner image" },
+    { "type": "image_picker", "id": "image-mobile", "label": "Banner image (mobile)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Academy" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "range", "id": "height", "label": "Banner height (px)", "min": 200, "max": 800, "step": 20, "default": 400 },
+    { "type": "range", "id": "overlay", "label": "Dark overlay (%)", "min": 0, "max": 80, "step": 5, "default": 20 }
+  ],
+  "presets": [
+    { "name": "Home Banner" }
+  ]
+}
+{% endschema %}

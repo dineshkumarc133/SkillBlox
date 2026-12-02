@@ -1,0 +1,88 @@
+<!-- Include jQuery if not already in your theme -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="custom-product page-hero__inner">
+
+  <div class="custom-product-video-wrapper">
+    
+      <div class="custom-product-video" style="position: relative; display: inline-block;">
+
+        <!-- Play button -->
+        {% if section.settings.video_url != blank %}
+        
+        <!-- Video element (hidden by default) -->
+        {% comment %} <video class="custom-video" style="display:none; width:100%;" controls>
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video> {% endcomment %}
+
+       {% if section.settings.video_url != blank %}
+  {{ section.settings.video_url | video_tag: controls: false, autoplay: true, loop: true, muted: true, class: "custom-video" }}
+{% endif %}
+
+
+
+        {% endif %}
+
+      </div>
+<div class="banner-wrap">
+  {% if section.settings.jon_text != "" %}
+      <span class="banner-black-text">{{ section.settings.jon_text }}</span>
+  {% endif %}
+    {% if section.settings.main_heading != "" %}
+      <h1 class="banner-black-text">{{ section.settings.main_heading }}</h1>
+      {% endif %}
+       {% if section.settings.main_heading != "" %}
+      <span class="sub-heading">{{ section.settings.sub_heading }}</span>
+        {% endif %}
+         {% if section.settings.btn_url != "" %}
+      <a class="common-btn banner-btn" href="{{ section.settings.btn_url }}"> {{ section.settings.btn_text }} </a>
+       {% endif %}
+  </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Home Video",
+  "class": "CustomProduct-section",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video_url",
+      "label": "Video URL"
+    },
+    {
+    "type": "text",
+    "id": "jon_text",
+    "label": "Top Text"
+    },
+    {
+    "type": "text",
+    "id": "main_heading",
+    "label": "Main Heading"
+    },
+    {
+    "type": "text",
+    "id": "sub_heading",
+    "label": "Sub Heading"
+    },
+    {
+    "type": "url",
+    "id": "btn_url",
+    "label": "Button URL"
+    },
+    {
+    "type": "text",
+    "id": "btn_text",
+    "label": "Button Label"
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "Home Video",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

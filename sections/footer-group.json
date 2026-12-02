@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "gym_footer_H3DyrM": {
+      "type": "gym-Footer",
+      "blocks": {
+        "nav_item_TrfjR6": {
+          "type": "nav_item",
+          "settings": {
+            "title": "How to Play",
+            "link": "#how-to-play",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_3DJaDD": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Balance Block",
+            "link": "#balance-block",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_g4rgUM": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Skill & Strength Block",
+            "link": "#skill-strength-block",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_94izMV": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Games & Challenges",
+            "link": "#4",
+            "open_new_tab": false
+          }
+        },
+        "nav_item_9WNUjC": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Meet Beth",
+            "link": "/pages/gymnastics-stars#meet-beth",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "nav_item_TrfjR6",
+        "nav_item_3DJaDD",
+        "nav_item_g4rgUM",
+        "nav_item_94izMV",
+        "nav_item_9WNUjC"
+      ],
+      "name": "Skill Blox Footer",
+      "settings": {
+        "footer_logo": "shopify://shop_images/Footer-Logo.png",
+        "footer_logo_alt": "Skill Blox Gymnastics Star",
+        "logo_link": "shopify://pages/gymnastics-stars",
+        "background_image": "shopify://shop_images/Footer-BG.png",
+        "background_image_alt": "Skill Blox Footer Background",
+        "menu": "",
+        "nav_aria_label": "Footer Navigation",
+        "show_dynamic_year": true,
+        "copyright_text": "Skill Blox Gymnastics Star"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "link_list_hRH8EF": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick links",
+            "menu": "footer-firstmenu"
+          }
+        },
+        "link_list_irtLjm": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Other Links",
+            "menu": "footer-secondmenu"
+          }
+        }
+      },
+      "block_order": [
+        "link_list_hRH8EF",
+        "link_list_irtLjm"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "payment_heading": "Supported payment methods",
+        "newsletter_heading": "Stay in the loop with our latest news + deals!",
+        "logo_image": "shopify://shop_images/SkillBlox_Logo_Vector_-_Black_Box_White_Text_In_Box_copy-1_1.png",
+        "first_content": "Developed by football coaches for football-crazy kids, Skill Blox turns training into fun, fast challenges. Forget drills – SKILL BLOX football training feel like play, helping kids train anywhere, anytime, and level up their game while having fun.",
+        "email_heading": "Email Us:",
+        "email_cotent": "chat@skillblox.co.uk",
+        "newsletter_content": "Enter your email to receive updates about our products",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "gym_footer_H3DyrM",
+    "footer"
+  ]
+}

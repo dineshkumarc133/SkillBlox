@@ -1,0 +1,92 @@
+<style>
+  .template--shop-all .shopify-section nav.breadcrumbs {
+  
+    border: none;
+}
+</style>
+{% schema %}
+  {
+    "name": "Section name",
+    "class": "breadcrumbs-section-container",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Breadcrumbs section"
+      }
+    ]
+  }
+{% endschema %}
+ 
+ 
+ 
+ 
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' or template == '404' -%}
+{%- assign t = template | split: '.' | first -%}
+<nav class="breadcrumbs" role="navigation" aria-label="breadcrumbs" class="breadcrumbs-container {% if template.suffix == "about_delivery" or template.suffix == "about_payment" or template.suffix == "warrenty_and_returns"%} page-width-custom{% endif %}">
+  <div class="page-width">
+  <ol class="breadcrumbs__list">
+    <li class="breadcrumbs__item">
+      <a class="breadcrumbs__link " href="/" class="home-breadcrumbs">Home</a>
+    </li>
+ 
+    {%- case t -%}
+      {%- when 'page' -%}
+        <li class="breadcrumbs__item 1">
+          <a class="breadcrumbs__link" href="{{ page.url }}" aria-current="page"> / {{ page.title }}</a>
+        </li>
+ 
+      {%- when 'product' -%}
+        {%- assign current_collection = collection -%}
+        {%- if current_collection == blank and product.collections.size > 0 -%}
+          {%- assign current_collection = product.collections.first -%}
+        {%- endif -%}
+ 
+        {%- if current_collection.url -%}
+          {% if collection.title %}<li class="breadcrumbs__item 2">
+            <a class="breadcrumbs__link" href="{{ current_collection.url }}"> / {{ collection.title }}</a>
+          </li>{% endif %}
+          <li class="breadcrumbs__item 3">
+            <a class="breadcrumbs__link" href="{{ current_collection.url }}"> / All</a>
+          </li>
+        {%- endif -%}
+        {% for collection in product.collections %}
+    <li class="breadcrumbs__item 4">
+      <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page"> / {{ collection.title }}</a>
+    </li>
+    {% break %}
+{% endfor %}
+ 
+        <li class="breadcrumbs__item 5">
+          <a class="breadcrumbs__link" href="{{ product.url }}" aria-current="page"> / {{ product.title }}</a>
+        </li>
+ 
+      {%- when 'collection' -%}
+        <li class="breadcrumbs__item 6">
+          <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page"> / {{ collection.title }}</a>
+        </li>
+ 
+      {%- when 'blog' -%}
+        <li class="breadcrumbs__item">
+          {{ blog.title | link_to: blog.url }}
+        </li>
+ 
+      {%- when 'article' -%}
+        <li class="breadcrumbs__item">
+          {{ blog.title | link_to: blog.url }}
+        </li>
+              <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ article.url }}" aria-current="page"> / {{ article.title }}</a>
+      </li>
+      {%- else -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ request.path }}" aria-current="page"> / {{ page_title }}</a>
+        </li>
+    {%- endcase -%}
+  </ol>
+  {% if template.suffix == 'about' or template.suffix == 'installation' or template.suffix == 'faq' or template.suffix == 'contact' or template.suffix == 'deals' or template.suffix == 'team' or template.suffix == 'details'%}
+    <div class="hr-line-slider"></div>
+    {% endif %}
+  </div>
+</nav>
+{%- endunless -%}
+ 
